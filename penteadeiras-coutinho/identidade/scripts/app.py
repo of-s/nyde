@@ -26,6 +26,8 @@ for k, n, c in POSTERS: cont.append(dict(f=f"{P}-poster-{k}.png", t="img", r="4/
 datas = [dict(f=f"{P}-data-{x['id']}.jpg", t="img", r="4/5", c="datas", n=plain(x["tit"]), cap=x["cap"], d=x["d"]) for x in DATAS]
 est = [dict(f=f"{P}-estilo-{i:02d}-{e['id']}.jpg", t="img", r="4/5", c="estilos", n="Estilo " + e["n"], cap=e["cap"]) for i, e in enumerate(ESTILOS, 1)]
 car = [dict(f=f"{P}-carrossel-{i:02d}.jpg", t="img", r="4/5", c="carrossel", n=f"Slide {i} de {len(CARROSSEL)}", cap=CAP_CARROSSEL) for i in range(1, len(CARROSSEL) + 1)]
+ED = json.load(open(f"{H}/conteudo/editorial.json"))
+edi = [dict(f=e["f"], t="img", r="4/5", c="editorial", n=e["n"], cap=e["cap"]) for e in ED]
 sto = [dict(f=f"{P}-story-{s['id']}.jpg", t="img", r="9/16", c="stories", n=plain(s["tit"]), tip=s["tip"]) for s in STORIES]
 FEEDN = {"01-padrao": "Padrão da marca", "02-simbolo": "O símbolo", "03-logo": "A nova marca", "04-cartoes": "Cartões de visita", "05-sacola": "Sacola e etiqueta", "06-fachada": "Fachada", "07-gravacao": "Gravado na madeira", "08-frase": "O seu momento", "09-embalagem": "Embalagem", "10-paleta": "Paleta", "11-tipografia": "Tipografia", "12-papelaria": "Papelaria"}
 FEEDC = {"03-logo": "Nova marca, o mesmo cuidado ✨\n\nApresentamos a nova identidade da Penteadeiras Coutinho: o P e o C unidos num infinito, em bronze, como um reflexo no espelho.", "08-frase": "O seu momento diante do espelho merece elegância ✨", "07-gravacao": "Gravado na madeira 🤎\n\nO nosso símbolo também vai nas peças: um detalhe discreto que mostra o cuidado em cada penteadeira."}
@@ -46,7 +48,8 @@ fixed = {x["d"]: x for x in datas}
 brand_order = ["03-logo", "02-simbolo", "04-cartoes", "05-sacola", "07-gravacao", "06-fachada", "09-embalagem", "12-papelaria", "08-frase", "10-paleta"]
 qb = [next(f for f in feed if k in f["f"]) for k in brand_order]; qa = list(cont)
 sto_cycle = [s for s in sto if not any(k in s["f"] for k in ("contagem-natal", "feliz-2027"))]
-extras = [car[0]] + est[:3] + [vids[0]] + vids[2:5] + est[3:] + [vids[1]] + vids[5:8] + [vids[14], car[0]] + vids[8:14]
+extras0 = [car[0]] + est[:3] + [vids[0]] + vids[2:5] + est[3:] + [vids[1]] + vids[5:8] + [vids[14], car[0]] + vids[8:14]
+extras = [x for pair in zip(edi, extras0) for x in pair] + extras0[len(edi):]
 PLAN = []; d = start; i = 0; si = 0; ei = 0
 while d <= end:
     k = d.strftime("%d/%m")
@@ -62,10 +65,10 @@ while d <= end:
         o = {kk: x[kk] for kk in ("t", "f", "cap", "tip", "poster") if kk in x}; o.update(lab=lab, sec=sec)
         if v: o["v"] = 1
         return o
-    exl = "Carrossel" if ex.get("c") == "carrossel" else "Reels" if ex.get("t") == "vid" else "Estilo"
+    exl = "Revista" if ex.get("c") == "editorial" else "Carrossel" if ex.get("c") == "carrossel" else "Reels" if ex.get("t") == "vid" else "Estilo"
     PLAN.append(dict(k=k, y=d.year, m=d.month - 1, d=d.day, wd=(d.weekday() + 1) % 7, items=[item(fd, "Feed", fd["c"]), item(st, "Stories", "stories", 1), item(ex, exl, ex.get("c", "som"))]))
     d += dt.timedelta(days=1); i += 1
-posts = cont + datas + est + car + sto + feed
+posts = cont + edi + datas + est + car + sto + feed
 # ---------- marca ----------
 def k(f, n, bg="#fff", full=0, png=None, pv=None):
     o = dict(f=png or f"{P}-{f}.png", svg=f"{P}-{f}.svg", pv=pv or f"{P}-{f}.svg", t="img", r="1/1", n=n, bg=bg)
@@ -116,8 +119,8 @@ rep = [
  ('href="dl/nathalia-matos-favicon-32.png"', 'href="dl/favicon.png"'), ('href="dl/nathalia-matos-apple-touch-icon-180.png"', 'href="dl/apple-touch-icon.png"'),
  ("--gold:#B39250", "--gold:#B58B56"),
  ('<img src="dl/nathalia-matos-monograma-premium.svg" alt="" class="tlogo"><div class="tname"><b>Nathalia Matos</b><span>Lash Design · manual</span></div>', f'<img src="dl/{P}-monograma-metalico.svg" alt="" class="tlogo"><div class="tname"><b>Penteadeiras Coutinho</b><span>manual</span></div>'),
- ("const CATN={conteudo:'Conteúdo',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};", "const CATN={conteudo:'Conteúdo',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};"),
- ("const cats=['conteudo','natal','anonovo','estilos','carrossel','stories','feed'];", "const cats=['conteudo','datas','estilos','carrossel','stories','feed'];"),
+ ("const CATN={conteudo:'Conteúdo',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};", "const CATN={conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};"),
+ ("const cats=['conteudo','natal','anonovo','estilos','carrossel','stories','feed'];", "const cats=['conteudo','editorial','datas','estilos','carrossel','stories','feed'];"),
  ("${PF==='conteudo'?' · uma por dia, de 29/11 a 31/12':''}", "${PF==='conteudo'?' · a data sugerida aparece na arte':''}"),
  ("['antes','Antes e depois','Modelo, transição, encerramento e etiquetas para montar com os vídeos da Nathalia no CapCut.']", "['antes','Antes e depois','A logo antes e depois, etiquetas e encerramento para montar com os vídeos das penteadeiras no CapCut.']"),
  ('<img src="dl/nathalia-matos-logo-principal-premium.svg" alt="Nathalia Matos Lash Design">', f'<img src="dl/{P}-logo-metalica.svg" alt="Penteadeiras Coutinho">'),
@@ -132,6 +135,9 @@ rep = [
 for a, b in rep:
     if a not in s: print("NÃO ACHEI:", a[:70]); continue
     s = s.replace(a, b)
+s = re.sub(r"const CATN=\{[^}]*\};", "const CATN={conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};", s)
+s = re.sub(r"const cats=\[[^\]]*\];", "const cats=['conteudo','editorial','datas','estilos','carrossel','stories','feed'];", s)
+s = re.sub(r"PF==='conteudo'\?'[^']*':''", "PF==='conteudo'?' · a data sugerida aparece na arte':''", s)
 s = re.sub(r"const SPECIAL=\{[^}]*\};", "const SPECIAL={" + ",".join(f"'{x['d']}':1" for x in DATAS) + "};", s)
 open(f"{D}/index.html", "w").write(s)
 print(len(posts), "posts", len(vids), "vídeos", len(PLAN), "dias", len(ALL), "arquivos")
