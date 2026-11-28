@@ -23,6 +23,12 @@ POSTERS = [("peca-de-destaque", "A peça que transforma o quarto", "A peça que 
            ("tudo-no-lugar", "Tudo no seu lugar", "Tudo no seu lugar 🗂️\n\nGavetas com divisórias deixam a bancada livre e os seus itens sempre à mão. Menos bagunça, mais tempo para você.\n\n" + CTA),
            ("cabe-no-seu-espaco", "Cabe no seu espaço", "Cabe no seu espaço. E no seu estilo 🤍\n\nModelos suspensos e compactos, com espelho e gavetas, que deixam o piso livre e o ambiente mais leve. Ideais para apartamentos.\n\n" + CTA)]
 for k, n, c in POSTERS: cont.append(dict(f=f"{P}-poster-{k}.png", t="img", r="4/5", c="conteudo", n=n, cap=c + "\n\n" + TAGS))
+NOVOS = [("natal-bolinhas", "Feliz Natal · bolinhas", "datas", "24/12", "Feliz Natal 🎄\n\nQue a sua noite seja leve, bonita e cheia de afeto.\n\nCom carinho, Penteadeiras Coutinho 🤎"),
+         ("natal-presente", "O presente que ela vai usar todos os dias", "datas", "08/12", "O presente que ela vai usar todos os dias 🎁\n\nEncomende a sua penteadeira para o Natal. Fale com a gente no direct para ver modelos e prazos 💬"),
+         ("ano-novo-fogos", "Feliz 2027 · fogos", "datas", "31/12", "Feliz 2027 ✨🎆\n\nQue o novo ano traga muitos começos bonitos diante do espelho.\n\nObrigada por estar com a gente!"),
+         ("entre-em-contato", "Entre em contato", "conteudo", None, "Entre em contato 💬\n\nQuer uma penteadeira assim no seu quarto? Chama a gente no direct e tire todas as dúvidas sobre modelos, medidas e entrega.")]
+novos = [dict(f=f"{P}-poster-{k}.png", t="img", r="4/5", c=c, n=n, cap=cp + "\n\n" + TAGS, **({"d": d} if d else {})) for k, n, c, d, cp in NOVOS if os.path.exists(f"{R}/posteres/{P}-poster-{k}.png")]
+cont += [x for x in novos if x["c"] == "conteudo"]
 datas = [dict(f=f"{P}-data-{x['id']}.jpg", t="img", r="4/5", c="datas", n=plain(x["tit"]), cap=x["cap"], d=x["d"]) for x in DATAS]
 est = [dict(f=f"{P}-estilo-{i:02d}-{e['id']}.jpg", t="img", r="4/5", c="estilos", n="Estilo " + e["n"], cap=e["cap"]) for i, e in enumerate(ESTILOS, 1)]
 car = [dict(f=f"{P}-carrossel-{i:02d}.jpg", t="img", r="4/5", c="carrossel", n=f"Slide {i} de {len(CARROSSEL)}", cap=CAP_CARROSSEL) for i in range(1, len(CARROSSEL) + 1)]
@@ -44,7 +50,11 @@ vids += [dict(f=f"{P}-antes-depois-logo.mp4", t="vid", poster=f"dl/{P}-antes-dep
          dict(f=f"{P}-encerramento.jpg", t="img", r="9/16", c="antes", n="Encerramento", tip="Últimos 2 segundos do vídeo, com a logo e o @.")]
 # ---------- agenda ----------
 start = dt.date(2026, 11, 28); end = dt.date(2026, 12, 31)
-fixed = {x["d"]: x for x in datas}
+datas += [x for x in novos if x["c"] == "datas"]
+fixed = {}
+for x in datas: fixed.setdefault(x["d"], x)
+for x in novos:  # os pôsteres novos têm prioridade no dia
+    if x.get("d"): fixed[x["d"]] = x
 brand_order = ["03-logo", "02-simbolo", "04-cartoes", "05-sacola", "07-gravacao", "06-fachada", "09-embalagem", "12-papelaria", "08-frase", "10-paleta"]
 qb = [next(f for f in feed if k in f["f"]) for k in brand_order]; qa = list(cont)
 sto_cycle = [s for s in sto if not any(k in s["f"] for k in ("contagem-natal", "feliz-2027"))]
@@ -138,6 +148,6 @@ for a, b in rep:
 s = re.sub(r"const CATN=\{[^}]*\};", "const CATN={conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};", s)
 s = re.sub(r"const cats=\[[^\]]*\];", "const cats=['conteudo','editorial','datas','estilos','carrossel','stories','feed'];", s)
 s = re.sub(r"PF==='conteudo'\?'[^']*':''", "PF==='conteudo'?' · a data sugerida aparece na arte':''", s)
-s = re.sub(r"const SPECIAL=\{[^}]*\};", "const SPECIAL={" + ",".join(f"'{x['d']}':1" for x in DATAS) + "};", s)
+s = re.sub(r"const SPECIAL=\{[^}]*\};", "const SPECIAL={" + ",".join(f"'{x['d']}':1" for x in sorted(fixed.values(), key=lambda v: v['d'][3:]+v['d'][:2])) + "};", s)
 open(f"{D}/index.html", "w").write(s)
 print(len(posts), "posts", len(vids), "vídeos", len(PLAN), "dias", len(ALL), "arquivos")
