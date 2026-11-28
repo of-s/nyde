@@ -84,15 +84,17 @@ const scenes=[
   for(const [k,a] of [['a4',3.7],['a5',4.2],['a6',4.5]]){const p=E.o(seg(t,a,a+.8));$(k).style.opacity=p;$(k).style.transform='translateY('+(20*(1-p))+'px)'}
   const pulse=t>5.5?(1+.025*Math.sin((t-5.5)*3.2)):1;$('a5').style.transform+=' scale('+pulse+')'}`},
 ];
-(async()=>{const only=process.argv[2];fs.mkdirSync('out/animadas',{recursive:true});const FPS=30;
+async function renderAll(scenes,only,outDir='out/animadas'){fs.mkdirSync(outDir,{recursive:true});const FPS=30;
 const b=await chromium.launch();
 for(const sc of scenes){if(only&&sc.name!==only)continue;const p=await b.newPage({viewport:{width:sc.w,height:sc.h}});
- fs.writeFileSync('out/_a.html',`<html><head>${fontCss}<style>${BASE}body{width:${sc.w}px;height:${sc.h}px;position:relative;overflow:hidden}</style></head><body>${sc.html}${grain(.05)}<script>${LOGOJS}${sc.js};render(0)</script></body></html>`);
+ fs.writeFileSync('out/_a.html',`<html><head>${fontCss}<style>${BASE}body{width:${sc.w}px;height:${sc.h}px;position:relative;overflow:hidden}</style></head><body>${sc.html}${sc.noGrain?"":grain(.05)}<script>${LOGOJS}${sc.js};render(0)</script></body></html>`);
  await p.goto('file://'+path.resolve('out/_a.html'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
- const out=`out/animadas/nathalia-matos-${sc.name}.mp4`;
+ const out=`${outDir}/nathalia-matos-${sc.name}.mp4`;
  const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','medium','-movflags','+faststart',out]);
  const N=sc.dur*FPS;for(let i=0;i<N;i++){await p.evaluate(t=>render(t),i/FPS);const buf=await p.screenshot({type:'jpeg',quality:94});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r))}
  ff.stdin.end();await new Promise(r=>ff.on('close',r));
- await p.evaluate(t=>render(t),sc.dur-0.01);await p.screenshot({path:`out/animadas/_poster_${sc.name}.jpg`,type:'jpeg',quality:88});
+ await p.evaluate(t=>render(t),sc.dur-0.01);await p.screenshot({path:`${outDir}/_poster_${sc.name}.jpg`,type:'jpeg',quality:88});
  console.log(sc.name,'ok');await p.close()}
-await b.close()})();
+await b.close()}
+module.exports={logoSVG,LOGOJS,renderAll,G,BONE,MIST,GOLD,GR,SIL};
+if(require.main===module)renderAll(scenes,process.argv[2]);

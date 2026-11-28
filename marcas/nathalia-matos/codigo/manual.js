@@ -4,8 +4,9 @@ const kit=fs.readdirSync('out/kit').filter(f=>/\.(png|svg)$/.test(f));
 const feed=fs.readdirSync('out/feed').sort();
 const anim=[['abertura-logo-feed','Abertura do logo','Feed 4:5 · 7 s'],['abertura-logo-stories','Abertura do logo','Stories e Reels 9:16 · 7 s'],['agenda-aberta-stories','Agenda aberta','Stories 9:16 · 8 s'],['manifesto','Manifesto','Feed 4:5 · 8 s'],['papelaria','Papelaria','Feed 4:5 · 8 s'],['monograma-loop','Monograma em loop','Quadrado 1:1 · 6 s, emenda sem corte']];
 const animF=anim.map(a=>P+a[0]+'.mp4');
+const reels=fs.readdirSync('out/reels').filter(f=>f.startsWith(P));
 const pap=fs.readdirSync('out/papelaria').filter(f=>f.startsWith(P));
-const ALL=[...kit,...feed,...pap,...animF];
+const ALL=[...kit,...feed,...pap,...animF,...reels];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const CHK='repeating-conic-gradient(#E6E5E1 0 25%,#F2F1EE 0 50%) 0 0/18px 18px';
 function tile(label,base,bg,{wide=false,dark=false,pad='12%'}={}){
@@ -106,6 +107,15 @@ ul.changes b{font-weight:500;display:block}
 .vid video{display:block;width:100%;background:#ECEBE8}
 .vid figcaption{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .vid figcaption b{font-weight:500;display:block;font-size:14px}.vid figcaption small{font-size:12px;color:var(--mute)}
+.rl{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:start}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.steps li::before{content:counter(s,decimal-leading-zero);font:400 18px var(--display);color:var(--gold)}
+.steps b{font-weight:500}.steps small{display:block;color:var(--mute);font-size:12px;letter-spacing:.08em}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:26px}
+.piece{background:var(--paper);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--soft)}
+.piece b{color:var(--ink);font-weight:500;font-size:14px}.piece img{background:#4a4a4e;padding:10px;max-height:120px;object-fit:contain}
+@media (max-width:640px){.rl{grid-template-columns:1fr}}
 .tip{max-width:720px;margin:20px auto 0;font-size:14px;color:var(--soft);text-align:center}
 .lb{position:fixed;inset:0;background:rgba(20,20,22,.92);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
@@ -117,7 +127,7 @@ footer{padding-block:48px 64px;text-align:center;border-top:1px solid var(--line
 @media (max-width:640px){.sh{grid-template-columns:1fr}.sh .lead{grid-column:1}.sh .num{padding:0}.compare,.type,.pp{grid-template-columns:1fr}.grid,.grid.big{grid-template-columns:1fr 1fr}.tile figcaption{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<nav class="top"><div class="wrap"><img src="dl/${P}monograma-premium.svg" alt="NM"><div class="links"><a href="#antes">O que mudou</a><a href="#logo">Logo</a><a href="#fundos">Fundos</a><a href="#monograma">Monograma</a><a href="#aplicacoes">Aplicações</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#regras">Regras</a><a href="#papelaria">Papelaria</a><a href="#feed">Feed</a><a href="#animadas">Animadas</a></div></div></nav>
+<nav class="top"><div class="wrap"><img src="dl/${P}monograma-premium.svg" alt="NM"><div class="links"><a href="#antes">O que mudou</a><a href="#logo">Logo</a><a href="#fundos">Fundos</a><a href="#monograma">Monograma</a><a href="#aplicacoes">Aplicações</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#regras">Regras</a><a href="#papelaria">Papelaria</a><a href="#feed">Feed</a><a href="#animadas">Animadas</a><a href="#reels">Reels</a></div></div></nav>
 <main class="wrap">
 <div class="hero"><img class="lg" src="dl/${P}logo-principal-premium.svg" alt="Nathalia Matos Lash Design">
 <h1>Manual da marca</h1><p>Logo redesenhado em vetor, todas as versões prontas para usar, cores, fontes, papelaria para gráfica e 12 artes de apresentação e 6 animações para o Instagram. Toque em ↓ PNG ou ↓ SVG em qualquer quadro.</p>
@@ -152,6 +162,18 @@ ${sec('feed','10','Feed de apresentação','12 artes em 1080 × 1350 px. Toque n
 <div style="text-align:center"><button class="cta" id="feedall">↓ Baixar as 12 artes</button></div>`)}
 ${sec('animadas','11','Artes animadas','Vídeos MP4 prontos para Reels, Stories e feed. Sem música, para você escolher o áudio direto no Instagram.',`<div class="vids">${anim.map(([f,t,d])=>`<figure class="vid"><video src="dl/${P}${f}.mp4" poster="img/poster-${f}.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span><b>${t}</b><small>${d}</small></span><button class="dl" data-f="${P}${f}.mp4">↓ MP4</button></figcaption></figure>`).join('')}</div>
 <p class="tip">Dica: poste a abertura do logo como Reels e fixe no perfil. A agenda aberta funciona bem nos Stories com o sticker de link do WhatsApp por cima do botão.</p>`)}
+${sec('reels','12','Reels antes e depois','Modelo no formato antes, passada de mão, depois e encerramento com o @. Os quadros pontilhados mostram onde entram os vídeos da Nathalia.',`<div class="rl"><figure class="vid"><video src="dl/${P}reels-modelo.mp4" poster="img/poster-reels-modelo.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span><b>Modelo completo</b><small>9:16 · 15 s</small></span><button class="dl" data-f="${P}reels-modelo.mp4">↓ MP4</button></figcaption></figure>
+<div><p class="lbl" style="margin:0 0 14px">Como gravar</p><ol class="steps">
+<li><span><b>Antes</b> · cliente de olhos fechados ou de máscara, celular na vertical, olhando para a câmera.<small>3 A 4 SEGUNDOS</small></span></li>
+<li><span><b>Transição</b> · a Nathalia passa a mão na frente da lente, bem perto, cobrindo tudo.<small>1 SEGUNDO</small></span></li>
+<li><span><b>Depois</b> · comece a gravar com a mão na lente, tire a mão e a cliente abre os olhos e sorri.<small>4 A 6 SEGUNDOS</small></span></li>
+<li><span><b>Close</b> · aproxime dos cílios, de lado, com luz de frente.<small>2 SEGUNDOS</small></span></li>
+<li><span><b>Encerramento</b> · cole o vídeo de encerramento no final.<small>4 SEGUNDOS</small></span></li></ol>
+<p style="font-size:14px;color:var(--soft);margin-top:18px">No CapCut: junte os vídeos, cole a <b>transição</b> por cima do corte entre o antes e o depois e use <b>Recortar &gt; Chroma key</b> para tirar o verde. Coloque as <b>etiquetas</b> como sobreposição. No Instagram, dá para colocar as etiquetas como figurinha de foto.</p></div></div>
+<div class="pieces">
+<div class="piece"><b>Transição com fundo verde</b>Varredura grafite com o monograma, 1,4 s.<button class="dl" data-f="${P}reels-transicao-chroma.mp4">↓ MP4</button></div>
+<div class="piece"><b>Encerramento</b>Monograma, Instagram, @lash_matos e WhatsApp, 4,5 s.<button class="dl" data-f="${P}reels-encerramento.mp4">↓ MP4</button></div>
+${reels.filter(f=>f.includes('etiqueta')).map(f=>`<div class="piece"><img src="dl/${f}" alt=""><b>${f.replace(P+'etiqueta-','').replace('.png','').replace(/-/g,' ')}</b><button class="dl" data-f="${f}">↓ PNG</button></div>`).join('')}</div>`)}
 </main>
 <footer><div class="wrap">Nathalia Matos · Lash Design · Manual da marca · NYDE Creative</div></footer>
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><div class="row"><button class="ghost" id="lbp">‹</button><button id="lbs">Salvar arte</button><button class="ghost" id="lbn">›</button><button class="ghost" id="lbx">Fechar</button></div></div>
@@ -171,7 +193,7 @@ async function saveFile(f,btn){btn&&btn.classList.add('busy');try{const r=await 
 document.addEventListener('click',e=>{const b=e.target.closest('.dl');if(b)saveFile(b.dataset.f,b);
  const s=e.target.closest('.sw');if(s){const h=s.dataset.hex;navigator.clipboard?.writeText(h).then(()=>say('Cor '+h+' copiada.'),()=>say('Código da cor: '+h))}});
 async function zip(list,name,btn){if(!window.JSZip){say('Não deu para montar o .zip aqui.');return}btn.disabled=true;const z=new JSZip();let n=0;
- for(const f of list){const r=await fetch('dl/'+f);const folder=f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
+ for(const f of list){const r=await fetch('dl/'+f);const folder=f.includes('reels-')||f.includes('etiqueta')?'reels/':f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
  const blob=await z.generateAsync({type:'blob'});say('');btn.disabled=false;await save(name,blob)}
 document.getElementById('all').onclick=e=>zip(ALL,'nathalia-matos-identidade-visual.zip',e.currentTarget);
 document.getElementById('feedall').onclick=e=>zip(FEED,'nathalia-matos-feed.zip',e.currentTarget);
@@ -184,5 +206,5 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 </script>`;
 fs.writeFileSync('out/site/index.html',html);
 const files={'img/antes.jpg':'out/site/img/antes.jpg','jszip.min.js':'out/site/jszip.min.js'};
-for(const f of kit)files['dl/'+f]='out/kit/'+f;for(const f of feed)files['dl/'+f]='out/feed/'+f;for(const f of pap)files['dl/'+f]='out/papelaria/'+f;for(const a of anim){files['dl/'+P+a[0]+'.mp4']='out/animadas/'+P+a[0]+'.mp4';files['img/poster-'+a[0]+'.jpg']='out/animadas/_poster_'+a[0]+'.jpg'}
+for(const f of kit)files['dl/'+f]='out/kit/'+f;for(const f of feed)files['dl/'+f]='out/feed/'+f;for(const f of pap)files['dl/'+f]='out/papelaria/'+f;for(const f of reels)files['dl/'+f]='out/reels/'+f;files['img/poster-reels-modelo.jpg']='out/reels/_poster_reels-modelo.jpg';for(const a of anim){files['dl/'+P+a[0]+'.mp4']='out/animadas/'+P+a[0]+'.mp4';files['img/poster-'+a[0]+'.jpg']='out/animadas/_poster_'+a[0]+'.jpg'}
 fs.writeFileSync('out/files.json',JSON.stringify(files));console.log(Object.keys(files).length)
