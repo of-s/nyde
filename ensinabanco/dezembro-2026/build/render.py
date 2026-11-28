@@ -37,6 +37,11 @@ FONTS = "".join(
     for w, n in [(400, "Regular"), (500, "Medium"), (600, "SemiBold"), (700, "Bold"), (800, "ExtraBold")]
 )
 LOGO = _logo_b64()
+# selo verificado azul
+VERIFIED = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1D9BF0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81'
+            'c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12'
+            's.88 2.67 2.19 3.34c-.46 1.39-.2 2.9.81 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19'
+            'c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path fill="#fff" d="M10.54 16.2l-3.6-3.6 1.41-1.41 2.19 2.19 4.89-4.89 1.41 1.41z"/></svg>')
 
 # ---------------------------------------------------------------- atmosferas
 
@@ -73,9 +78,14 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);pos
   -webkit-font-smoothing:antialiased}
 .top{position:absolute;z-index:5;top:72px;left:90px;right:90px;display:flex;align-items:center;justify-content:space-between}
 .badge{display:flex;align-items:center;gap:18px}
-.logo{background:#0B0C0F;border-radius:20px;padding:14px 18px;display:flex;align-items:center}
-.logo img{height:46px;display:block}
-.handle{font-weight:600;font-size:26px;color:var(--sub)}
+.logo{width:104px;height:104px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#2FC6D6,#35E08F);flex:none}
+.logo div{width:100%;height:100%;border-radius:50%;background:#0B0C0F;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 4px var(--ring-gap,transparent)}
+.logo img{width:70%;display:block}
+.who{display:flex;flex-direction:column;gap:2px}
+.name{font-weight:700;font-size:32px;line-height:1.1;display:flex;align-items:center;gap:10px}
+.name svg{width:32px;height:32px;flex:none}
+.handle{font-weight:500;font-size:25px;color:var(--sub)}
 .count{font-weight:700;font-size:24px;background:#0F1419;color:#fff;border-radius:999px;padding:8px 20px}
 .safe{position:absolute;left:90px;right:90px;top:190px;bottom:200px;display:flex;flex-direction:column;justify-content:center}
 .chip{align-self:flex-start;background:var(--chip-bg);color:var(--chip-fg);font-weight:700;font-size:24px;
@@ -139,8 +149,8 @@ def page(theme, inner, i=None, total=None, swipe=False, top=True, extra_css=""):
     head = ""
     if top:
         count = f'<div class="count">{i}/{total}</div>' if total and total > 1 else ""
-        head = (f'<div class="top"><div class="badge"><div class="logo"><img src="data:image/png;base64,{LOGO}"></div>'
-                f'<div class="handle">@ensinabanco</div></div>{count}</div>')
+        head = (f'<div class="top"><div class="badge"><div class="logo"><div><img src="data:image/png;base64,{LOGO}"></div></div>'
+                f'<div class="who"><div class="name">Ensina Banco{VERIFIED}</div><div class="handle">@ensinabanco</div></div></div>{count}</div>')
     sw = '<div class="swipe">Arrasta <span>&rarr;</span></div>' if swipe else ""
     bar = progress(i, total, theme) if total and total > 1 else ""
     if t.get("lh"):
