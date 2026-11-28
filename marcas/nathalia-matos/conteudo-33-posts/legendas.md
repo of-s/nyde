@@ -1,6 +1,6 @@
-# Nathalia Matos · 30 posts (30/11 a 30/12)
+# Nathalia Matos · 33 posts (29/11 a 31/12)
 
-## 01 · 30/11 · Agenda
+## 01 · 29/11 · Agenda
 
 A agenda de dezembro está aberta ✨
 
@@ -12,7 +12,20 @@ Se você quer chegar linda no Natal e no Réveillon, o melhor momento para reser
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 02 · 01/12 · Tendência
+## 02 · 30/11 · Procedimento
+
+Volume Brasileiro 🤍
+
+O queridinho de quem quer volume sem perder a naturalidade. Os fios em formato de Y deixam o olhar cheio e, ao mesmo tempo, leve.
+
+✨ Efeito: cheio, leve e natural
+✨ Ideal para: acordar pronta todos os dias
+
+📲 Agende pelo WhatsApp (21) 98802-3290
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 03 · 01/12 · Tendência
 
 Menos exagero, mais você 🤍
 
@@ -24,7 +37,7 @@ Quer um olhar natural e marcante? Me chama 💬
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 03 · 02/12 · Curiosidade
+## 04 · 02/12 · Curiosidade
 
 Você sabia? 👁️
 
@@ -36,7 +49,7 @@ Um estudo de 2020 calculou esse ciclo completo em cerca de 90 dias. Como cada fi
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 04 · 03/12 · Cuidados
+## 05 · 03/12 · Cuidados
 
 Acabou de fazer sua extensão? Salva esse post 📌
 
@@ -51,7 +64,7 @@ Cuidando bem, a extensão dura muito mais 🤍
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 05 · 04/12 · Agenda
+## 06 · 04/12 · Agenda
 
 Não deixe para a última hora ⏳
 
@@ -63,7 +76,20 @@ Por aqui, os horários de dezembro já estão abertos.
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 06 · 05/12 · Tendência
+## 07 · 05/12 · Procedimento
+
+Volume Fox 🦊
+
+O famoso olhar gatinho. Os fios ficam mais longos no canto externo e puxam o olhar para cima, como um delineado que não sai nunca. É uma das tendências mais pedidas de 2026.
+
+✨ Efeito: alongado e levantado
+✨ Ideal para: quem quer um olhar sensual
+
+📲 Agende pelo WhatsApp (21) 98802-3290
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 08 · 06/12 · Tendência
 
 Já pensou em cílios marrons? 🤎
 
@@ -73,7 +99,7 @@ Dá até para misturar marrom e preto para criar profundidade. Quer testar? Me c
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 07 · 06/12 · Curiosidade
+## 09 · 07/12 · Curiosidade
 
 Curiosidade de bastidor 🔬
 
@@ -83,7 +109,7 @@ A maioria dos fabricantes indica algo entre 40% e 60% de umidade. Por isso eu ac
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 08 · 07/12 · Cuidados
+## 10 · 08/12 · Cuidados
 
 Sim, cílio com extensão precisa ser lavado 🫧
 
@@ -98,19 +124,34 @@ Cílio limpo dura mais e fica mais bonito 🤍
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 09 · 08/12 · Técnicas
+## 11 · 09/12 · Procedimentos
 
 Qual combina com você? 👀
 
-▫️ Clássico: um fio em cada fio natural. Efeito rímel, bem natural.
-▫️ Híbrido: mistura fio a fio e leques. Natural com mais preenchimento.
-▫️ Volume: leques de fios finíssimos. Olhar marcante e cheio.
+▫️ Volume Brasileiro: natural e leve
+▫️ Volume Fox: olhar alongado, efeito gatinho
+▫️ Volume Glamour: marcante para festas
+▫️ Mega Volume: o máximo de volume
+▫️ Lash Lifting: seus próprios fios curvados
 
-Na avaliação eu olho seus fios e o formato do seu olho para indicar a melhor opção. Me conta nos comentários qual é a sua 👇
+Me conta nos comentários qual é a sua, e na avaliação eu indico o melhor para o formato do seu olho 💬
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 10 · 09/12 · Tendência
+## 12 · 10/12 · Procedimento
+
+Volume Glamour ✨
+
+Para quem quer chegar e ser notada. Mais densidade e curvatura para um olhar sofisticado, perfeito para as festas de fim de ano.
+
+✨ Efeito: marcante e sofisticado
+✨ Ideal para: festas, eventos e fotos
+
+📲 Agende pelo WhatsApp (21) 98802-3290
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 13 · 11/12 · Tendência
 
 O efeito molhado chegou para o verão 💧
 
@@ -120,7 +161,7 @@ Fica lindo em foto e combina demais com as festas de fim de ano. Quer para o Ré
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 11 · 10/12 · Agenda
+## 14 · 12/12 · Agenda
 
 Planeje seu olhar para as festas 🗓️
 
@@ -133,7 +174,7 @@ Quer ajuda para encaixar no seu calendário?
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 12 · 11/12 · Mito ou verdade
+## 15 · 13/12 · Mito ou verdade
 
 Mito ou verdade? 🤔
 
@@ -145,7 +186,7 @@ Com a espessura certa e manutenção em dia, seus fios continuam crescendo e cai
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 13 · 12/12 · Cuidados
+## 16 · 14/12 · Cuidados
 
 Anota essa 📝
 
@@ -155,7 +196,20 @@ Prefira demaquilante sem óleo e passe cremes longe da linha dos cílios. Sua ma
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 14 · 13/12 · Tendência
+## 17 · 15/12 · Procedimento
+
+Mega Volume 🖤
+
+O máximo de volume. Leques com vários fios ultrafinos em cada fio natural criam um olhar denso, escuro e poderoso, sem pesar.
+
+✨ Efeito: denso e dramático
+✨ Ideal para: quem ama um olhar poderoso
+
+📲 Agende pelo WhatsApp (21) 98802-3290
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 18 · 16/12 · Tendência
 
 Cada olhar é único 👁️
 
@@ -165,7 +219,7 @@ Uma das tendências mais fortes de 2026 é abandonar o "modelo pronto". Em vez d
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 15 · 14/12 · Técnicas
+## 19 · 17/12 · Técnicas
 
 O que acontece antes da aplicação? ✍️
 
@@ -180,7 +234,7 @@ Antes de colar o primeiro fio, eu faço o mapeamento do seu olhar:
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 16 · 15/12 · Presente
+## 20 · 18/12 · Presente
 
 Procurando presente de Natal? 🎁
 
@@ -191,7 +245,7 @@ Me chama para montar o seu 💌
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 17 · 16/12 · Curiosidade
+## 21 · 19/12 · Curiosidade
 
 Curiosidade do dia 👁️
 
@@ -201,7 +255,20 @@ Deixe a remoção com quem entende 🤍
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 18 · 17/12 · Técnicas
+## 22 · 20/12 · Procedimento
+
+Lash Lifting 🌿
+
+Para quem quer os próprios cílios curvados e realçados, sem extensão. O efeito dura de 6 a 8 semanas e é perfeito para quem ama praticidade.
+
+✨ Efeito: curvatura natural
+✨ Ideal para: quem quer praticidade
+
+📲 Agende pelo WhatsApp (21) 98802-3290
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 23 · 21/12 · Técnicas
 
 Pergunta que eu mais escuto 😌
 
@@ -211,41 +278,7 @@ Muita cliente aproveita e tira um cochilo 😴✨
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 19 · 18/12 · Cuidados
-
-Rímel com extensão? 🙅‍♀️
-
-Não precisa! A extensão já dá cor, volume e curvatura. O rímel acumula na raiz, dificulta a limpeza diária e pode enfraquecer a cola.
-
-Acordar pronta é uma das melhores partes 😍
-
-#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
-
-## 20 · 19/12 · Tendência
-
-O olhar gatinho continua em alta 🦊
-
-No fox eye, os fios ficam mais longos no canto externo e puxam o olhar para cima, como um delineado que não sai nunca.
-
-Aliás, é o mesmo desenho do cílio da nossa marca 🤍
-Quer experimentar nas festas?
-
-#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
-
-## 21 · 20/12 · Segurança
-
-Sua saúde vem antes de tudo 🛡️
-
-✔️ Cola com registro na Anvisa
-✔️ Teste de sensibilidade para quem já teve alergia nas pálpebras
-✔️ Material descartável e higienizado
-✔️ Ambiente com umidade controlada
-
-Se você tem alergia, blefarite ou olho muito sensível, me conta antes do atendimento. Vamos avaliar juntas o melhor caminho 🤍
-
-#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
-
-## 22 · 21/12 · Agenda
+## 24 · 22/12 · Agenda
 
 Últimos horários antes do Natal 🎄
 
@@ -255,7 +288,27 @@ Restam poucas vagas para quem quer chegar com o olhar pronto na ceia. Corre!
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 23 · 22/12 · Verão
+## 25 · 23/12 · Cuidados
+
+Rímel com extensão? 🙅‍♀️
+
+Não precisa! A extensão já dá cor, volume e curvatura. O rímel acumula na raiz, dificulta a limpeza diária e pode enfraquecer a cola.
+
+Acordar pronta é uma das melhores partes 😍
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 26 · 24/12 · Natal
+
+Feliz Natal 🎄✨
+
+Obrigada a cada cliente que confiou o olhar a mim este ano. Que a sua noite seja cheia de amor, fotos lindas e muita luz.
+
+Com carinho, Nathalia 🤍
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 27 · 25/12 · Verão
 
 Verão e extensão combinam sim ☀️🌊
 
@@ -268,27 +321,7 @@ O protetor solar também tem óleo, então passe com cuidado perto dos olhos �
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 24 · 23/12 · Saúde
-
-Informação importante ⚠️
-
-Ardor, coceira, vermelhidão ou inchaço depois da extensão não são normais. Oftalmologistas alertam que irritações e inflamações nas pálpebras, como a blefarite, precisam de avaliação quando os sintomas persistem.
-
-Se acontecer, me avise na hora e procure um oftalmologista. A higiene diária é a melhor prevenção 🤍
-
-#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
-
-## 25 · 24/12 · Natal
-
-Feliz Natal 🎄✨
-
-Obrigada a cada cliente que confiou o olhar a mim este ano. Que a sua noite seja cheia de amor, fotos lindas e muita luz.
-
-Com carinho, Nathalia 🤍
-
-#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
-
-## 26 · 26/12 · Curiosidade
+## 28 · 26/12 · Curiosidade
 
 Qual é a diferença? 🤔
 
@@ -299,7 +332,20 @@ Os dois deixam o olhar lindo. Na avaliação a gente escolhe juntas 💬
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 27 · 27/12 · Tendência
+## 29 · 27/12 · Segurança
+
+Sua saúde vem antes de tudo 🛡️
+
+✔️ Cola com registro na Anvisa
+✔️ Teste de sensibilidade para quem já teve alergia nas pálpebras
+✔️ Material descartável e higienizado
+✔️ Ambiente com umidade controlada
+
+Se você tem alergia, blefarite ou olho muito sensível, me conta antes do atendimento. Vamos avaliar juntas o melhor caminho 🤍
+
+#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
+
+## 30 · 28/12 · Tendência
 
 Beleza com consciência 🌿
 
@@ -309,7 +355,7 @@ Beleza que faz bem para você e para o mundo 🤍
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 28 · 28/12 · Cuidados
+## 31 · 29/12 · Cuidados
 
 Sua extensão também precisa de uma boa noite 😴
 
@@ -322,7 +368,7 @@ Pequenos hábitos, cílios perfeitos por mais tempo ✨
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 29 · 29/12 · Tecnologia
+## 32 · 30/12 · Tecnologia
 
 O futuro do lash design já começou 📱
 
@@ -332,7 +378,7 @@ A tecnologia ajuda, mas o olhar treinado continua sendo o principal 🤍
 
 #lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos
 
-## 30 · 30/12 · Réveillon
+## 33 · 31/12 · Réveillon
 
 Feliz Ano Novo ✨🥂
 

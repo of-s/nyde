@@ -13,7 +13,7 @@ let PTS=[];const EVENTS=[];
 // --- timeline
 const W1=['Seu','olhar','merece','cuidado.'],T1=W1.map((_,i)=>.35+.78*i);
 const P2=[['Cada fio','no lugar certo.'],['Leve,','natural,'],['feito para','durar.'],['Do seu jeito,','para o seu olhar.']],T2=3.6,HP=1.15;
-const T3=T2+HP*3+.35,T4=T3+.85,T5=T4+3.2,SV=['Volume brasileiro','Fio a fio','Efeito molhado','Lash lifting','Manutenção'],CUT=.5,T6=T5+SV.length*CUT,T7=T6+2.3,END=T7+2.9;
+const T3=T2+HP*3+.35,T4=T3+.85,T5=T4+3.2,SV=['Volume Brasileiro','Volume Fox','Volume Glamour','Lash Lifting','Mega Volume'],CUT=.5,T6=T5+SV.length*CUT,T7=T6+2.3,END=T7+2.9;
 T1.forEach(t=>EVENTS.push(['bounce',t]));for(let k=0;k<3;k++)EVENTS.push(['swing',T2+HP*(k+.5)]);EVENTS.push(['fan',T3]);EVENTS.push(['lamp',T4+.6]);
 SV.forEach((_,i)=>EVENTS.push(['cut',T5+i*CUT]));EVENTS.push(['particles',T6]);EVENTS.push(['riser',T7-1.3]);EVENTS.push(['impact',T7]);
 window.META={END,EVENTS};
