@@ -152,6 +152,21 @@ ul.changes b{font-weight:500;display:block}
 .capas{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}.capas figure{margin:0;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:13px}.capas img{width:100%;max-width:120px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .dicas{margin-top:40px;background:var(--paper);border:1px solid var(--line);padding:22px}
 img[data-g]{cursor:zoom-in}
+.hero{padding-block:34px 10px}.hero img.lg{width:min(300px,62%)}
+.hsub{font:400 12px/1.5 var(--body)!important;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)!important;margin-top:18px!important}
+.hub{padding-block:10px 40px;display:flex;flex-direction:column;align-items:center}.hub>.hg{align-self:stretch;max-width:760px;margin-inline:auto;width:100%}.hgrid{width:100%}.hg{margin:26px 0 12px}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px}
+
+.hb{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:8px 8px 12px;min-width:0}
+.hb:hover{border-color:var(--ink)}.hb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ht{display:block;aspect-ratio:4/5;overflow:hidden;background:#ECEBE8;margin-bottom:6px}
+.hgrid.sm .ht{aspect-ratio:1}
+.ht img{width:100%;height:100%;object-fit:cover;display:block}
+.hb b{font:500 13px/1.25 var(--body)}.hb small{font-size:11px;line-height:1.3;color:var(--mute)}
+@media (min-width:700px){.hgrid{gap:14px}.hb b{font-size:15px}.hb small{font-size:12px}}
+.sw4{display:grid!important;grid-template-columns:1fr 1fr}.sw4 i{display:block}
+.ht em{display:flex;height:100%;align-items:center;justify-content:center;font:400 46px var(--display);font-style:normal;background:#232325;color:#ECEBE8}
+.hall{text-align:center;margin-top:28px}
 .tip{max-width:720px;margin:20px auto 0;font-size:14px;color:var(--soft);text-align:center}
 .lb{position:fixed;inset:0;background:rgba(20,20,22,.97);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
@@ -166,8 +181,25 @@ footer{padding-block:48px 64px;text-align:center;border-top:1px solid var(--line
 <nav class="top"><div class="wrap"><img src="dl/${P}monograma-premium.svg" alt="NM"><div class="links"><a href="#antes">O que mudou</a><a href="#logo">Logo</a><a href="#fundos">Fundos</a><a href="#monograma">Monograma</a><a href="#aplicacoes">Aplicações</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#regras">Regras</a><a href="#papelaria">Papelaria</a><a href="#feed">Feed</a><a href="#animadas">Animadas</a><a href="#reels">Antes e depois</a><a href="#carrossel">Carrossel</a><a href="#reels-som">Reels com som</a><a href="#conteudo">33 posts</a><a href="#natal">Natal em prata</a></div></div></nav>
 <main class="wrap">
 <div class="hero"><img class="lg" src="dl/${P}logo-principal-premium.svg" alt="Nathalia Matos Lash Design">
-<h1>Manual da marca</h1><p>Logo redesenhado em vetor, todas as versões prontas para usar, cores, fontes, papelaria para gráfica e 12 artes de feed, 33 posts de conteúdo, carrossel de 20 slides, logo em movimento e reels com som para o Instagram. Toque em ↓ PNG ou ↓ SVG em qualquer quadro.</p>
-<button class="cta" id="all">↓ Baixar tudo (.zip)</button><div class="status" id="st" role="status"></div></div>
+<p class="hsub">Manual da marca · tudo pronto para usar e postar</p></div>
+<div class="hub"><p class="lbl hg">Para postar</p><div class="hgrid">${[
+['natal','Natal em prata','6 posts, 10 stories e capas',`dl/${P}natal-agenda-de-natal.jpg`],
+['conteudo','33 posts','Calendário até 31/12',`dl/${P}conteudo-02.jpg`],
+['carrossel','Carrossel','20 slides',`dl/${P}carrossel-01-capa.jpg`],
+['reels-som','Reels com som','Acelera e Manifesto',`img/poster-reels-acelera-retrato.jpg`],
+['animadas','Logo em movimento','Vídeos sem som',`img/p-${P}movimento-cilios-escuro.jpg`],
+['reels','Antes e depois','Modelo de Reels',`img/poster-reels-modelo.jpg`]].map(([id,t,d,src])=>`<a class="hb" href="#${id}"><span class="ht"><img src="${src}" alt=""></span><b>${t}</b><small>${d}</small></a>`).join('')}</div>
+<p class="lbl hg">Marca</p><div class="hgrid sm">${[
+['logo','Logo',`dl/${P}logo-principal-para-fundo-escuro.svg`,'#232325'],
+['fundos','Fundos e fotos',`dl/${P}logo-sobre-foto-4x5.jpg`,''],
+['monograma','Monograma',`dl/${P}monograma-premium.svg`,'#F7F6F3'],
+['aplicacoes','Aplicações',`dl/${P}avatar-foto-selo.png`,'#ECEBE8'],
+['papelaria','Papelaria',`dl/${P}cartao-visita-frente.jpg`,''],
+['cores','Cores','','sw'],
+['tipografia','Tipografia','','aa'],
+['regras','Regras de uso',`dl/${P}monograma-preto.svg`,'#fff'],
+['feed','Feed da marca',`dl/${P}post-04.jpg`,'']].map(([id,t,src,bg])=>`<a class="hb" href="#${id}"><span class="ht ${bg==='sw'?'sw4':''}" style="${bg&&bg!=='sw'&&bg!=='aa'?'background:'+bg+';padding:14%':''}">${bg==='sw'?'<i style="background:#232325"></i><i style="background:linear-gradient(110deg,#8E8E93,#E4E4E7 50%,#8E8E93)"></i><i style="background:#C6A867"></i><i style="background:#ECEBE8"></i>':bg==='aa'?'<em>Aa</em>':`<img src="${src}" alt="" style="${bg?'object-fit:contain':''}">`}</span><b>${t}</b></a>`).join('')}</div>
+<div class="hall"><button class="cta ghostb" id="all">↓ Baixar tudo (.zip)</button><div class="status" id="st" role="status"></div></div></div>
 ${sec('antes','01','O que mudou','Juntei o melhor das três versões e redesenhei tudo em vetor, para ficar nítido do favicon à fachada.',`
 <div class="compare"><figure><img src="img/antes.jpg" alt="Logo anterior"><figcaption><b>Antes</b>Imagem com efeito 3D, só funciona em fundo branco e perde qualidade ao ampliar.</figcaption></figure>
 <figure><img src="dl/${P}fundo-premium-no-osso.svg" alt="Logo novo"><figcaption><b>Depois</b>Vetor limpo, versões chapadas para bordado, carimbo e gravação, e versões para fundo escuro.</figcaption></figure></div>
@@ -246,8 +278,9 @@ const FEED=${JSON.stringify(feed)},ALL=${JSON.stringify(ALL)};const SETS={nf:${J
 const st=document.getElementById('st');let dlP=null;
 const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
 function say(t){st.textContent=t}
+function aDown(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 async function save(name,blob){const dl=await getDl();
- if(!dl){window.open(URL.createObjectURL(blob),'_blank');return}
+ if(!dl){aDown(name,blob);return}
  try{await dl.save({filename:name,data:blob})}catch(e){const c=e&&e.code;
   if(c==='declined')return; if(c==='rate_limited'){say('Aguarde um instante e toque de novo.');return}
   if(c==='host_unavailable'||c==='unavailable'||c==='not_granted'){say('Este app não salva arquivos. Abra o link no navegador do celular ou no computador.');return}
@@ -259,7 +292,7 @@ async function zip(list,name,btn){if(!window.JSZip){say('Não deu para montar o 
  for(const f of list){const r=await fetch('dl/'+f);const folder=(f.includes('natal-')||f.includes('story-')||f.includes('capa-destaque'))?'natal-em-prata/':f.includes('conteudo-')?'conteudo-33-posts/':f.includes('carrossel-')?'carrossel/':f.includes('movimento-')?'movimento/':f.includes('acelera')||f.includes('reels-manifesto')?'reels-com-som/':f.includes('reels-')||f.includes('etiqueta')?'reels/':f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
  const blob=await z.generateAsync({type:'blob'});say('');btn.disabled=false;await save(name,blob)}
 async function gallery(btn){const key=btn.dataset.set,list=SETS[key],out=btn.parentElement.querySelector('.gst')||btn.parentElement.nextElementSibling;const dl=await getDl();
- if(!dl){out.textContent='Abra este link no navegador do celular para salvar.';return}
+ if(!dl){btn.disabled=true;for(let i=0;i<list.length;i++){out.textContent='Baixando '+(i+1)+' de '+list.length+'…';const r=await fetch('dl/'+list[i]);aDown(list[i],await r.blob());await new Promise(z=>setTimeout(z,700))}btn.disabled=false;out.textContent='Pronto: '+list.length+' arquivos.';return}
  btn.disabled=true;let i=POS[key]||0;
  for(;i<list.length;i++){out.textContent='Salvando '+(i+1)+' de '+list.length+'…';const f=list[i];
   try{const r=await fetch('dl/'+f);await dl.save({filename:f,data:await r.blob()})}catch(e){const c=e&&e.code;POS[key]=i;btn.disabled=false;
