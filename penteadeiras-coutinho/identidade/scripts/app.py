@@ -8,7 +8,7 @@ D = sys.argv[1]; DL = f"{D}/dl"; os.makedirs(DL, exist_ok=True)
 TPL = sys.argv[2]
 def cp(src):
     shutil.copy(src, DL); return os.path.basename(src)
-for sub in ("marca", "conteudo", "colecao-dezembro", "videos", "papelaria", "posteres", "movimento", "site"):
+for sub in ("marca", "conteudo", "colecao-dezembro", "humor", "videos", "papelaria", "posteres", "movimento", "site"):
     for f in os.listdir(f"{R}/{sub}"):
         if f != "head.html": cp(f"{R}/{sub}/{f}")
 for f in sorted(os.listdir(f"{R}/feed")):
@@ -40,6 +40,8 @@ est = [dict(f=f"{P}-estilo-{i:02d}-{e['id']}.jpg", t="img", r="4/5", c="estilos"
 car = [dict(f=f"{P}-carrossel-{i:02d}.jpg", t="img", r="4/5", c="carrossel", n=f"Slide {i} de {len(CARROSSEL)}", cap=CAP_CARROSSEL) for i in range(1, len(CARROSSEL) + 1)]
 COL = json.load(open(f"{H}/conteudo/colecao.json"))
 col = [dict(f=c["f"], t="img", r="3/4", c="colecao", n=f"Nº {c['nr']:02d} · {c['n']}", cap=c["cap"], d=c["d"]) for c in COL]
+HU = json.load(open(f"{H}/conteudo/humor.json"))
+hum = [dict(f=x["f"], t="img", r="4/5", c="humor", n=x["n"], cap=x["cap"]) for x in HU]
 ED = json.load(open(f"{H}/conteudo/editorial.json"))
 edi = [dict(f=e["f"], t="img", r="4/5", c="editorial", n=e["n"], cap=e["cap"]) for e in ED]
 sto = [dict(f=f"{P}-story-{s['id']}.jpg", t="img", r="9/16", c="stories", n=plain(s["tit"]), tip=s["tip"]) for s in STORIES]
@@ -70,6 +72,8 @@ qb = [next(f for f in feed if k in f["f"]) for k in brand_order]; qa = list(cont
 sto_cycle = [s for s in sto if not any(k in s["f"] for k in ("contagem-natal", "feliz-2027"))]
 extras0 = [car[0]] + est[:3] + [vids[0]] + vids[2:5] + est[3:] + [vids[1]] + vids[5:8] + [vids[14], car[0]] + vids[8:14]
 extras = [x for pair in zip(edi, extras0) for x in pair] + extras0[len(edi):]
+# humor a cada 3 dias no Extra, começando em 29/11
+for i, x in enumerate(hum): extras.insert(1 + i * 3, x)
 PLAN = []; d = start; i = 0; si = 0; ei = 0
 while d <= end:
     k = d.strftime("%d/%m")
@@ -85,10 +89,10 @@ while d <= end:
         o = {kk: x[kk] for kk in ("t", "f", "cap", "tip", "poster") if kk in x}; o.update(lab=lab, sec=sec)
         if v: o["v"] = 1
         return o
-    exl = "Revista" if ex.get("c") == "editorial" else "Carrossel" if ex.get("c") == "carrossel" else "Reels" if ex.get("t") == "vid" else "Estilo"
+    exl = "Humor" if ex.get("c") == "humor" else "Revista" if ex.get("c") == "editorial" else "Carrossel" if ex.get("c") == "carrossel" else "Reels" if ex.get("t") == "vid" else "Estilo"
     PLAN.append(dict(k=k, y=d.year, m=d.month - 1, d=d.day, wd=(d.weekday() + 1) % 7, items=[item(fd, "Feed", fd["c"]), item(st, "Stories", "stories", 1), item(ex, exl, ex.get("c", "som"))]))
     d += dt.timedelta(days=1); i += 1
-posts = col + cont + edi + datas + est + car + sto + feed
+posts = col + hum + cont + edi + datas + est + car + sto + feed
 # ---------- marca ----------
 def k(f, n, bg="#fff", full=0, png=None, pv=None):
     o = dict(f=png or f"{P}-{f}.png", svg=f"{P}-{f}.svg", pv=pv or f"{P}-{f}.svg", t="img", r="1/1", n=n, bg=bg)
@@ -139,8 +143,8 @@ rep = [
  ('href="dl/nathalia-matos-favicon-32.png"', 'href="dl/favicon.png"'), ('href="dl/nathalia-matos-apple-touch-icon-180.png"', 'href="dl/apple-touch-icon.png"'),
  ("--gold:#B39250", "--gold:#B58B56"),
  ('<img src="dl/nathalia-matos-monograma-premium.svg" alt="" class="tlogo"><div class="tname"><b>Nathalia Matos</b><span>Lash Design · manual</span></div>', f'<img src="dl/{P}-monograma-metalico.svg" alt="" class="tlogo"><div class="tname"><b>Penteadeiras Coutinho</b><span>manual</span></div>'),
- ("const CATN={conteudo:'Conteúdo',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};", "const CATN={colecao:'Coleção Dezembro',conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};"),
- ("const cats=['conteudo','natal','anonovo','estilos','carrossel','stories','feed'];", "const cats=['colecao','conteudo','editorial','datas','estilos','carrossel','stories','feed'];"),
+ ("const CATN={conteudo:'Conteúdo',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};", "const CATN={colecao:'Coleção Dezembro',humor:'Humor',conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};"),
+ ("const cats=['conteudo','natal','anonovo','estilos','carrossel','stories','feed'];", "const cats=['colecao','humor','conteudo','editorial','datas','estilos','carrossel','stories','feed'];"),
  ("${PF==='conteudo'?' · uma por dia, de 29/11 a 31/12':''}", "${PF==='conteudo'?' · a data sugerida aparece na arte':''}"),
  ("['antes','Antes e depois','Modelo, transição, encerramento e etiquetas para montar com os vídeos da Nathalia no CapCut.']", "['antes','Antes e depois','A logo antes e depois, etiquetas e encerramento para montar com os vídeos das penteadeiras no CapCut.']"),
  ('<img src="dl/nathalia-matos-logo-principal-premium.svg" alt="Nathalia Matos Lash Design">', f'<img src="dl/{P}-logo-metalica.svg" alt="Penteadeiras Coutinho">'),
@@ -155,8 +159,8 @@ rep = [
 for a, b in rep:
     if a not in s: print("NÃO ACHEI:", a[:70]); continue
     s = s.replace(a, b)
-s = re.sub(r"const CATN=\{[^}]*\};", "const CATN={colecao:'Coleção Dezembro',conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};", s)
-s = re.sub(r"const cats=\[[^\]]*\];", "const cats=['colecao','conteudo','editorial','datas','estilos','carrossel','stories','feed'];", s)
+s = re.sub(r"const CATN=\{[^}]*\};", "const CATN={colecao:'Coleção Dezembro',humor:'Humor',conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};", s)
+s = re.sub(r"const cats=\[[^\]]*\];", "const cats=['colecao','humor','conteudo','editorial','datas','estilos','carrossel','stories','feed'];", s)
 s = re.sub(r"PF==='conteudo'\?'[^']*':''", "PF==='conteudo'?' · a data sugerida aparece na arte':PF==='colecao'?' · poste do Nº 01 ao 12, na ordem, para formar o mosaico':''", s)
 # filtro "Todos": todos os posts num lugar só, e a aba abre nele
 s = s.replace("let PF='conteudo';", "let PF='todos';")
