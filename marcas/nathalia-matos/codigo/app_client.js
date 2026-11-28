@@ -42,7 +42,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Legenda copiada ✓'),()=>toast('Não deu para copiar. Segure o dedo no texto.'));else toast('Segure o dedo no texto para copiar.')}
 /* ---------- helpers de tela ---------- */
 const thumbSrc=it=>it.t==='vid'?(it.poster?it.poster+'?v='+(DATA.V||''):''):'dl/'+it.f+'?v='+(DATA.V||'');
-const CATN={conteudo:'Conteúdo',resultados:'Resultados reais',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};
+const CATN={todos:'Tudo',conteudo:'Conteúdo',resultados:'Resultados reais',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};
 /* ---------- AGENDA ---------- */
 const P=DATA.PLAN;const now=new Date();const tk=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0');
 let SEL=(P.find(p=>p.k===tk&&p.y===now.getFullYear())||P[0]).k,MI=null;
@@ -64,12 +64,12 @@ function agenda(){const p=P.find(x=>x.k===SEL);const dt=new Date(p.y,p.m,p.d);co
  $('#mp').onclick=()=>{MI--;agenda()};$('#mn').onclick=()=>{MI++;agenda()};
  const on=$('#strip .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});if(!window.claude)items.forEach(it=>it.t==='img'&&getFile(it.f).catch(()=>{}));watch()}
 /* ---------- POSTS ---------- */
-let PF='conteudo';
-function posts(){const cats=['conteudo','resultados','natal','anonovo','estilos','carrossel','stories','feed'];const list=DATA.posts.filter(x=>x.c===PF).map(x=>({...x,meta:CATN[x.c]+(x.d?' · '+x.d:'')}));
+let PF='todos';
+function posts(){const cats=['todos','conteudo','resultados','natal','anonovo','estilos','carrossel','stories','feed'];const list=DATA.posts.filter(x=>PF==='todos'||x.c===PF).map(x=>({...x,meta:CATN[x.c]+(x.d?' · '+x.d:'')}));
  const r=PF==='stories'?'9/16':'4/5';
  app.innerHTML=`<section class="view wrap"><p class="eyb">Biblioteca</p><h1 class="h1">Posts <i>prontos</i></h1><p class="sub">Toque numa arte para ver grande, copiar a legenda e salvar.</p>
- <div class="chips">${cats.map(c=>`<button class="chip${c===PF?' on':''}" data-c="${c}">${CATN[c]}<small>${DATA.posts.filter(x=>x.c===c).length}</small></button>`).join('')}</div>
- <div class="bar"><p>${list.length} ${PF==='stories'?'stories':'artes'}${PF==='carrossel'?' · poste na ordem, juntos':''}${PF==='conteudo'?' · uma por dia, de 29/11 a 31/12':''}</p><button class="btn ghost sm" id="sall">Salvar todos</button></div>
+ <div class="chips">${cats.map(c=>`<button class="chip${c===PF?' on':''}" data-c="${c}">${CATN[c]}<small>${DATA.posts.filter(x=>c==='todos'||x.c===c).length}</small></button>`).join('')}</div>
+ <div class="bar"><p>${list.length} ${PF==='stories'?'stories':'artes'}${PF==='carrossel'?' · poste na ordem, juntos':''}${PF==='conteudo'?' · uma por dia, de 29/11 a 31/12':''}${PF==='todos'?' · posts e stories de todas as seções':''}</p><button class="btn ghost sm" id="sall">Salvar todos</button></div>
  <div class="grid">${list.map((x,i)=>`<button class="th" style="aspect-ratio:${r}" data-i="${i}" data-pf="${E(x.t==='img'?x.f:'')}"><img src="${E(thumbSrc(x))}" alt="${E(x.n)}" loading="lazy">${x.d?`<span class="dt">${x.d}</span>`:''}${x.t==='vid'?'<span class="play"></span>':''}</button>`).join('')}</div></section>`;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{PF=b.dataset.c;posts()});app.querySelectorAll('.th').forEach(b=>b.onclick=()=>openV(list,+b.dataset.i));
  $('#sall').onclick=e=>saveMany(list.map(x=>x.f),e.currentTarget);watch()}
