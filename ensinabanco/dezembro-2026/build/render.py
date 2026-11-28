@@ -82,7 +82,7 @@ body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);pos
 .logo div{width:100%;height:100%;border-radius:50%;background:#0B0C0F;display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 0 4px var(--ring-gap,transparent)}
 .logo img{width:70%;display:block}
-.who{display:flex;flex-direction:column;gap:2px}
+.ident{display:flex;flex-direction:column;gap:2px}
 .name{font-weight:700;font-size:32px;line-height:1.1;display:flex;align-items:center;gap:10px}
 .name svg{width:32px;height:32px;flex:none}
 .handle{font-weight:500;font-size:25px;color:var(--sub)}
@@ -148,9 +148,9 @@ def page(theme, inner, i=None, total=None, swipe=False, top=True, extra_css=""):
              f"--chip-fg:{t['chip_fg']};--card:{t['card']};--card-line:{t['card_line']}")
     head = ""
     if top:
-        count = f'<div class="count">{i}/{total}</div>' if total and total > 1 else ""
+        count = ""  # sem contador: o Instagram já mostra 1/N nesse canto
         head = (f'<div class="top"><div class="badge"><div class="logo"><div><img src="data:image/png;base64,{LOGO}"></div></div>'
-                f'<div class="who"><div class="name">Ensina Banco{VERIFIED}</div><div class="handle">@ensinabanco</div></div></div>{count}</div>')
+                f'<div class="ident"><div class="name">Ensina Banco{VERIFIED}</div><div class="handle">@ensinabanco</div></div></div>{count}</div>')
     sw = '<div class="swipe">Arrasta <span>&rarr;</span></div>' if swipe else ""
     bar = progress(i, total, theme) if total and total > 1 else ""
     if t.get("lh"):
