@@ -6,7 +6,7 @@ A agenda de dezembro está aberta ✨
 
 Dezembro é o mês mais disputado do ano: festas, fotos, viagens e aquele desejo de começar o ano com o olhar renovado.
 
-Se você quer chegar linda no Natal e no Réveillon, o melhor momento para reservar é agora 🗓️
+E marque no calendário: a agenda de Natal abre no sábado, dia 05/12 🗓️ As vagas para Natal e Réveillon são limitadas, então ative o lembrete.
 
 📲 Agende pelo WhatsApp (21) 98802-3290
 
@@ -70,7 +70,7 @@ Não deixe para a última hora ⏳
 
 Todo ano é igual: matérias sobre o setor de beleza mostram salões com agenda cheia em dezembro e a procura começando ainda em outubro. Algumas regiões chegam a prever bem mais agendamentos que no resto do ano.
 
-Por aqui, os horários de dezembro já estão abertos.
+Por aqui, a agenda de Natal abre amanhã, sábado, dia 05/12. Fica de olho para garantir a sua vaga 🎄
 
 📲 Agende pelo WhatsApp (21) 98802-3290
 

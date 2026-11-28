@@ -10,7 +10,7 @@ const as=k=>{const x=AN.stories.find(p=>p.f.includes(k));return {t:'img',f:x.f,t
 const reel=(k,lab,cap)=>({t:'vid',f:P+k+'.mp4',poster:k.startsWith('movimento')?'img/p-'+P+k+'.jpg':'img/poster-'+k+'.jpg',cap:cap+'\n\n'+WA+'\n\n'+H,lab,sec:k.startsWith('movimento')?'animadas':'reels-som'});
 const est=ES.map(x=>({t:'img',f:x.f,cap:x.cap,lab:'Estilo',sec:'estilos'}));let ei=0;const nextEst=()=>est[(ei++)%est.length];
 const EXTRA={'29/11':{t:'img',f:P+'carrossel-01-capa.jpg',cap:'Nova marca, o mesmo cuidado ✨\n\nArrasta para o lado e conhece a nova identidade 👉 (poste os 20 slides do carrossel juntos)\n\n'+H,lab:'Carrossel',sec:'carrossel'},
- '01/12':nf('agenda-de-natal'),'02/12':reel('reels-acelera-escuro','Reels','Nova identidade, mesmo cuidado com o seu olhar ✨'),'05/12':reel('movimento-cilios-escuro','Reels','Do risco ao olhar pronto 👁️✨'),
+ '01/12':nf('agenda-de-natal-abre'),'03/12':reel('movimento-cilios-escuro','Reels','Do risco ao olhar pronto 👁️✨'),'02/12':reel('reels-acelera-escuro','Reels','Nova identidade, mesmo cuidado com o seu olhar ✨'),'05/12':nf('agenda-de-natal'),
  '06/12':nf('olhar-pronto'),'08/12':reel('reels-manifesto','Reels','Seu olhar, desenhado com cuidado 🤍'),'11/12':nf('vale-presente'),'13/12':nf('contagem-natal'),
  '15/12':reel('reels-acelera-claro','Reels','Cada detalhe pensado para o seu olhar ✨'),'17/12':nf('ultimas-vagas'),'20/12':reel('reels-acelera-retrato','Reels','Quem cuida do seu olhar 🤍'),
  '22/12':reel('movimento-cilios-claro','Reels','O olhar abrindo para as festas ✨'),'24/12':est.find(x=>x.f.includes('foto-com-frase')),'26/12':nf('reveillon-prata'),'28/12':af('simpatias'),'29/12':af('metas'),'30/12':reel('reels-acelera-escuro','Reels','Últimas vagas para a virada 🥂'),'31/12':af('brinde')};
@@ -24,7 +24,10 @@ for(let i=0;i<48;i++){const dt=new Date(d0.getTime()+i*864e5);const dd=String(dt
  else if(JANF[key])feed={...JANF[key],lab:'Feed'};
  else{const n=i-37;feed={t:'img',f:P+'post-'+String(((n%12)+12)%12+1).padStart(2,'0')+'.jpg',cap:'Conheça a nova identidade da Nathalia Matos Lash Design ✨\n\n'+WA+'\n\n'+H,lab:'Feed',sec:'feed'}}
  // stories
- if(key==='24/12'||key==='25/12')story=ns('feliz-natal');
+ const ab=mm==='11'||(mm==='12'&&+dd<5);
+ if(key==='05/12')story=ns('agenda-natal');
+ else if(ab)story=ns('agenda-abre');
+ else if(key==='24/12'||key==='25/12')story=ns('feliz-natal');
  else if(key==='31/12'||key==='01/01')story=as('feliz-2027');
  else if(mm==='01')story=(i%2)?as('agenda-janeiro'):as('meta-enquete');
  else if(wd===1)story=ns('vagas-da-semana');
@@ -33,6 +36,7 @@ for(let i=0;i<48;i++){const dt=new Date(d0.getTime()+i*864e5);const dd=String(dt
  else story=[ns('agenda-natal'),ns('dica-24h'),ns('caixinha'),ns('dica-oleo'),ns('dica-verao'),ns('foto-agenda')][i%6];
  // extra
  if(EXTRA[key])extra=EXTRA[key];else if(mm==='01'&&+dd>=6&&+dd<=10)extra=reel(JANX[+dd-6],'Reels','Nathalia Matos · Lash Design ✨');else extra=nextEst();
- out.push({k:key,y:dt.getUTCFullYear(),m:dt.getUTCMonth(),d:dt.getUTCDate(),wd,items:[feed,story,extra]});}
+ let ev=null;if(key==='05/12')ev='Abertura da agenda de Natal';else if(ab){const f=Math.round((Date.UTC(2026,11,5)-dt.getTime())/864e5);ev='Agenda de Natal abre dia 05/12 · falta'+(f>1?'m ':' ')+f+' dia'+(f>1?'s':'')}
+ out.push({ev,k:key,y:dt.getUTCFullYear(),m:dt.getUTCMonth(),d:dt.getUTCDate(),wd,items:[feed,story,extra]});}
 return out};
 if(require.main===module){const p=module.exports();console.log(p.length,p[0],p.filter(x=>x.items.some(i=>!i)).length);const fs2=new Set();p.forEach(d=>d.items.forEach(i=>fs2.add(i.f)));console.log(fs2.size)}

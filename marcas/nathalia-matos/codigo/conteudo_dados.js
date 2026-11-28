@@ -5,7 +5,7 @@ module.exports=[
   "tpl": "agenda",
   "title": "Agenda de dezembro aberta",
   "body": "Natal, confraternização, viagem e Réveillon. Garanta seu horário antes que a agenda feche.",
-  "cap": "A agenda de dezembro está aberta ✨\n\nDezembro é o mês mais disputado do ano: festas, fotos, viagens e aquele desejo de começar o ano com o olhar renovado.\n\nSe você quer chegar linda no Natal e no Réveillon, o melhor momento para reservar é agora 🗓️\n\n📲 Agende pelo WhatsApp (21) 98802-3290\n\n#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos"
+  "cap": "A agenda de dezembro está aberta ✨\n\nDezembro é o mês mais disputado do ano: festas, fotos, viagens e aquele desejo de começar o ano com o olhar renovado.\n\nE marque no calendário: a agenda de Natal abre no sábado, dia 05/12 🗓️ As vagas para Natal e Réveillon são limitadas, então ative o lembrete.\n\n📲 Agende pelo WhatsApp (21) 98802-3290\n\n#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos"
  },
  {
   "cat": "Procedimento",
@@ -73,7 +73,7 @@ module.exports=[
   "body": "Reportagens sobre o setor de beleza mostram agendas lotadas no fim do ano, com a procura começando ainda em outubro.",
   "src": "Fonte: A União (PB), Diário do Pará e Folha Vitória",
   "cta": true,
-  "cap": "Não deixe para a última hora ⏳\n\nTodo ano é igual: matérias sobre o setor de beleza mostram salões com agenda cheia em dezembro e a procura começando ainda em outubro. Algumas regiões chegam a prever bem mais agendamentos que no resto do ano.\n\nPor aqui, os horários de dezembro já estão abertos.\n\n📲 Agende pelo WhatsApp (21) 98802-3290\n\n#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos"
+  "cap": "Não deixe para a última hora ⏳\n\nTodo ano é igual: matérias sobre o setor de beleza mostram salões com agenda cheia em dezembro e a procura começando ainda em outubro. Algumas regiões chegam a prever bem mais agendamentos que no resto do ano.\n\nPor aqui, a agenda de Natal abre amanhã, sábado, dia 05/12. Fica de olho para garantir a sua vaga 🎄\n\n📲 Agende pelo WhatsApp (21) 98802-3290\n\n#lashdesigner #extensaodecilios #cilios #lashdesign #olharnatural #lashmatos"
  },
  {
   "cat": "Procedimento",
