@@ -50,7 +50,7 @@ slide(6, "o sistema", grid(3, [tile(CREME, "logo-metalica", "78%"), tile(CAFE, "
     tile(CAFE, "avatar-creme", "72%"), tile(BRONZE, "monograma-creme", "56%"), tile(CREME, "nome-cafe", "82%")], side=120) + foot("uma marca, <b>muitas formas.</b>"))
 slide(7, "uma cor só", grid(2, [tile(PAPEL, "logo-cafe", "72%"), tile(BEGE, "logo-chocolate", "72%"), tile(CARA, "logo-creme", "72%"), tile(CHOC, "logo-bege-dourado", "72%")], side=120) + foot("para gravar, bordar e <b>carimbar.</b>"))
 slide(8, "selos e perfil", grid(2, [tile(CREME, "selo-circular-creme", "78%"), tile(CAFE, "logo-redonda-cafe", "78%"), tile(BEGE, "avatar-cafe", "70%"), tile(PAPEL, "selo-bronze-e-cafe", "78%")], side=120) + foot("perfil, etiqueta e <b>embalagem.</b>"))
-slide(9, "selo", f'<div class="a card" style="left:200px;top:140px;width:680px;height:850px;background:{CREME}"></div>' + foot("o selo que fecha <b>cada presente.</b>"), video=(f"{R}/movimento/{P}-movimento-selo-4x5.mp4", 200, 140, 680))
+# slide 2: vídeo do selo em tela cheia, sem moldura (montado direto com ffmpeg, com o "n" por cima)
 sw = [CAFE, CHOC, CARA, BRONZE, BEGE, CREME]
 slide(10, "cores", f'''<div class="a" style="left:64px;right:64px;top:280px;display:flex;justify-content:space-between">{"".join(f'<div style="text-align:center"><div style="width:140px;height:140px;border-radius:50%;background:{c};box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)"></div><div class="lb" style="margin-top:20px;font-size:12px;letter-spacing:.2em">{c}</div></div>' for c in sw)}</div>
 <div class="a" style="left:64px;top:560px;font:300 200px/1 J;color:{BEGE}">Aa <span style="font-weight:500">Aa</span></div>
