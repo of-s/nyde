@@ -26,6 +26,12 @@ for k, n, c in POSTERS: cont.append(dict(f=f"{P}-poster-{k}.png", t="img", r="4/
 NOVOS = [("natal-bolinhas", "Feliz Natal · bolinhas", "datas", "24/12", "Feliz Natal 🎄\n\nQue a sua noite seja leve, bonita e cheia de afeto.\n\nCom carinho, Penteadeiras Coutinho 🤎"),
          ("natal-presente", "O presente que ela vai usar todos os dias", "datas", "08/12", "O presente que ela vai usar todos os dias 🎁\n\nEncomende a sua penteadeira para o Natal. Fale com a gente no direct para ver modelos e prazos 💬"),
          ("ano-novo-fogos", "Feliz 2027 · fogos", "datas", "31/12", "Feliz 2027 ✨🎆\n\nQue o novo ano traga muitos começos bonitos diante do espelho.\n\nObrigada por estar com a gente!"),
+         ("natal-presente-amor", "Presente para quem você ama", "datas", "12/12", "Presente para quem você ama 🎁\n\nPara a mãe que merece um canto só dela.\nPara a filha que sonha com um quarto de princesa.\nPara você, que merece começar o dia diante de um espelho bonito.\n\nFale com a gente no direct 💬"),
+         ("natal-chegando", "O Natal está chegando", "datas", "15/12", "O Natal está chegando 🎄\n\nGaranta a sua penteadeira a tempo das festas. Fale com a gente no direct e confira modelos e prazos para a sua região 💬"),
+         ("make-de-festa", "A make de festa começa aqui", "datas", "19/12", "A make de festa começa aqui ✨\n\nEspelho com luz de LED para acertar a base, o contorno e o brilho das noites de dezembro.\n\nQual vai ser a sua make de Natal? Conta aqui 👇"),
+         ("ano-novo-quarto-novo", "Ano novo, quarto novo", "datas", "27/12", "Ano novo, quarto novo 🥂\n\nComece 2027 com um canto só seu, bonito e organizado.\n\nFale com a gente no direct 💬"),
+         ("metas-2027", "Metas para 2027", "datas", "29/12", "Metas para 2027 ✅\n\n✔️ Ter um canto só meu\n✔️ Organizar a maquiagem de vez\n✔️ Começar o dia com mais calma\n✔️ Me arrumar com a luz certa\n\nQual dessas é a sua? Conta aqui 👇"),
+         ("brilhe-na-virada", "Brilhe na virada", "datas", "30/12", "Brilhe na virada ✨🎆\n\nDo primeiro pincel ao último brinde: a sua make de Réveillon começa diante do espelho.\n\nBoas festas, com carinho, Penteadeiras Coutinho 🤎"),
          ("entre-em-contato", "Entre em contato", "conteudo", None, "Entre em contato 💬\n\nQuer uma penteadeira assim no seu quarto? Chama a gente no direct e tire todas as dúvidas sobre modelos, medidas e entrega.")]
 novos = [dict(f=f"{P}-poster-{k}.png", t="img", r="4/5", c=c, n=n, cap=cp + "\n\n" + TAGS, **({"d": d} if d else {})) for k, n, c, d, cp in NOVOS if os.path.exists(f"{R}/posteres/{P}-poster-{k}.png")]
 cont += [x for x in novos if x["c"] == "conteudo"]
@@ -148,6 +154,12 @@ for a, b in rep:
 s = re.sub(r"const CATN=\{[^}]*\};", "const CATN={conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',antes:'Antes e depois'};", s)
 s = re.sub(r"const cats=\[[^\]]*\];", "const cats=['conteudo','editorial','datas','estilos','carrossel','stories','feed'];", s)
 s = re.sub(r"PF==='conteudo'\?'[^']*':''", "PF==='conteudo'?' · a data sugerida aparece na arte':''", s)
+# filtro "Todos": todos os posts num lugar só, e a aba abre nele
+s = s.replace("let PF='conteudo';", "let PF='todos';")
+s = s.replace("const list=DATA.posts.filter(x=>x.c===PF)", "const list=DATA.posts.filter(x=>PF==='todos'||x.c===PF)")
+s = s.replace("${DATA.posts.filter(x=>x.c===c).length}", "${c==='todos'?DATA.posts.length:DATA.posts.filter(x=>x.c===c).length}")
+s = s.replace("const CATN={", "const CATN={todos:'Todos',", 1)
+s = s.replace("const cats=['conteudo',", "const cats=['todos','conteudo',", 1)
 s = re.sub(r"const SPECIAL=\{[^}]*\};", "const SPECIAL={" + ",".join(f"'{x['d']}':1" for x in sorted(fixed.values(), key=lambda v: v['d'][3:]+v['d'][:2])) + "};", s)
 open(f"{D}/index.html", "w").write(s)
 print(len(posts), "posts", len(vids), "vídeos", len(PLAN), "dias", len(ALL), "arquivos")
