@@ -56,8 +56,7 @@ def post5():
 # ------------------------------------------------------------------ post 6 (13º investir)
 def post6():
     th, T = "offwhite", 5
-    s = [cover_photo(th, "Vendas", "Sobrou 13º? Ajude o cliente a **investir com segurança**",
-                     "Antes do produto, a ordem certa.", "gerente-atendimento.jpg", 1, T)]
+    s = [cover(th, "Vendas", "Sobrou 13º? Ajude o cliente a **investir com segurança**", "Antes do produto, a ordem certa.", 1, T)]
     s.append(point(th, "01", "Primeiro", "Quitar as **dívidas caras**",
                    "Se o cliente tem rotativo do cartão ou cheque especial, quitar costuma valer mais do que qualquer investimento.", 2, T))
     s.append(point(th, "02", "Depois", "Montar a **reserva de emergência**",

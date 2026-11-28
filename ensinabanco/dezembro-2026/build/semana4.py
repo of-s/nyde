@@ -31,8 +31,8 @@ def post14():
 
 # ------------------------------------------------------------------ post 15 (ter 22, virada)
 def post15():
-    th, T = "neon", 5
-    s = [cover(th, "Virada de ano", "Comece **2027** preparado", "O que separa quem começa janeiro correndo de quem começa vendendo.", 1, T)]
+    th, T = "offwhite", 5
+    s = [full_photo("retro-ir.jpg", "Virada de ano", "Comece **2027** preparado", "O que separa quem começa janeiro correndo de quem começa vendendo.", "", 1, T, swipe=True, pos="center 20%", size=78)]
     s.append(point(th, "01", "Janeiro chega cheio de planos", "O cliente volta das festas com **pedidos**",
                    "Viagem, carro, casa, quitar dívida. Cada pedido pede uma abordagem diferente.", 2, T))
     s.append(point(th, "02", "Quem sai na frente", "Chega sabendo o que **dizer**", None, 3, T,
@@ -40,7 +40,7 @@ def post15():
     s.append(point(th, "✓", "Para chegar preparado", "Conheça a **Central da Ensina Banco**",
                    "Abordagens prontas, scripts e materiais por produto para você começar 2027 sabendo o que dizer.", 4, T))
     s.append(comment_cta(th, "Virada de ano", "Quer começar 2027 **preparado**?", "Comenta a palavra abaixo que a gente te manda os detalhes.",
-                         "PREPARADO", "#FFFFFF", "#0A1F17", "#0A1F17", "#35E08F", 5, T))
+                         "PREPARADO", "#0F1419", "#35E08F", "#35E08F", "#06170F", 5, T))
     return s
 
 

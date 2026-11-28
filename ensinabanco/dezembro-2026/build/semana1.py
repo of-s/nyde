@@ -25,9 +25,9 @@ def point(theme, n, label, title, body, i, total, card=None, swipe=True):
 def post1():
     th, T = "profundo", 6
     s = []
-    from fotos import cover_photo
+    from fotos import cover_photo, has
     s.append(cover_photo(th, "Vendas", "13º na conta: como oferecer **capitalização** sem parecer empurrado",
-                   "A abordagem que transforma oferta em conversa.", "aperto-de-mao.jpg", 1, T))
+                   "A abordagem que transforma oferta em conversa.", "cofrinho.jpg", 1, T))
     s.append(point(th, "01", "O erro mais comum", "Começar pelo **produto**",
                    None, 2, T,
                    card="“Tenho uma capitalização ótima pra você.”<br><br>O cliente escuta: <b>“ele quer me vender alguma coisa.”</b>"))
@@ -135,9 +135,8 @@ def post3():
 def post4():
     th, T = "menta", 6
     s = []
-    from fotos import cover_photo
-    s.append(cover_photo(th, "Dica", "Como ajudar o cliente a **organizar as dívidas** antes de virar o ano",
-                   "4 passos para uma conversa que o cliente não esquece.", "organizar-dividas.jpg", 1, T))
+    s.append(cover(th, "Dica", "Como ajudar o cliente a **organizar as dívidas** antes de virar o ano",
+                   "4 passos para uma conversa que o cliente não esquece.", 1, T))
     s.append(point(th, "01", "Passo 1", "Liste **tudo**",
                    "Cada dívida com valor, parcela, taxa e se está em atraso. Sem essa foto, não dá pra decidir nada.", 2, T))
     s.append(point(th, "02", "Passo 2", "Priorize as **mais caras**",

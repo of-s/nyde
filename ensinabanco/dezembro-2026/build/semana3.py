@@ -80,8 +80,7 @@ def post11():
 # ------------------------------------------------------------------ post 12 (qui 17, crédito)
 def post12():
     th, T = "petroleo", 5
-    s = [cover_photo(th, "Vendas", "Férias ou dívidas? Como orientar o cliente no **crédito** de janeiro",
-               "Mesma linha de crédito, conversas diferentes.", "familia-ferias.jpg", 1, T)]
+    s = [cover(th, "Vendas", "Férias ou dívidas? Como orientar o cliente no **crédito** de janeiro", "Mesma linha de crédito, conversas diferentes.", 1, T)]
     s.append(point(th, "01", "Antes de simular", "Entenda o **motivo**",
                    "Viagem e quitar dívida pedem conversas diferentes. Pergunte para que é o dinheiro antes de abrir o simulador.", 2, T))
     s.append(point(th, "02", "Na simulação", "Compare o **CET**, não só a parcela", None, 3, T,
@@ -105,8 +104,10 @@ def post12():
 
 # ------------------------------------------------------------------ post 13 (sex 18, script)
 def post13():
-    th, T = "neon", 5
-    s = [cover(th, "Script", "Script de atendimento para o **fim de ano**", "Para usar nas ligações desta semana.", 1, T)]
+    from fotos import full_photo, has
+    th, T = "profundo", 5
+    foto = "gerente-telefone.jpg" if has("gerente-telefone.jpg") else "gerente-atendimento.jpg"
+    s = [full_photo(foto, "Script", "Script de atendimento para o **fim de ano**", "Para usar nas ligações desta semana.", "", 1, T, swipe=True, size=78)]
     s.append(point(th, "01", "Abertura", "Comece pelo **cliente**", None, 2, T,
                    card="“Antes do ano acabar, quis te ligar pra saber como foi 2026 pra você.”"))
     s.append(point(th, "02", "Diagnóstico", "Pergunte pelos **planos**", None, 3, T,
@@ -114,9 +115,9 @@ def post13():
     s.append(point(th, "03", "Fechamento", "Proponha um **próximo passo**", None, 4, T,
                    card="“Vamos deixar isso pronto ainda em dezembro, pra você começar janeiro tranquilo?”"))
     s.append(page(th, """<div class="safe"><div class="chip">Script</div>
-      <h1 style="font-size:76px">Ligação de fim de ano não é cobrança. É <span class="kw-marker">relacionamento</span>.</h1>
+      <h1 style="font-size:76px">Ligação de fim de ano não é cobrança. É <span class="kw-grad">relacionamento</span>.</h1>
       <div class="sub">E relacionamento vira venda em janeiro.</div>
-      <div style="margin-top:56px;align-self:flex-start;background:#0A1F17;color:#35E08F;
+      <div style="margin-top:56px;align-self:flex-start;background:linear-gradient(90deg,#2FC6D6,#35E08F);color:#06170F;
         font-weight:800;font-size:36px;padding:26px 46px;border-radius:999px">Salva e usa esta semana</div></div>""", 5, T))
     return s
 

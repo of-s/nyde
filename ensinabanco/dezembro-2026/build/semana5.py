@@ -12,18 +12,18 @@ OUT = ROOT / "semana-5"
 
 # ------------------------------------------------------------------ post 18 (ter 29, oferta)
 def post18():
-    th, T = "neon", 5
-    s = [cover_photo(th, "Virada de ano", "Prepare seu **2027** agora, não em janeiro", "A diferença entre começar do zero e começar na frente.", "fogos-reveillon.jpg", 1, T)]
+    th, T = "petroleo", 5
+    s = [cover(th, "Virada de ano", "Prepare seu **2027** agora, não em janeiro", "A diferença entre começar do zero e começar na frente.", 1, T)]
     s.append(point(th, "01", "O que acontece em janeiro", "Todo mundo começa do **zero**", None, 2, T,
                    card="Quem se prepara em dezembro já chega em janeiro <b>sabendo o que dizer</b> para cada cliente."))
     chk_css = """
     .chk{margin-top:36px;display:flex;flex-direction:column;gap:20px}
-    .ck{display:flex;gap:26px;align-items:center;background:rgba(10,31,23,.08);border-radius:28px;padding:28px 34px}
+    .ck{display:flex;gap:26px;align-items:center;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);border-radius:28px;padding:28px 34px}
     .ck span{flex:none;width:60px;height:60px;border-radius:50%;background:#0A1F17;color:#35E08F;font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center}
     .ck p{font-weight:600;font-size:36px;line-height:1.3}
     """
     s.append(page(th, """<div class="safe"><div class="eyebrow">O que você precisa ter em mãos</div>
-      <h2>Checklist para começar <span class="kw-marker">2027</span></h2>
+      <h2>Checklist para começar <span class="kw-grad">2027</span></h2>
       <div class="chk">
         <div class="ck"><span>✓</span><p>Abordagem de cada produto</p></div>
         <div class="ck"><span>✓</span><p>Scripts prontos para atendimento e ligação</p></div>
@@ -32,7 +32,7 @@ def post18():
     s.append(point(th, "✓", "Tudo isso num lugar só", "**Central da Ensina Banco**",
                    "Abordagens, scripts e materiais por produto para você começar 2027 preparado.", 4, T))
     s.append(comment_cta(th, "Virada de ano", "Quer começar 2027 **na frente**?", "Comenta a palavra abaixo que a gente te manda os detalhes.",
-                         "2027", "#FFFFFF", "#0A1F17", "#0A1F17", "#35E08F", 5, T))
+                         "2027", "#FFFFFF", "#0E3A47", "linear-gradient(135deg,#2FC6D6,#35E08F)", "#06170F", 5, T))
     return s
 
 
