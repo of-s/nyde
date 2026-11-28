@@ -50,15 +50,21 @@ apl = [("avatar-cafe", "Perfil café", "Instagram e WhatsApp"), ("avatar-creme",
 sec.append(f'''<section id="monograma"><p class="eyebrow">monograma</p><h2>o símbolo <b>PC infinito</b></h2>
 <p class="lead">O P e o C formam um infinito. Use sozinho onde o nome não cabe: perfil, etiqueta, gravação na peça, embalagem e ícone.</p>
 <div class="grid g4">{"".join(tile(bg, f"{P}monograma-{n}.svg", lb, "2048 px", (f"{P}monograma-{n}.png", f"{P}monograma-{n}.svg"), "mono") for n, lb, bg in mon)}
-{"".join(tile(PAPEL if "cafe" not in n else BEGE, f"{P}{n}.svg", lb, sb, (f"{P}{n}.png", f"{P}{n}.svg"), "badge") for n, lb, sb in apl)}
+
 <figure class="tile"><div class="stage" style="background:{CREME}"><div class="ig"><img src="dl/{P}avatar-cafe.png" alt=""><div><b>penteadeirascoutinho</b><span>Penteadeiras · atendimento personalizado</span></div></div></div><figcaption><b>Como fica no perfil</b><span>Simulação do Instagram</span></figcaption></figure>
 </div></section>''')
-red = [("logo-redonda-cafe", "Redonda café", CREME), ("logo-redonda-creme", "Redonda creme", PAPEL), ("logo-redonda-bronze", "Redonda bronze", PAPEL),
-       ("logo-redonda-chocolate", "Redonda chocolate", CREME), ("selo-premium-creme", "Selo premium", PAPEL), ("selo-bronze-no-cafe", "Selo bronze no café", CREME),
-       ("selo-creme-no-chocolate", "Selo no chocolate", PAPEL), ("selo-cafe", "Selo café", PAPEL), ("selo-bronze", "Selo bronze", CAFE)]
-sec.append(f'''<section id="redondos"><p class="eyebrow">estilos redondos</p><h2>logo redonda e <b>selo</b></h2>
-<p class="lead">A logo inteira dentro do círculo e o selo com PENTEADEIRAS e COUTINHO escritos em volta do PC. Para perfil, etiqueta, lacre de embalagem, adesivo e gravação na peça.</p>
-<div class="grid g4">{"".join(tile(bg, f"{P}{n}.svg", lb, "2048 px", (f"{P}{n}.png", f"{P}{n}.svg"), "badge round") for n, lb, bg in red)}</div></section>''')
+APLIC = [("logo-redonda-cafe", "Logo redonda café"), ("logo-redonda-creme", "Logo redonda creme"), ("logo-redonda-bronze", "Logo redonda bronze"), ("logo-redonda-chocolate", "Logo redonda chocolate"),
+         ("avatar-cafe", "Avatar café"), ("avatar-creme", "Avatar creme"), ("avatar-chocolate", "Avatar chocolate"), ("avatar-bronze", "Avatar bronze"),
+         ("selo-premium-creme", "Selo premium"), ("selo-bronze-no-cafe", "Selo bronze no café"), ("selo-bronze-e-cafe", "Selo café e bronze"), ("selo-creme-no-chocolate", "Selo no chocolate"),
+         ("selo-cafe", "Selo café"), ("selo-bronze", "Selo bronze"), ("selo-creme", "Selo creme"), ("icone-cafe", "Ícone café"),
+         ("icone-creme", "Ícone creme"), ("icone-bronze", "Ícone bronze"), ("icone-quadrado-cafe", "Favicon café"), ("icone-quadrado-creme", "Favicon creme")]
+def card(n, lb):
+    dark = n in ("selo-creme",)
+    return (f'<figure class="card"><div class="cimg"{" style=\"background:"+CAFE+"\"" if dark else ""}><img src="dl/{P}{n}.svg" alt="{lb}"></div>'
+            f'<figcaption><span>{lb}</span><span class="cb"><button class="dlb" data-file="{P}{n}.png">↓ PNG</button><button class="dlb" data-file="{P}{n}.svg">↓ SVG</button></span></figcaption></figure>')
+sec.append(f'''<section id="redondos"><p class="eyebrow">perfil, selos e ícones</p><h2>aplicações <b>redondas e quadradas</b></h2>
+<p class="lead">Foto de perfil, selo para embalagem, etiqueta e fachada, ícones para os destaques do Instagram e favicon do site. Todas em 2048 px.</p>
+<div class="cards">{"".join(card(n, lb) for n, lb in APLIC)}</div></section>''')
 MOV = [("desenho", "Desenho", "O contorno do PC se desenha e ganha o bronze"), ("mascara", "Máscara", "As letras sobem uma a uma"), ("brilho", "Brilho", "Um reflexo atravessa o bronze, como num espelho"),
        ("cores", "Cores", "A paleta passa no ritmo"), ("selo", "Selo", "O anel se desenha e o texto gira"), ("cortina", "Cortina", "O painel café sobe e revela a logo")]
 def vid(name, lb, sb, ratio):
@@ -134,6 +140,13 @@ h2 b{{color:var(--cara)}}
 @media(max-width:700px){{.g3{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
 .stage.vid{{background:#000}} .stage.vid video{{width:100%;height:100%;object-fit:cover;display:block}}
 .stage img.round{{width:62%}}
+.cards{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(max-width:900px){{.cards{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+.card{{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}}
+.cimg{{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}}
+.cimg img{{height:78%;width:auto}}
+.card figcaption{{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:10px;flex-wrap:wrap;font-size:12px;color:var(--choc)}}
+.cb{{display:flex;gap:6px}} .card .dlb{{box-shadow:none;border-radius:4px;padding:5px 9px;background:#fff}}
 .grid[hidden]{{display:none!important}}
 .seg{{display:inline-flex;gap:4px;background:var(--creme);border-radius:999px;padding:4px;margin-bottom:16px}}
 .seg button{{padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.08em;color:var(--choc)}}
@@ -252,7 +265,7 @@ page = f'''<title>Penteadeiras Coutinho</title>
 <p class="lead">Todas as versões da Penteadeiras Coutinho nas cores da marca. Toque em <b>↓ PNG</b> (imagem em alta, até 3000 px) ou <b>↓ SVG</b> (vetor, qualidade infinita) para salvar. No celular, escolha “Salvar Imagem” ou “Salvar em Arquivos”.</p>
 <div class="all"><button class="dlb big" id="zipAll">↓ Baixar tudo (.zip)</button><span>{len(ALL)} arquivos · melhor no computador</span></div></div>
 <div class="art"><img src="dl/{P}logo-metalica-clara.svg" alt=""></div></div>
-<nav><a href="#principal">Principal</a><a href="#chapadas">Uma cor</a><a href="#fundos">Com fundo</a><a href="#monograma">Monograma</a><a href="#redondos">Redondos</a><a href="#movimento">Movimento</a><a href="#posteres">Pôsteres</a><a href="#feed">Feed</a><a href="#site">Site</a><a href="#regras">Regras</a><a href="#paleta">Paleta</a></nav>
+<nav><a href="#principal">Principal</a><a href="#chapadas">Uma cor</a><a href="#fundos">Com fundo</a><a href="#monograma">Monograma</a><a href="#redondos">Perfil e selos</a><a href="#movimento">Movimento</a><a href="#posteres">Pôsteres</a><a href="#feed">Feed</a><a href="#site">Site</a><a href="#regras">Regras</a><a href="#paleta">Paleta</a></nav>
 {"".join(sec)}
 <footer><span>Penteadeiras Coutinho · identidade visual</span><span>NYDE Creative</span></footer>
 </div>{SCRIPT}'''

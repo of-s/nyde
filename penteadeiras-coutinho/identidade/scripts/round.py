@@ -69,7 +69,13 @@ if __name__ == "__main__":
              ("logo-redonda-bronze", redonda(BRONZE, CREME, CREME, CREME)),
              ("logo-redonda-cafe", redonda(CAFE, "metal-claro", CREME, BEGE)),
              ("logo-redonda-creme", redonda(CREME, "metal", CHOC, CARA)),
-             ("logo-redonda-chocolate", redonda(CHOC, BEGE, CREME, BEGE))]
+             ("logo-redonda-chocolate", redonda(CHOC, BEGE, CREME, BEGE)),
+             ("selo-creme", selo(None, CREME, CREME, CREME, CREME)),
+             ("selo-bronze-e-cafe", selo(PAPEL, CAFE, CAFE, CARA, "metal", dot=BRONZE)),
+             ("avatar-bronze", mono_svg(CREME, "circle", BRONZE)),
+             ("icone-cafe", mono_svg("metal-claro", "full", CAFE, frac=.7)),
+             ("icone-creme", mono_svg("metal", "full", CREME, frac=.7)),
+             ("icone-bronze", mono_svg(CREME, "full", BRONZE, frac=.7))]
     for n, sv in items:
         open(f"{OUT}/{P}{n}.svg", "w").write(sv)
         jobs.append({"file": f"{OUT}/{P}{n}.png", "w": 2048, "h": 2048, "transparent": True, "html": sv})
