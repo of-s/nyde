@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Jost;src:url(Jost.ttf) format('truetype');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{overflow:hidden;font-family:Jost;font-weight:300}
+#st{position:absolute;inset:0;overflow:hidden}.abs{position:absolute}
+</style></head><body><div id="st"></div>
+<script>
+const P=__PARTS__;
+const Q=new URLSearchParams(location.search);const VW=+(Q.get('w')||1080),VH=+(Q.get('h')||1920);
+document.body.style.width=VW+'px';document.body.style.height=VH+'px';
+const C={CAFE:"#2B2118",CHOC:"#59402B",CARA:"#89613A",BRONZE:"#B58B56",BEGE:"#D8B98A",CREME:"#F3E8D3",PAPEL:"#FBF6EE"};
+const GRAD=[[0,C.CHOC],[.22,C.CARA],[.42,C.BRONZE],[.52,C.BEGE],[.62,C.BRONZE],[.82,C.CARA],[1,C.CHOC]];
+const GRADL=[[0,C.CARA],[.25,C.BRONZE],[.48,C.BEGE],[.55,C.CREME],[.65,C.BEGE],[.85,C.BRONZE],[1,C.CARA]];
+const st=document.getElementById('st');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>x===1?1:1-Math.pow(2,-10*x),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eb=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const [MX0,MY0,MX1,MY1]=P.MB,LW=P.LW,LH=P.LH;
+function gdef(id,stops){return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${MX0}" y1="${MY1}" x2="${MX1}" y2="${MY0}">${stops.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"/>`).join('')}</linearGradient>`}
+// logo em partes: #{id}m monograma, #{id}l0..11 letras, #{id}c0..9 coutinho (0 e 9 = filetes)
+function logo(id,o){o=Object.assign({m:'metal',t1:C.CHOC,t2:C.CARA,w:VW*.76},o);
+ const fm=o.m==='metal'?`url(#${id}g)`:o.m==='metal-claro'?`url(#${id}g)`:o.m;
+ const defs=gdef(id+'g',o.m==='metal-claro'?GRADL:GRAD)+`<linearGradient id="${id}sh" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${LW}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${id}mc"><path d="${P.m}" clip-rule="evenodd"/></clipPath>`;
+ let g=`<g id="${id}mg"><path id="${id}m" fill="${fm}" fill-rule="evenodd" d="${P.m}"/><rect id="${id}shine" clip-path="url(#${id}mc)" x="${-LW}" y="0" width="${LW}" height="${MY1}" fill="url(#${id}sh)" opacity="0"/>
+ <path id="${id}mo" fill="none" stroke="${o.m==='metal-claro'?C.BEGE:C.CARA}" stroke-width="7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="${P.m}"/></g>`;
+ g+=`<g clip-path="url(#${id}w1)">`+P.t1.map((l,i)=>`<path id="${id}l${i}" fill="${o.t1}" fill-rule="evenodd" d="${l.d}"/>`).join('')+'</g>';
+ g+=`<g clip-path="url(#${id}w2)">`+P.t2.map((l,i)=>`<path id="${id}c${i}" fill="${o.t2}" fill-rule="evenodd" d="${l.d}"/>`).join('')+'</g>';
+ const y1=P.t1[0].b[1],y2=Math.min(...P.t2.map(l=>l.b[1]));
+ const w=`<clipPath id="${id}w1"><rect x="-50" y="${y1-8}" width="${LW+100}" height="${P.t1[0].b[3]-y1+16}"/></clipPath><clipPath id="${id}w2"><rect x="-50" y="${y2-8}" width="${LW+100}" height="${LH-y2+16}"/></clipPath>`;
+ const h=o.w*LH/LW;
+ return `<div class="abs" id="${id}" style="left:${(VW-o.w)/2}px;top:${(VH-h)/2+(o.dy||0)}px;width:${o.w}px;height:${h}px"><svg width="${o.w}" height="${h}" viewBox="0 0 ${LW} ${LH}" style="overflow:visible"><defs>${defs}${w}</defs>${g}</svg></div>`}
+const $=id=>document.getElementById(id);
+const tag=(c,txt)=>`<div class="abs" id="tag" style="left:0;right:0;bottom:${VH*.08}px;text-align:center;font-size:${VW*.021}px;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;color:${c};opacity:0">${txt||'elegância diante do espelho'}</div>`;
+function lettersIn(id,t,t0,step,dur,dist){P.t1.forEach((l,i)=>{const p=eo(seg(t,t0+i*step,t0+i*step+dur));$(id+'l'+i).setAttribute('transform',`translate(0 ${(1-p)*dist})`)})}
+function coutIn(id,t,t0){const b=eo(seg(t,t0,t0+.8));$(id+'c0').setAttribute('transform',`translate(${(1-b)*-500} 0)`);$(id+'c9').setAttribute('transform',`translate(${(1-b)*500} 0)`);
+ for(let i=1;i<9;i++){const p=eo(seg(t,t0+.15+i*.05,t0+.75+i*.05));const e=$(id+'c'+i);e.style.opacity=p;e.setAttribute('transform',`translate(0 ${(1-p)*120})`)}}
+function shine(id,t,t0,t1){const s=seg(t,t0,t1);const r=$(id+'shine');r.setAttribute('opacity',s>0&&s<1?1:0);r.setAttribute('x',-LW+s*2*LW)}
+const A={
+// 1. desenho: o contorno do PC se desenha, ganha o bronze, o nome sobe
+desenho:{T:5.2,setup(){st.style.background=C.CAFE;st.innerHTML=logo('a',{m:'metal-claro',t1:C.CREME,t2:C.BEGE})+tag(C.BRONZE)},
+ frame(t){const d=eio(seg(t,.1,1.9));$('amo').style.strokeDashoffset=1-d;$('amo').style.opacity=1-seg(t,2.2,2.7);
+  $('am').style.opacity=eio(seg(t,1.6,2.5));lettersIn('a',t,2.3,.06,.8,260);coutIn('a',t,3.0);shine('a',t,3.6,4.6);$('tag').style.opacity=eo(seg(t,3.9,4.7))}},
+// 2. máscara: o símbolo entra por trás de uma janela e as letras sobem uma a uma
+mascara:{T:4.6,setup(){st.style.background=C.CREME;st.innerHTML=logo('b',{})+tag(C.CARA)},
+ frame(t){const m=eo(seg(t,.2,1.3));$('bmg').setAttribute('transform',`translate(0 ${(1-m)*300})`);$('bmg').style.opacity=seg(t,.2,.6);
+  lettersIn('b',t,.9,.07,.9,260);coutIn('b',t,1.8);shine('b',t,2.6,3.6);$('tag').style.opacity=eo(seg(t,2.8,3.6))}},
+// 3. brilho: reflexo de luz atravessa o bronze, como num espelho
+brilho:{T:4.4,setup(){st.style.background=`radial-gradient(ellipse at 50% 45%,#3a2b1f,${C.CAFE} 70%)`;st.innerHTML=logo('c',{m:'metal-claro',t1:C.CREME,t2:C.BEGE})+tag(C.BRONZE)},
+ frame(t){const a=eo(seg(t,0,1.2));$('c').style.opacity=a;$('c').style.transform=`scale(${1.06-.06*a})`;$('c').style.filter=`blur(${(1-a)*10}px)`;
+  shine('c',t,1.1,2.2);shine2(t);$('tag').style.opacity=eo(seg(t,2.2,3))}},
+// 4. cores: a paleta passa no ritmo e termina na principal
+cores:{T:4.4,setup(){st.innerHTML=logo('d',{m:C.CREME,t1:C.CREME,t2:C.CREME})+`<div class="abs" id="lb" style="left:0;right:0;bottom:${VH*.08}px;text-align:center;font-size:${VW*.021}px;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase"></div>`},
+ frame(t){const V=[[C.CAFE,C.CREME,C.CREME,'café'],[C.BEGE,C.CAFE,C.CAFE,'bege dourado'],[C.CHOC,C.BEGE,C.CREME,'chocolate'],[C.BRONZE,C.CREME,C.CREME,'bronze'],[C.CARA,C.CREME,C.BEGE,'caramelo'],[C.CREME,'metal',C.CHOC,'principal']];
+  const i=Math.min(V.length-1,Math.floor(t/.55)),v=V[i];st.style.background=v[0];
+  $('dm').setAttribute('fill',v[1]==='metal'?'url(#dg)':v[1]);P.t1.forEach((_,k)=>$('dl'+k).setAttribute('fill',v[2]));P.t2.forEach((_,k)=>$('dc'+k).setAttribute('fill',v[1]==='metal'?C.CARA:v[2]));
+  const lt=t-i*.55,s=i<V.length-1?1+.035*Math.max(0,1-lt/.2):1;$('d').style.transform=`scale(${s})`;
+  lb.textContent=v[3];lb.style.color=v[1]==='metal'?C.CARA:v[1];lb.style.opacity=i<V.length-1?.7:eo(seg(t,i*.55,i*.55+.6))*.7;if(i===V.length-1)shine('d',t,i*.55+.3,i*.55+1.3)}},
+// 5. selo: o anel se desenha, o texto gira e o PC entra
+selo:{T:5,setup(){st.style.background=C.CREME;const cx=VW/2,cy=VH/2,R=VW*.3,txt='PENTEADEIRAS COUTINHO • ELEGÂNCIA DIANTE DO ESPELHO • ';const mw=VW*.4,mh=mw*(MY1-MY0)/(MX1-MX0),s=mw/(MX1-MX0);
+  st.innerHTML=`<svg class="abs" style="left:0;top:0" width="${VW}" height="${VH}"><defs>${gdef('eg',GRAD)}<path id="cir" d="M${cx} ${cy} m-${R} 0 a${R} ${R} 0 1 1 ${2*R} 0 a${R} ${R} 0 1 1 -${2*R} 0"/></defs>
+  <circle id="ring" cx="${cx}" cy="${cy}" r="${R*1.22}" fill="none" stroke="${C.BRONZE}" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 ${cx} ${cy})"/>
+  <circle id="ring2" cx="${cx}" cy="${cy}" r="${R*.84}" fill="none" stroke="${C.BRONZE}" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(90 ${cx} ${cy})"/>
+  <g id="tx"><text font-family="Jost" font-size="${VW*.032}" letter-spacing="${VW*.011}" fill="${C.CHOC}"><textPath href="#cir" textLength="${2*Math.PI*R-20}">${txt}</textPath></text></g>
+  <g id="mn" transform="translate(${cx} ${cy})"><g transform="translate(${-mw/2-MX0*s} ${-mh/2-MY0*s}) scale(${s})"><path d="${P.m}" fill="url(#eg)" fill-rule="evenodd"/></g></g></svg>`},
+ frame(t){const cx=VW/2,cy=VH/2;ring.style.strokeDashoffset=1-eio(seg(t,.1,1.4));ring2.style.strokeDashoffset=1-eio(seg(t,.3,1.6));const o=eo(seg(t,.8,1.8));tx.style.opacity=o;tx.setAttribute('transform',`rotate(${t*24-40*(1-o)} ${cx} ${cy})`);
+  const m=eb(seg(t,1,1.9));mn.setAttribute('transform',`translate(${cx} ${cy}) scale(${m})`)}},
+// 6. cortina: painel café sobe e revela a logo metálica no creme
+cortina:{T:4.4,setup(){st.style.background=C.CREME;st.innerHTML=logo('f',{})+`<div class="abs" id="pn" style="left:0;top:0;width:${VW}px;height:${VH}px;background:${C.CAFE}"></div>`+logo('g',{m:'metal-claro',t1:C.CREME,t2:C.BEGE,w:VW*.4})+tag(C.CARA)},
+ frame(t){const a=eo(seg(t,0,.7));$('g').style.opacity=a*(1-seg(t,1.1,1.4));const p=eio(seg(t,1.1,2));pn.style.transform=`translateY(${-p*VH}px)`;
+  const s=eo(seg(t,1.4,2.6));$('f').style.transform=`scale(${1.08-.08*s})`;coutIn('f',t,2.0);shine('f',t,2.6,3.5);$('tag').style.opacity=eo(seg(t,2.6,3.4))}},
+};
+function shine2(t){const s=seg(t,2.4,3.4);const r=$('cshine');if(s>0){r.setAttribute('opacity',s<1?1:0);r.setAttribute('x',-LW+s*2*LW)}}
+window.setup=k=>{A[k].setup();A[k].frame(0);return A[k].T};window.frame=(k,t)=>A[k].frame(t);
+</script></body></html>

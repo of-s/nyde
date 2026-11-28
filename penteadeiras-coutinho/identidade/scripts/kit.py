@@ -6,6 +6,9 @@ R = os.path.abspath(f"{H}/../..")
 K = sys.argv[1]; PAGES = len(sys.argv) > 2 and sys.argv[2] == 'pages'; DL = f"{K}/dl"
 shutil.rmtree(K, ignore_errors=True); os.makedirs(DL)
 for f in os.listdir(f"{R}/marca"): shutil.copy(f"{R}/marca/{f}", DL)
+for sub in ("movimento", "posteres"):
+    if os.path.isdir(f"{R}/{sub}"):
+        for f in os.listdir(f"{R}/{sub}"): shutil.copy(f"{R}/{sub}/{f}", DL)
 for f in os.listdir(f"{R}/site"):
     if f != "head.html": shutil.copy(f"{R}/site/{f}", DL)
 FEED = []
@@ -50,6 +53,28 @@ sec.append(f'''<section id="monograma"><p class="eyebrow">monograma</p><h2>o sí
 {"".join(tile(PAPEL if "cafe" not in n else BEGE, f"{P}{n}.svg", lb, sb, (f"{P}{n}.png", f"{P}{n}.svg"), "badge") for n, lb, sb in apl)}
 <figure class="tile"><div class="stage" style="background:{CREME}"><div class="ig"><img src="dl/{P}avatar-cafe.png" alt=""><div><b>penteadeirascoutinho</b><span>Penteadeiras · atendimento personalizado</span></div></div></div><figcaption><b>Como fica no perfil</b><span>Simulação do Instagram</span></figcaption></figure>
 </div></section>''')
+red = [("logo-redonda-cafe", "Redonda café", CREME), ("logo-redonda-creme", "Redonda creme", PAPEL), ("logo-redonda-bronze", "Redonda bronze", PAPEL),
+       ("logo-redonda-chocolate", "Redonda chocolate", CREME), ("selo-premium-creme", "Selo premium", PAPEL), ("selo-bronze-no-cafe", "Selo bronze no café", CREME),
+       ("selo-creme-no-chocolate", "Selo no chocolate", PAPEL), ("selo-cafe", "Selo café", PAPEL), ("selo-bronze", "Selo bronze", CAFE)]
+sec.append(f'''<section id="redondos"><p class="eyebrow">estilos redondos</p><h2>logo redonda e <b>selo</b></h2>
+<p class="lead">A logo inteira dentro do círculo e o selo com PENTEADEIRAS e COUTINHO escritos em volta do PC. Para perfil, etiqueta, lacre de embalagem, adesivo e gravação na peça.</p>
+<div class="grid g4">{"".join(tile(bg, f"{P}{n}.svg", lb, "2048 px", (f"{P}{n}.png", f"{P}{n}.svg"), "badge round") for n, lb, bg in red)}</div></section>''')
+MOV = [("desenho", "Desenho", "O contorno do PC se desenha e ganha o bronze"), ("mascara", "Máscara", "As letras sobem uma a uma"), ("brilho", "Brilho", "Um reflexo atravessa o bronze, como num espelho"),
+       ("cores", "Cores", "A paleta passa no ritmo"), ("selo", "Selo", "O anel se desenha e o texto gira"), ("cortina", "Cortina", "O painel café sobe e revela a logo")]
+def vid(name, lb, sb, ratio):
+    return (f'<figure class="tile"><div class="stage vid" style="aspect-ratio:{ratio}"><video src="dl/{name}.mp4" poster="dl/{name}.jpg" autoplay muted loop playsinline preload="metadata"></video>{btns(name+".mp4")}</div>'
+            f'<figcaption><b>{lb}</b><span>{sb}</span></figcaption></figure>')
+sec.append(f'''<section id="movimento"><p class="eyebrow">logo em movimento</p><h2>a marca <b>ganha vida</b></h2>
+<p class="lead">Seis animações curtas, sem som, para abrir Reels e Stories (9:16) ou postar no feed (4:5). Use como abertura ou encerramento dos vídeos das penteadeiras.</p>
+<div class="seg" role="tablist"><button class="on" data-r="916">Reels e Stories · 9:16</button><button data-r="45">Feed · 4:5</button></div>
+<div class="grid g3 r916">{"".join(vid(f"{P}movimento-{k}", lb, sb, "9/16") for k, lb, sb in MOV)}</div>
+<div class="grid g3 r45" hidden>{"".join(vid(f"{P}movimento-{k}-4x5", lb, sb, "4/5") for k, lb, sb in MOV)}</div></section>''')
+PT = {"cabe-no-seu-espaco": "Cabe no seu espaço", "luz-certa": "Luz certa, maquiagem perfeita", "peca-de-destaque": "A peça que transforma o quarto", "tudo-no-lugar": "Tudo no seu lugar"}
+POST = sorted(f for f in os.listdir(DL) if "poster" in f and f.endswith(".png"))
+if POST:
+    sec.append(f'''<section id="posteres"><p class="eyebrow">pôsteres · feitos no Canva</p><h2>conteúdo sobre <b>penteadeiras</b></h2>
+<p class="lead">Pôsteres com temas que estão em alta: a penteadeira como peça de destaque do quarto, espelho com luz LED, organização com gavetas e modelos suspensos para espaços pequenos. Dá para editar os textos no Canva.</p>
+<div class="grid g4">{"".join(f'<figure class="tile"><div class="stage full" style="aspect-ratio:auto"><img src="dl/{f}" alt="Pôster">{btns(f)}</div><figcaption><b>{PT.get(f.split("poster-")[1].rsplit(".",1)[0], "Pôster")}</b><span>Pôster vertical</span></figcaption></figure>' for f in POST)}</div></section>''')
 sec.append(f'''<section id="feed"><p class="eyebrow">feed de apresentação · 4:5</p><h2>12 artes <b>prontas</b></h2>
 <p class="lead">Toque numa arte para ver grande e salvar. No perfil, a última postada aparece primeiro: para ficar igual a esta grade, poste da 12 até a 1.</p>
 <div class="feedbar"><button class="dlb big" id="saveAll">↓ Salvar as 12 artes</button><span id="saveMsg"></span></div>
@@ -105,6 +130,14 @@ h2 b{{color:var(--cara)}}
 .g2{{grid-template-columns:repeat(2,minmax(0,1fr))}} .g4{{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){{.g4{{grid-template-columns:repeat(2,minmax(0,1fr))}}.hero{{grid-template-columns:1fr}}}}
 @media(max-width:560px){{.g2{{grid-template-columns:1fr}}.hero{{padding:36px 22px}}}}
+.g3{{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){{.g3{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+.stage.vid{{background:#000}} .stage.vid video{{width:100%;height:100%;object-fit:cover;display:block}}
+.stage img.round{{width:62%}}
+.grid[hidden]{{display:none!important}}
+.seg{{display:inline-flex;gap:4px;background:var(--creme);border-radius:999px;padding:4px;margin-bottom:16px}}
+.seg button{{padding:9px 16px;border-radius:999px;font-size:12px;letter-spacing:.08em;color:var(--choc)}}
+.seg button.on{{background:var(--cafe);color:var(--creme)}}
 .tile{{min-width:0}}
 .stage{{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:18px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(43,33,24,.07)}}
 .big .stage{{aspect-ratio:16/10}}
@@ -201,6 +234,9 @@ document.getElementById('vsave').onclick=function(){save(FEED[cur],this)};
 var sx=null;v.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 v.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
 document.addEventListener('keydown',function(e){if(v.hidden)return;if(e.key==='Escape')v.hidden=true;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+// alternar 9:16 e 4:5
+document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b)});
+ var r=b.getAttribute('data-r');document.querySelector('.r916').hidden=r!=='916';document.querySelector('.r45').hidden=r!=='45'})});
 // copiar cor
 document.querySelectorAll('.sw').forEach(function(s){s.addEventListener('click',function(){var c=s.getAttribute('data-copy');
  try{navigator.clipboard.writeText(c).then(function(){toast('Cor '+c+' copiada')},function(){toast(c)})}catch(e){toast(c)}})});
@@ -216,7 +252,7 @@ page = f'''<title>Penteadeiras Coutinho</title>
 <p class="lead">Todas as versões da Penteadeiras Coutinho nas cores da marca. Toque em <b>↓ PNG</b> (imagem em alta, até 3000 px) ou <b>↓ SVG</b> (vetor, qualidade infinita) para salvar. No celular, escolha “Salvar Imagem” ou “Salvar em Arquivos”.</p>
 <div class="all"><button class="dlb big" id="zipAll">↓ Baixar tudo (.zip)</button><span>{len(ALL)} arquivos · melhor no computador</span></div></div>
 <div class="art"><img src="dl/{P}logo-metalica-clara.svg" alt=""></div></div>
-<nav><a href="#principal">Principal</a><a href="#chapadas">Uma cor</a><a href="#fundos">Com fundo</a><a href="#monograma">Monograma</a><a href="#feed">Feed</a><a href="#site">Site</a><a href="#regras">Regras</a><a href="#paleta">Paleta</a></nav>
+<nav><a href="#principal">Principal</a><a href="#chapadas">Uma cor</a><a href="#fundos">Com fundo</a><a href="#monograma">Monograma</a><a href="#redondos">Redondos</a><a href="#movimento">Movimento</a><a href="#posteres">Pôsteres</a><a href="#feed">Feed</a><a href="#site">Site</a><a href="#regras">Regras</a><a href="#paleta">Paleta</a></nav>
 {"".join(sec)}
 <footer><span>Penteadeiras Coutinho · identidade visual</span><span>NYDE Creative</span></footer>
 </div>{SCRIPT}'''
