@@ -1,96 +1,71 @@
-"""Carrossel de 20 slides para o Instagram da NYDE: o case Penteadeiras Coutinho (1080x1350)."""
-import json, os
+"""Carrossel de 20 slides no molde do feed da NYDE: fundo grafite, textos em Jost minúsculo com destaque em negrito,
+rótulos pequenos, contador e o "n" no canto. A cor entra só pelo trabalho do cliente."""
+import json, os, random
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(f"{H}/../../..")
-FONTS = os.path.abspath(f"{H}/../fonts"); MAR = f"{R}/marca"; FOT = f"{R}/identidade/fotos"; OUT = f"{H}/html_nc"; os.makedirs(OUT, exist_ok=True)
-NYDE = "/home/user/nydeprojetos/nyde/acervo/a/kit"
+FONTS = os.path.abspath(f"{H}/../fonts"); MAR = f"{R}/marca"; OUT = f"{H}/html_nc"; os.makedirs(OUT, exist_ok=True)
+NK = "/home/user/nydeprojetos/nyde/acervo/a/kit"
 CAFE, CHOC, CARA, BRONZE, BEGE, CREME, PAPEL = "#2B2118", "#59402B", "#89613A", "#B58B56", "#D8B98A", "#F3E8D3", "#FBF6EE"
+INK, DARK, GRAPH, STONE, MIST, P0 = "#1C1C1D", "#262628", "#57565A", "#9A9994", "#D6D5D1", "#F7F7F5"
 P = "penteadeiras-coutinho"; N = 20
 M = lambda n: f"file://{MAR}/{P}-{n}.svg"
 F = lambda sub, n: f"file://{R}/{sub}/{n}"
-CSS = f"""@font-face{{font-family:C;src:url(file://{FONTS}/Cormorant.ttf)}}@font-face{{font-family:C;src:url(file://{FONTS}/Cormorant-Italic.ttf);font-style:italic}}@font-face{{font-family:J;src:url(file://{FONTS}/Jost.ttf);font-weight:100 900}}
-*{{margin:0;padding:0;box-sizing:border-box}}body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:J;font-weight:300;-webkit-font-smoothing:antialiased}}.a{{position:absolute}}
-.hl{{font-family:C;font-weight:400;line-height:1.02;letter-spacing:-.01em}}.hl i{{font-style:italic}}
-.lb{{font:400 17px J;letter-spacing:.38em;text-transform:uppercase}}.tx{{font:300 30px/1.5 J}}
-.img{{background-size:cover;background-position:center}}"""
-jobs = []
-def top(i, sec, c): return f'<div class="a lb" style="left:70px;top:62px;color:{c};opacity:.75">Penteadeiras Coutinho</div><div class="a lb" style="right:70px;top:62px;color:{c};opacity:.75">{sec}</div>'
-def cap(title, sub, c, sc=None): return f'<div class="a" style="left:70px;right:70px;bottom:70px"><div class="hl" style="font-size:52px;color:{c}">{title}</div><div class="lb" style="color:{sc or c};opacity:.7;margin-top:14px;font-size:15px">{sub}</div></div>'
-def slide(i, sec, bg, body, fg):
-    name = f"nyde-penteadeiras-coutinho-{i:02d}"
-    open(f"{OUT}/{name}.html", "w").write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body style="background:{bg}">{body}{top(i, sec, fg) if sec else ""}</body>')
+CSS = f"""@font-face{{font-family:J;src:url(file://{FONTS}/Jost.ttf);font-weight:100 900}}
+*{{margin:0;padding:0;box-sizing:border-box}}body{{width:1080px;height:1350px;overflow:hidden;position:relative;font-family:J;font-weight:300;-webkit-font-smoothing:antialiased;color:{P0}}}.a{{position:absolute}}
+.lb{{font:400 15px J;letter-spacing:.34em;text-transform:uppercase;color:{STONE}}}
+.h{{font:300 64px/1.08 J;letter-spacing:-.015em;color:{P0}}}.h b{{font-weight:500}}
+.p{{font:300 24px/1.6 J;color:{STONE}}}.p b{{font-weight:500;color:{MIST}}}
+.card{{box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}}"""
+jobs, VIDS = [], {}
+def chrome(i, sec): return (f'<div class="a lb" style="left:64px;top:58px">{sec}</div><div class="a lb" style="right:64px;top:58px">{i:02d} / {N}</div>'
+                            f'<img class="a" src="file://{NK}/nyde-monograma-branco.svg" style="right:64px;bottom:58px;height:26px;opacity:.55">')
+def slide(i, sec, body, bg=INK, video=None):
+    name = f"nyde-penteadeiras-coutinho-{i:02d}" + ("-bg" if video else "")
+    open(f"{OUT}/{name}.html", "w").write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body style="background:{bg}">{body}{chrome(i, sec)}</body>')
     jobs.append({"html": f"{OUT}/{name}.html", "out": f"{name}.jpg", "w": 1080, "h": 1350})
-def tile(bg, inner, w="100%"): return f'<div style="background:{bg};display:flex;align-items:center;justify-content:center;overflow:hidden">{inner}</div>'
-def im(src, w): return f'<img src="{src}" style="width:{w}">'
-VIDEO = {}
+    if video: VIDS[i] = video
+def foot(h, p=""): return f'<div class="a" style="left:64px;right:140px;bottom:120px"><div class="h" style="font-size:54px">{h}</div>{f"<p class=p style=margin-top:18px>{p}</p>" if p else ""}</div>'
+def grid(cols, items, top=150, side=64, gap=10, ratio="1/1"):
+    return f'<div class="a" style="left:{side}px;right:{side}px;top:{top}px;display:grid;grid-template-columns:repeat({cols},1fr);gap:{gap}px">' + "".join(f'<div style="aspect-ratio:{ratio};{x}"></div>' for x in items) + '</div>'
+def tile(bg, svg, w="66%"): return f'background:{bg} url({M(svg)}) center/{w} no-repeat'
+def img(src): return f'background:url({src}) center/cover'
 
-# 01 capa
-slide(1, "nova identidade", CREME, f'''<img class="a" src="{M("logo-metalica")}" style="left:50%;transform:translateX(-50%);top:250px;width:560px">
-<div class="a" style="left:0;right:0;top:760px;text-align:center"><div class="hl" style="font-size:84px;color:{CAFE}">Nova marca,<br><i style="color:{CARA}">o mesmo cuidado.</i></div></div>
-<div class="a lb" style="left:0;right:0;bottom:80px;text-align:center;color:{CARA}">arraste para conhecer →</div>''', CARA)
-# 02 o símbolo
-slide(2, "o símbolo", CAFE, f'''<img class="a" src="{M("monograma-metalico-claro")}" style="left:120px;top:250px;width:840px">
-<svg class="a" style="left:0;top:0" width="1080" height="700"><path d="M300 205 V160 H420" stroke="{BRONZE}" fill="none" stroke-width="1.5"/><path d="M780 205 V160 H660" stroke="{BRONZE}" fill="none" stroke-width="1.5"/></svg>
-<div class="a lb" style="left:290px;top:130px;color:{BEGE};font-size:15px">P de penteadeiras</div><div class="a lb" style="right:290px;top:130px;color:{BEGE};font-size:15px">C de Coutinho</div>
-<div class="a" style="left:70px;right:70px;top:860px"><div class="lb" style="color:{BRONZE};font-size:15px">por que PC</div><div class="hl" style="font-size:56px;color:{CREME};margin-top:22px">O P e o C se unem num <i style="color:{BEGE}">infinito</i>, como um reflexo no espelho. Uma fita contínua, em bronze.</div></div>''', BEGE)
-# 03 vídeo: o símbolo se desenhando
-VIDEO[3] = f"{R}/movimento/{P}-movimento-desenho-4x5.mp4"
-# 04 o sistema
-cells = [tile(CREME, im(M("logo-metalica"), "78%")), tile(CAFE, im(M("logo-metalica-clara"), "78%")), tile(BEGE, im(M("monograma-cafe"), "56%")),
-         tile(CHOC, im(M("monograma-bege-dourado"), "56%")), tile(PAPEL, im(M("selo-circular-creme"), "78%")), tile(CARA, im(M("logo-creme"), "78%")),
-         tile(CAFE, im(M("avatar-creme"), "70%")), tile(BRONZE, im(M("monograma-creme"), "56%")), tile(CREME, im(M("nome-cafe"), "82%"))]
-slide(4, "o sistema", PAPEL, f'''<div class="a" style="left:70px;right:70px;top:130px;height:940px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px">{"".join(cells)}</div>
-{cap("Uma marca, <i style='color:" + CARA + "'>muitas formas</i>", "logo · símbolo · selo · nome · avatar", CAFE, CARA)}''', CARA)
-# 05 principal e negativa
-slide(5, "principal e negativa", CREME, f'''<div class="a" style="left:0;right:0;top:0;height:675px;background:{CREME};display:flex;align-items:center;justify-content:center">{im(M("logo-metalica"), "520px")}</div>
-<div class="a" style="left:0;right:0;top:675px;height:675px;background:{CAFE};display:flex;align-items:center;justify-content:center">{im(M("logo-metalica-clara"), "520px")}</div>
-<div class="a lb" style="left:70px;top:610px;color:{CARA};font-size:15px">metálica · fundos claros</div><div class="a lb" style="left:70px;bottom:62px;color:{BEGE};font-size:15px">metálica clara · fundos escuros</div>''', CARA)
-# 06 uma cor
-rows = [(PAPEL, "logo-cafe", "café · gravação e carimbo"), (BEGE, "logo-chocolate", "chocolate"), (CARA, "logo-creme", "creme · bordado"), (CHOC, "logo-bege-dourado", "bege dourado · hot stamping")]
-slide(6, "uma cor só", PAPEL, '<div class="a" style="inset:0;display:flex;flex-direction:column;padding-top:120px">' + "".join(f'<div style="flex:1;background:{b};display:flex;align-items:center;justify-content:space-between;padding:0 70px"><img src="{M(n)}" style="width:330px"><span class="lb" style="font-size:14px;color:{CAFE if b in (PAPEL, BEGE) else CREME};opacity:.75;text-align:right">{t}</span></div>' for b, n, t in rows) + '</div>', CARA)
-# 07 aplicações redondas
-q = [(CREME, "selo-circular-creme", "selo circular"), (CAFE, "logo-redonda-cafe", "logo redonda"), (BEGE, "avatar-cafe", "foto de perfil"), (PAPEL, "selo-bronze-e-cafe", "selo carimbo")]
-slide(7, "selos e perfil", PAPEL, f'''<div class="a" style="left:70px;right:70px;top:130px;height:940px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px">{"".join(f'<div style="background:{b};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px"><img src="{M(n)}" style="width:66%"><span class="lb" style="font-size:13px;color:{CREME if b==CAFE else CARA}">{t}</span></div>' for b, n, t in q)}</div>
-{cap("Para perfil, etiqueta e <i style='color:" + CARA + "'>embalagem</i>", "24 aplicações redondas e quadradas", CAFE, CARA)}''', CARA)
-# 08 vídeo selo
-VIDEO[8] = f"{R}/movimento/{P}-movimento-selo-4x5.mp4"
-# 09 paleta e tipografia
-sw = [(CAFE, "Café profundo"), (CHOC, "Chocolate"), (CARA, "Caramelo"), (BRONZE, "Bronze"), (BEGE, "Bege dourado"), (CREME, "Creme")]
-slide(9, "cores e letras", PAPEL, f'''<div class="a" style="left:70px;right:70px;top:130px;height:560px;display:flex;flex-direction:column">{"".join(f'<div style="flex:1;background:{c};display:flex;justify-content:space-between;align-items:center;padding:0 34px;font:400 22px J;letter-spacing:.1em;color:{CREME if i<4 else CAFE}"><span>{n}</span><span>{c}</span></div>' for i, (c, n) in enumerate(sw))}</div>
-<div class="a" style="left:70px;right:70px;top:740px"><div class="hl" style="font-size:170px;color:{CAFE}">Aa <i style="color:{CARA}">Aa</i></div><div class="lb" style="color:{CARA};margin-top:20px;font-size:15px">Cormorant Garamond · títulos</div>
-<div style="font:300 34px J;color:{CHOC};margin-top:30px">Jost Light · textos e rótulos</div><div class="lb" style="color:{CARA};margin-top:16px;font-size:15px">PENTEADEIRAS · COUTINHO</div></div>''', CARA)
-# 10–13 mockups
-for i, (f, t, s) in zip(range(10, 14), [("01-copos", "Copos", "mockup"), ("02-caderno-caneta", "Caderno e caneta", "mockup"), ("04-fachada", "Fachada", "mockup"), ("05-caixa-entrega", "Caixa de entrega", "mockup")]):
-    slide(i, "", CAFE, f'<div class="a img" style="inset:0;background-image:url({F("mockups", P + "-mockup-" + f + ".jpg")})"></div>'
-          f'<div class="a" style="left:0;right:0;bottom:0;height:200px;background:{["#d9c8ae","#cdb89a","#2b2118","#cbb594"][i-10]}"></div>'
-          f'<div class="a lb" style="left:70px;top:62px;color:{CHOC if i!=12 else CREME};opacity:.75">Penteadeiras Coutinho</div><div class="a lb" style="right:70px;top:62px;color:{CHOC if i!=12 else CREME};opacity:.75">{t}</div>', CHOC)
-# 14 papelaria
-slide(14, "papelaria", BEGE, f'''<div class="a" style="left:120px;top:250px;width:620px;height:344px;transform:rotate(-8deg);background:url({F("papelaria", P + "-cartao-visita-frente.jpg")}) center/cover;box-shadow:30px 40px 60px rgba(43,33,24,.45)"></div>
-<div class="a" style="left:330px;top:520px;width:620px;height:344px;transform:rotate(-3deg);background:url({F("papelaria", P + "-cartao-visita-verso.jpg")}) center/cover;box-shadow:30px 40px 60px rgba(43,33,24,.45)"></div>
-<div class="a" style="left:120px;top:850px;width:230px;height:376px;transform:rotate(6deg);background:url({F("papelaria", P + "-tag-produto-frente.jpg")}) center/cover;box-shadow:20px 30px 40px rgba(43,33,24,.45)"></div>
-<div class="a" style="right:90px;top:960px;width:440px"><div class="hl" style="font-size:54px;color:{CAFE}">Cartão, tag e <i style="color:{CHOC}">agradecimento</i></div><div class="lb" style="color:{CHOC};margin-top:16px;font-size:14px">PDF pronto para a gráfica</div></div>''', CHOC)
-# 15 coleção dezembro (mosaico)
+rnd = random.Random(5); cells = ""
+for y in range(0, 9):
+    for x in range(-1, 6):
+        cx = x * 205 + (102 if y % 2 else 0); cy = 110 + y * 150
+        cells += f'<img class="a" src="{M("monograma-metalico-claro")}" style="left:{cx}px;top:{cy}px;width:150px;opacity:{rnd.choice([1,.85,.6,.4])}">'
+slide(1, "case · penteadeiras coutinho", cells)
+slide(2, "o desafio", f'''<div class="a" style="left:64px;right:120px;top:420px"><div class="h">como fazer uma fábrica de penteadeiras parecer <b>uma grife?</b></div>
+<p class="p" style="margin-top:44px;max-width:780px">A Penteadeiras Coutinho já tinha clientes apaixonadas. Faltava uma marca à altura: <b>elegante, memorável e com cara de luxo</b>, sem perder o carinho de sempre.</p></div>''')
+slide(3, "o símbolo", f'''<img class="a" src="{M("monograma-metalico-claro")}" style="left:140px;top:260px;width:800px">
+<div class="a lb" style="left:240px;top:200px;color:{BEGE}">p · penteadeiras</div><div class="a lb" style="right:240px;top:200px;color:{BEGE}">c · coutinho</div>
+{foot("o P e o C viraram <b>um infinito.</b>", "Uma fita contínua em bronze, como um reflexo no espelho.")}''')
+slide(4, "em movimento", f'<div class="a card" style="left:200px;top:140px;width:680px;height:850px;background:{CAFE}"></div>' + foot("a marca <b>ganha vida.</b>"), video=(f"{R}/movimento/{P}-movimento-desenho-4x5.mp4", 200, 140, 680))
+slide(5, "logo principal", f'''<div class="a card" style="left:64px;right:64px;top:150px;height:500px;background:{CREME} url({M("logo-metalica")}) center/50% no-repeat"></div>
+<div class="a card" style="left:64px;right:64px;top:670px;height:360px;background:{CAFE} url({M("logo-metalica-clara")}) center/42% no-repeat"></div>{foot("metálica e <b>negativa.</b>")}''')
+slide(6, "o sistema", grid(3, [tile(CREME, "logo-metalica", "78%"), tile(CAFE, "logo-metalica-clara", "78%"), tile(BEGE, "monograma-cafe", "56%"),
+    tile(CHOC, "monograma-bege-dourado", "56%"), tile(PAPEL, "selo-circular-creme", "80%"), tile(CARA, "logo-creme", "78%"),
+    tile(CAFE, "avatar-creme", "72%"), tile(BRONZE, "monograma-creme", "56%"), tile(CREME, "nome-cafe", "82%")], side=120) + foot("uma marca, <b>muitas formas.</b>"))
+slide(7, "uma cor só", grid(2, [tile(PAPEL, "logo-cafe", "72%"), tile(BEGE, "logo-chocolate", "72%"), tile(CARA, "logo-creme", "72%"), tile(CHOC, "logo-bege-dourado", "72%")], side=120) + foot("para gravar, bordar e <b>carimbar.</b>"))
+slide(8, "selos e perfil", grid(2, [tile(CREME, "selo-circular-creme", "78%"), tile(CAFE, "logo-redonda-cafe", "78%"), tile(BEGE, "avatar-cafe", "70%"), tile(PAPEL, "selo-bronze-e-cafe", "78%")], side=120) + foot("perfil, etiqueta e <b>embalagem.</b>"))
+slide(9, "selo", f'<div class="a card" style="left:200px;top:140px;width:680px;height:850px;background:{CREME}"></div>' + foot("o selo que fecha <b>cada presente.</b>"), video=(f"{R}/movimento/{P}-movimento-selo-4x5.mp4", 200, 140, 680))
+sw = [CAFE, CHOC, CARA, BRONZE, BEGE, CREME]
+slide(10, "cores", f'''<div class="a" style="left:64px;right:64px;top:280px;display:flex;justify-content:space-between">{"".join(f'<div style="text-align:center"><div style="width:140px;height:140px;border-radius:50%;background:{c};box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)"></div><div class="lb" style="margin-top:20px;font-size:12px;letter-spacing:.2em">{c}</div></div>' for c in sw)}</div>
+<div class="a" style="left:64px;top:560px;font:300 200px/1 J;color:{BEGE}">Aa <span style="font-weight:500">Aa</span></div>
+{foot("café, bronze e <b>creme.</b>", "Uma paleta quente, que lembra madeira, metal e luz suave.")}''')
+for i, (f, h) in zip(range(11, 15), [("01-copos", "a marca no <b>dia a dia.</b>"), ("02-caderno-caneta", "caderno e <b>caneta.</b>"), ("04-fachada", "a <b>fachada.</b>"), ("05-caixa-entrega", "do adesivo à <b>fita da caixa.</b>")]):
+    slide(i, "mockup", f'<div class="a card" style="left:120px;right:120px;top:140px;height:880px;background:url({F("mockups", P + "-mockup-" + f + ".jpg")}) 50% 40%/cover"></div>' + foot(h))
+slide(15, "papelaria", f'''<div class="a card" style="left:90px;top:190px;width:620px;height:344px;transform:rotate(-7deg);{img(F("papelaria", P + "-cartao-visita-frente.jpg"))}"></div>
+<div class="a card" style="left:340px;top:460px;width:620px;height:344px;transform:rotate(-2deg);{img(F("papelaria", P + "-cartao-visita-verso.jpg"))}"></div>
+<div class="a card" style="left:110px;top:620px;width:210px;height:344px;transform:rotate(6deg);{img(F("papelaria", P + "-tag-produto-frente.jpg"))}"></div>
+{foot("pronta para a <b>gráfica.</b>", "Cartão de visita, tag de produto e cartão de agradecimento.")}''')
 mos = sorted(f for f in os.listdir(f"{R}/colecao-dezembro") if f.endswith(".jpg"))[::-1][:9]
-slide(15, "coleção dezembro", PAPEL, f'''<div class="a" style="left:190px;right:190px;top:140px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">{"".join(f'<div style="aspect-ratio:3/4;background:url({F("colecao-dezembro", m)}) center/cover"></div>' for m in mos)}</div>
-{cap("Pôsteres pensados para o <i style='color:" + CARA + "'>mosaico</i>", "12 peças em série · logo diferente em cada uma", CAFE, CARA)}''', CARA)
-# 16 humor
-hu = ["01-pai-eu-quero", "05-sonho-de-menina", "06-lista-de-natal", "09-notificacao-papai-noel"]
-slide(16, "humor", CAFE, f'''<div class="a" style="left:150px;right:150px;top:140px;display:grid;grid-template-columns:1fr 1fr;gap:12px">{"".join(f'<div style="aspect-ratio:4/5;background:url({F("humor", P + "-humor-" + h + ".jpg")}) center/cover"></div>' for h in hu)}</div>
-{cap("Humor com a <i style='color:" + BEGE + "'>cara da marca</i>", "pai, eu quero uma penteadeira 😂", CREME, BEGE)}''', BEGE)
-# 17 estilo revista
-ed = ["01-lisa-polaroid", "05-qual-prefere", "09-direct", "15-colagem"]
-slide(17, "conteúdo", CREME, f'''<div class="a" style="left:150px;right:150px;top:140px;display:grid;grid-template-columns:1fr 1fr;gap:12px">{"".join(f'<div style="aspect-ratio:4/5;background:url({F("conteudo", P + "-editorial-" + e + ".jpg")}) center/cover"></div>' for e in ed)}</div>
-{cap("Com as penteadeiras <i style='color:" + CARA + "'>da loja</i>", "posts em estilo revista com fotos reais", CAFE, CARA)}''', CARA)
-# 18 pôsteres de fim de ano (Canva)
-pc = ["natal-bolinhas", "natal-presente", "ano-novo-fogos", "metas-2027"]
-slide(18, "natal e ano novo", CAFE, f'''<div class="a" style="left:180px;right:180px;top:140px;display:grid;grid-template-columns:1fr 1fr;gap:12px">{"".join(f'<div style="aspect-ratio:3/4;background:url({F("posteres", P + "-poster-" + p + ".png")}) center/cover"></div>' for p in pc)}</div>
-{cap("Fim de ano <i style='color:" + BEGE + "'>completo</i>", "natal · réveillon · presentes", CREME, BEGE)}''', BEGE)
-# 19 app de marca
-slide(19, "app da marca", BEGE, f'''{"".join(f'<div class="a" style="left:{x}px;top:{y}px;width:380px;height:822px;border-radius:58px;background:#120c08;padding:14px;transform:rotate({r}deg);box-shadow:30px 50px 70px rgba(43,33,24,.45)"><div style="width:100%;height:100%;border-radius:46px;background:url(file://{FOT}/{s}) top/cover"></div></div>' for x, y, r, s in [(120, 150, -5, "app_posts2x.png"), (560, 190, 4, "app_agenda2x.png")])}
-{cap("Agenda de postagens <i style='color:" + CHOC + "'>no celular</i>", "o que postar hoje · posts com legenda · todos os arquivos", CAFE, CHOC)}''', CHOC)
-# 20 CTA NYDE
-slide(20, "", "#1C1C1D", f'''<img class="a" src="{M("monograma-metalico-claro")}" style="left:50%;transform:translateX(-50%);top:200px;width:300px;opacity:.9">
-<div class="a" style="left:0;right:0;top:470px;text-align:center"><div class="hl" style="font-size:110px;color:#F7F7F5">Quer uma marca <i style="color:{BEGE}">assim</i>?</div>
-<p class="tx" style="color:#9A9994;margin-top:34px">Logo, posts, mockups, papelaria<br>e agenda de postagens prontos para usar.</p></div>
-<img class="a" src="file://{NYDE}/nyde-logo-branco.svg" style="left:50%;transform:translateX(-50%);bottom:190px;width:240px">
-<div class="a lb" style="left:0;right:0;bottom:110px;text-align:center;color:#9A9994">@nyde.creative · chama no direct</div>''', "#9A9994")
-json.dump(jobs, open(f"{H}/jobs_nc.json", "w")); json.dump({str(k): v for k, v in VIDEO.items()}, open(f"{H}/nc_videos.json", "w")); print(len(jobs), "imagens +", len(VIDEO), "vídeos")
+slide(16, "coleção dezembro", grid(3, [img(F("colecao-dezembro", m)) for m in mos], top=140, side=200, gap=5, ratio="3/4") + foot("pôsteres pensados para <b>o mosaico.</b>"))
+slide(17, "humor", grid(2, [img(F("humor", P + "-humor-" + h + ".jpg")) for h in ["01-pai-eu-quero", "05-sonho-de-menina", "06-lista-de-natal", "09-notificacao-papai-noel"]], top=140, side=170, ratio="4/5") + foot("humor com <b>a cara da marca.</b>"))
+slide(18, "conteúdo", grid(2, [img(F("conteudo", P + "-editorial-" + e + ".jpg")) for e in ["01-lisa-polaroid", "05-qual-prefere", "09-direct", "15-colagem"]], top=140, side=170, ratio="4/5") + foot("com as penteadeiras <b>da loja.</b>"))
+slide(19, "natal e ano novo", grid(2, [img(F("posteres", P + "-poster-" + p + ".png")) for p in ["natal-bolinhas", "natal-presente", "ano-novo-fogos", "metas-2027"]], top=140, side=200, ratio="3/4") + foot("fim de ano <b>completo.</b>"))
+slide(20, "nyde creative", f'''<div class="a" style="left:64px;right:120px;top:440px"><div class="h" style="font-size:80px">quer uma marca <b>assim?</b></div>
+<p class="p" style="margin-top:40px">Logo, posts, mockups, papelaria e agenda de postagens.<br><b>Chama no direct.</b></p></div>
+<img class="a" src="file://{NK}/nyde-logo-branco.svg" style="left:64px;bottom:120px;width:200px">
+<div class="a lb" style="left:64px;bottom:70px">@nyde.creative</div>''')
+json.dump(jobs, open(f"{H}/jobs_nc.json", "w")); json.dump(VIDS, open(f"{H}/nc_videos.json", "w")); print(len(jobs), "slides")
