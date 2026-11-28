@@ -58,6 +58,8 @@ slide(10, "cores", f'''<div class="a" style="left:64px;right:64px;top:280px;disp
 for i, (f, h) in zip(range(11, 15), [("01-copos", "a marca no <b>dia a dia.</b>"), ("02-caderno-caneta", "caderno e <b>caneta.</b>"), ("04-fachada", "a <b>fachada.</b>"), ("05-caixa-entrega", "do adesivo à <b>fita da caixa.</b>")]):
     if f == "04-fachada":
         slide(i, "", f'<div class="a" style="inset:0;background:url(file://{R}/feed/{P}-post-06-fachada.png) center/cover"></div>', clean=True); continue
+    if f == "05-caixa-entrega":
+        slide(i, "detalhe", f'<div class="a card" style="left:120px;right:120px;top:140px;height:880px;background:url(file://{R}/identidade/fotos/foto-nogueira.jpg) 50% 55%/cover"></div>' + foot("uma gaveta pensada <b>para cada detalhe.</b>")); continue
     slide(i, "mockup", f'<div class="a card" style="left:120px;right:120px;top:140px;height:880px;background:url({F("mockups", P + "-mockup-" + f + ".jpg")}) 50% 40%/cover"></div>' + foot(h))
 slide(15, "papelaria", f'''<div class="a card" style="left:90px;top:190px;width:620px;height:344px;transform:rotate(-7deg);{img(F("papelaria", P + "-cartao-visita-frente.jpg"))}"></div>
 <div class="a card" style="left:340px;top:460px;width:620px;height:344px;transform:rotate(-2deg);{img(F("papelaria", P + "-cartao-visita-verso.jpg"))}"></div>
