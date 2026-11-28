@@ -46,10 +46,9 @@ def post15():
 
 # ------------------------------------------------------------------ post 16 (qui 24, véspera)
 def post16():
-    th = "offwhite"
-    return [cover_photo(th, "Véspera de Natal", "Feliz **véspera** de Natal",
-                        "Hoje a agência fecha mais cedo, mas o cuidado com cada cliente fica. A todos que fazem o mercado financeiro acontecer: obrigado.",
-                        "bolinhas-natal.jpg", 1, 1, pos="center 40%")]
+    return [full_photo("presentes-natal.jpg", "Véspera de Natal", "Feliz **véspera** de Natal",
+                       "Hoje a agência fecha mais cedo, mas o cuidado com cada cliente fica. A todos que fazem o mercado financeiro acontecer: obrigado.",
+                       "", size=92)]
 
 
 # ------------------------------------------------------------------ post 17 (sex 25, Natal)

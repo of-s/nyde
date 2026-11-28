@@ -95,7 +95,7 @@ def post3():
     s = []
     from fotos import cover_photo
     s.append(cover_photo(th, "Vendas", "Cliente com plano para 2027 é cliente pronto para o **consórcio**",
-                   "Use o clima de planejamento a seu favor.", "consorcio-chave-carro.jpg", 1, T, pos="center 30%"))
+                   "Use o clima de planejamento a seu favor.", "consorcio-chave-carro.jpg", 1, T))
     s.append(point(th, "01", "Dezembro é mês de planos", "O cliente já está pensando em **2027**",
                    "Carro novo, reforma, imóvel, viagem. Você só precisa perguntar.", 2, T))
     s.append(point(th, "02", "A pergunta que abre a conversa", "Comece pelo **sonho**, não pela cota",

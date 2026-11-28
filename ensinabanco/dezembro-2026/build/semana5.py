@@ -13,7 +13,7 @@ OUT = ROOT / "semana-5"
 # ------------------------------------------------------------------ post 18 (ter 29, oferta)
 def post18():
     th, T = "neon", 5
-    s = [cover_photo(th, "Virada de ano", "Prepare seu **2027** agora, não em janeiro", "A diferença entre começar do zero e começar na frente.", "fogos-reveillon.jpg", 1, T, pos="center 25%")]
+    s = [cover_photo(th, "Virada de ano", "Prepare seu **2027** agora, não em janeiro", "A diferença entre começar do zero e começar na frente.", "fogos-reveillon.jpg", 1, T)]
     s.append(point(th, "01", "O que acontece em janeiro", "Todo mundo começa do **zero**", None, 2, T,
                    card="Quem se prepara em dezembro já chega em janeiro <b>sabendo o que dizer</b> para cada cliente."))
     chk_css = """

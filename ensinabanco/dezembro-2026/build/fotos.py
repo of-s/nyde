@@ -23,19 +23,15 @@ def has(name):
 
 
 def cover_photo(theme, chip, title, sub, img, i, total, pos="center"):
-    """Capa: chip + título + subtítulo + foto em moldura degradê (como o modelo tweet)."""
+    """Capa com foto em tela cheia (estilo do post de Natal): pessoas inteiras, texto embaixo."""
     if not has(img):
         return cover(theme, chip, title, sub, i, total)
-    inner = (f'<div class="safe"><div class="chip">{chip}</div><h1 class="ph">{kw(title, theme)}</h1>'
-             f'<div class="sub" style="margin-top:22px">{sub}</div>'
-             f'<div class="frame"><img style="object-position:{pos}" src="data:image/jpeg;base64,{b64(img)}"></div></div>'
-             '<div class="credit">Imagem ilustrativa</div>')
-    return page(theme, inner, i, total, swipe=True, extra_css=PHOTO_CSS)
+    return full_photo(img, chip, title, sub, "", i, total, swipe=total > 1, pos=pos, size=78)
 
 
 FULL_CSS = """
 .bgph{position:absolute;inset:0;background-size:cover;background-position:center}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,14,.75) 0%,rgba(4,20,14,.05) 28%,rgba(4,20,14,.15) 45%,rgba(4,20,14,.88) 72%,rgba(4,20,14,.96) 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,14,.75) 0%,rgba(4,20,14,.05) 28%,rgba(4,20,14,.05) 40%,rgba(4,20,14,.82) 62%,rgba(4,20,14,.96) 100%)}
 .top{z-index:5}
 .over{position:absolute;left:90px;right:90px;bottom:170px;color:#fff;display:flex;flex-direction:column}
 .over h1{font-size:104px;line-height:1.02}
@@ -46,10 +42,10 @@ FULL_CSS = """
 """
 
 
-def full_photo(img, chip, title, body, sign="", i=1, total=1, swipe=False):
+def full_photo(img, chip, title, body, sign="", i=1, total=1, swipe=False, pos="center", size=104):
     """Foto em tela cheia com escurecimento embaixo e o texto por cima."""
-    inner = (f'<div class="bgph" style="background-image:url(data:image/jpeg;base64,{b64(img)})"></div><div class="shade"></div>'
-             f'<div class="over"><div class="chip">{chip}</div><h1>{kw(title, "profundo")}</h1>'
+    inner = (f'<div class="bgph" style="background-image:url(data:image/jpeg;base64,{b64(img)});background-position:{pos}"></div><div class="shade"></div>'
+             f'<div class="over"><div class="chip">{chip}</div><h1 style="font-size:{size}px">{kw(title, "profundo")}</h1>'
              f'<div class="body">{body}</div>' + (f'<div class="sign">{sign}</div>' if sign else '') + '</div>'
              '<div class="credit">Imagem ilustrativa</div>')
     return page("profundo", inner, i, total, swipe=swipe, extra_css=FULL_CSS)

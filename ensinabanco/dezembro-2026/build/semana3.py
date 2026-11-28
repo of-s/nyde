@@ -81,7 +81,7 @@ def post11():
 def post12():
     th, T = "petroleo", 5
     s = [cover_photo(th, "Vendas", "Férias ou dívidas? Como orientar o cliente no **crédito** de janeiro",
-               "Mesma linha de crédito, conversas diferentes.", "familia-ferias.jpg", 1, T, pos="center 45%")]
+               "Mesma linha de crédito, conversas diferentes.", "familia-ferias.jpg", 1, T)]
     s.append(point(th, "01", "Antes de simular", "Entenda o **motivo**",
                    "Viagem e quitar dívida pedem conversas diferentes. Pergunte para que é o dinheiro antes de abrir o simulador.", 2, T))
     s.append(point(th, "02", "Na simulação", "Compare o **CET**, não só a parcela", None, 3, T,
