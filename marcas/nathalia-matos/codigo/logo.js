@@ -32,7 +32,7 @@ function symbol(o={}){
   ];
   const f=chain(segs);
   const sw=tapered(f,t=>{ if(t<.15)return 1.5+t/.15*15; if(t>.85)return 1.5+(1-t)/.15*15; return 16.5+Math.sin((t-.15)/.7*Math.PI)*9});
-  const R=rng(o.seed??11);let lash='';
+  const R=rng(o.seed??11);let lash='';const strands=[];
   const n=o.n??320, t0=.42, t1=.985;
   for(let i=0;i<n;i++){
     const t=t0+(t1-t0)*Math.pow(R(),.75);
@@ -45,11 +45,11 @@ function symbol(o={}){
     const curl=(0.06+R()*0.12)*len;
     const ex=a[0]+ux*len, ey=a[1]+uy*len-curl;
     const cx=a[0]+ux*len*0.55, cy=a[1]+uy*len*0.55+curl*0.15;
-    const w0=3.8+R()*2.8;
+    const w0=3.8+R()*2.8;strands.push([a[0],a[1],dx,dy,len,ang,curl,w0,k]);
     const q=t2=>{const u=1-t2;return [u*u*a[0]+2*u*t2*cx+t2*t2*ex,u*u*a[1]+2*u*t2*cy+t2*t2*ey]};
     lash+=tapered(q,t2=>w0*Math.pow(1-t2,1.2)+0.3,20);
   }
-  return {N:N.d,M:M.d,sw,lash,bb:{x1:0,y1:-640,x2:1400,y2:400}};
+  return {N:N.d,M:M.d,sw,lash,strands,bb:{x1:0,y1:-640,x2:1400,y2:400}};
 }
 module.exports={serif,script,jost,txt,symbol,tapered,chain,rng,r};
 if(require.main===module){
