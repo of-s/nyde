@@ -35,8 +35,6 @@ AN.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f
 // ---------- VÍDEOS ----------
 const vpost=k=>files['img/poster-'+k+'.jpg']?'img/poster-'+k+'.jpg':files['img/p-'+P+k+'.jpg']?'img/p-'+P+k+'.jpg':null;
 const vids=[];
-files['dl/nathalia-matos-reels-adesivo-na-rua.mp4']='out/rv/nathalia-matos-reels-adesivo-na-rua.mp4';files['img/poster-reels-adesivo-na-rua.jpg']='out/rv/_poster_reels-adesivo-na-rua.jpg';
-vids.push({f:P+'reels-adesivo-na-rua.mp4',t:'vid',poster:'img/poster-reels-adesivo-na-rua.jpg',r:'9/16',c:'revel',n:'Adesivo na rua (vídeo real)',tip:'Template com o adesivo redondo da Nathalia no lugar do original · 13 s'});
 RVL.forEach(([k,n,d])=>vids.push({f:P+'reels-revelacao-'+k+'.mp4',t:'vid',poster:'img/poster-reels-revelacao-'+k+'.jpg',r:'9/16',c:'revel',n,tip:d+' · com som próprio'}));
 vids.push({f:P+'reels-abrindo-os-olhos.mp4',t:'vid',poster:'img/poster-reels-abrindo-os-olhos.jpg',r:'9/16',c:'som',n:'Abrindo os olhos',tip:'Vídeo real de cliente, com som próprio · 16 s'});
 D.rid.forEach(([k,n,d])=>vids.push({f:P+k+'.mp4',t:'vid',poster:vpost(k),r:'9/16',c:'som',n,tip:d+' · com som próprio'}));
