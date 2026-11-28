@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 const {fontCss,K,grain,STAR,BASE}=require('./common.js');
 const PX=12; // px per mm
-const CT={ig:'@nathaliamatos.lash',wa:'(00) 00000-0000',end:'Rua Exemplo, 123 · Cidade'};
+const CT={ig:'@lash_matos',wa:'(21) 98802-3290',end:'Atendimento com hora marcada'};
 const G='#232325',BONE='#F7F6F3',GOLD='#C6A867',GR='#3A3A3D',SIL='#8C8C91';
 // faces: [name, wmm, hmm, html]
 const faces=[];

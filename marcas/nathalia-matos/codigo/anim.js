@@ -45,7 +45,7 @@ const scenes=[
   <div id="cap" class="lbl" style="position:absolute;bottom:80px;left:0;right:0;text-align:center;font-size:16px;color:${SIL}">Nova identidade</div>`,
   js:`function render(t){logo('L',t);document.getElementById('cap').style.opacity=cl((t-4.8)/.8)}`},
  {name:'abertura-logo-stories',w:1080,h:1920,dur:7,html:`<div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 42%,#2E2E31,${G} 70%)"></div><div style="position:absolute;left:130px;right:130px;top:470px">${logoSVG('branco_ouro')}</div>
-  <div id="cap" style="position:absolute;bottom:260px;left:0;right:0;text-align:center;color:${MIST}"><div class="lbl" style="font-size:18px;color:${GOLD}">Agende pelo direct</div><div style="font:300 26px Jost;margin-top:14px;color:#A9A8AD;letter-spacing:.06em">@nathaliamatos.lash</div></div>`,
+  <div id="cap" style="position:absolute;bottom:260px;left:0;right:0;text-align:center;color:${MIST}"><div class="lbl" style="font-size:18px;color:${GOLD}">Agende pelo direct</div><div style="font:300 26px Jost;margin-top:14px;color:#A9A8AD;letter-spacing:.06em">@lash_matos</div></div>`,
   js:`function render(t){logo('L',t);const c=E.o(seg(t,4.9,5.7));const e=document.getElementById('cap');e.style.opacity=c;e.style.transform='translateY('+(20*(1-c))+'px)'}`},
  {name:'monograma-loop',w:1080,h:1080,dur:6,loop:true,html:`<div style="position:absolute;inset:0;background:${G}"></div><div style="position:absolute;left:160px;right:160px;top:290px">${logoSVG('branco_ouro',{name:false})}</div>`,
   js:`function render(t){logo('L',10+t,3);const a=document.getElementById('Ls1'),b=document.getElementById('Ls2');a.style.transform='scale('+(.8+.2*Math.cos(t/6*2*Math.PI*2))+')';b.style.transform='scale('+(.75+.25*Math.cos(t/6*2*Math.PI*2+2))+')'}`},
@@ -78,7 +78,7 @@ const scenes=[
    <div style="font:400 italic 150px/1 'Cormorant Garamond';overflow:hidden;padding-bottom:20px"><div id="a3">aberta</div></div>
    <div id="a4" style="font:300 32px/1.6 Jost;color:#5C5B5F;margin-top:40px">Extensão de cílios · Lash lifting<br>Manutenção</div>
    <div id="a5" style="display:inline-block;margin-top:70px;border:1px solid ${GR};padding:26px 48px" class="lbl"><span style="font-size:20px">Agende pelo WhatsApp</span></div>
-   <div id="a6" style="font:300 28px Jost;margin-top:28px;letter-spacing:.06em;color:#5C5B5F">(00) 00000-0000</div></div>`,
+   <div id="a6" style="font:300 28px Jost;margin-top:28px;letter-spacing:.06em;color:#5C5B5F">(21) 98802-3290</div></div>`,
   js:`function render(t){logo('L',t*1.1);const $=i=>document.getElementById(i);$('a1').style.opacity=E.o(seg(t,2.2,3));
   $('a2').style.transform='translateY('+(110*(1-E.o(seg(t,2.6,3.6))))+'%)';$('a3').style.transform='translateY('+(110*(1-E.o(seg(t,2.9,3.9))))+'%)';
   for(const [k,a] of [['a4',3.7],['a5',4.2],['a6',4.5]]){const p=E.o(seg(t,a,a+.8));$(k).style.opacity=p;$(k).style.transform='translateY('+(20*(1-p))+'px)'}

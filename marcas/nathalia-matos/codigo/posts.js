@@ -34,7 +34,7 @@ const posts=[
   <div style="font-size:16px;margin-top:16px;line-height:1.45"><b style="font-weight:500">Nathalia Matos · Lash Design</b><br>Extensão de cílios e lash lifting ✦<br>Agende pelo link abaixo</div>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:22px -26px 0">${['icone-grafite','icone-claro','fundo-premium-no-osso','avatar-osso','icone-dourado','selo-premium-no-osso','fundo-branco-e-ouro-no-grafite','monograma-premium','icone-grafite'].map(n=>`<div style="aspect-ratio:4/5;background:${BONE} url('${K(n+'.png')}') center/cover"></div>`).join('')}</div></div></div>${head(SIL,11)}${foot(SIL,'Perfil')}`],
  // 12 fechamento
- [BONE,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px"><img src="${K('logo-principal-premium.svg')}" style="width:720px"><div class="lbl" style="font-size:17px;color:${GR}">Agende seu horário · @nathaliamatos.lash</div></div>${head(SIL,12)}`],
+ [BONE,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px"><img src="${K('logo-principal-premium.svg')}" style="width:720px"><div class="lbl" style="font-size:17px;color:${GR}">Agende seu horário · @lash_matos</div></div>${head(SIL,12)}`],
 ];
 (async()=>{fs.mkdirSync('out/feed',{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(let i=0;i<posts.length;i++){const [bg,body]=posts[i];const dark=bg===G;
