@@ -19,12 +19,11 @@ const FACES=[{t:'logo'},{t:['sua rotina','de gerente'],bg:'MENTA'},{t:['mais','l
 const T_IN=.9,FD=.82,FL=.32,T_FLIPS=T_IN,T_PH=T_FLIPS+FACES.length*FD-FL+.15,T_TOOLS=T_PH+1.25;
 // telas e o recorte (em px da tela 390x844) que "salta" do celular
 const TOOLS=[
- {img:'ab-msg',nome:'Abordagens',frase:'Mensagem pronta de WhatsApp',crop:[34,62,336,250]},
- {img:'cartao',nome:'Cartão',frase:'Sua arte de apresentação',crop:[18,150,354,150]},
- {img:'consorcio',nome:'Consórcio',frase:'Carta, parcela e lance',crop:[14,94,362,176]},
- {img:'credito',nome:'Crédito',frase:'Amortização e economia',crop:[12,170,366,230]},
- {img:'seguro',nome:'Seguro de Vida',frase:'A proteção ideal da família',crop:[12,96,366,170]},
- {img:'carreira',nome:'Carreira',frase:'Currículo e LinkedIn',crop:[8,30,374,96]}];
+ {img:'res-abordagens',nome:'Abordagens',frase:'Mensagem pronta com o nome do cliente',crop:[62, 151, 272, 185]},
+ {img:'res-cartao',nome:'Cartão',frase:'Sua arte de apresentação pronta',crop:[10, 218, 370, 368]},
+ {img:'res-consorcio',nome:'Consórcio',frase:'A parcela calculada na hora',crop:[10, 339, 370, 107]},
+ {img:'res-credito',nome:'Crédito',frase:'Parcela, juros e CET na hora',crop:[31, 418, 328, 63]},
+ {img:'res-seguro',nome:'Seguro de Vida',frase:'O capital ideal da família',crop:[12, 266, 366, 365]}];
 const TD=1.55,T_CUTS=T_TOOLS+TOOLS.length*TD+.2;
 const CW=['abordagens','consórcio','crédito','seguro','cartão','carreira','metas','tudo','num lugar','só.'];
 const CBG=[C.DARK,C.NEON,C.MENTA,C.PET,C.INT,C.WHITE,C.DEEP,C.NEON,C.INK,C.DARK];
@@ -113,7 +112,7 @@ function frame(t){
       // pílula com o nome
       const pu=back(seg(lt,.08,.34));x.save();x.translate(540,250);x.scale(pu,pu);x.font='800 40px P';x.letterSpacing='4px';const tw=x.measureText(T.nome.toUpperCase()).width+80;
       rr(-tw/2,-44,tw,80,40);x.fillStyle=C.NEON;x.fill();text(T.nome.toUpperCase(),0,10,40,C.INK,800,'center',.1);x.restore();
-      const fu=eo(seg(lt,.12,.4));x.globalAlpha=fu;text(T.frase,540,400+(1-fu)*30,58,C.WHITE,800);x.globalAlpha=1;
+      const fu=eo(seg(lt,.12,.4));x.globalAlpha=fu;text(T.frase,540,400+(1-fu)*30,T.frase.length>30?48:58,C.WHITE,800);x.globalAlpha=1;
       // recorte da tela que salta do celular, com zoom
       const k=ph.k,[cx0,cy0,cw,ch]=T.crop,sx=540-ph.w/2+cx0*k,sy=cy-ph.h/2+cy0*k,dw=cw*k,dh=ch*k;
       const pu2=seg(lt,.32,.62),out=seg(lt,.86,1),z=(1+.28*back(pu2))*(1-.28*eio(out)),lift=back(pu2)*(1-eio(out));
