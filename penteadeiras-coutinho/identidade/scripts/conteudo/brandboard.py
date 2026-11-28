@@ -28,25 +28,25 @@ page("01", CAFE, f'''<div class="a" style="inset:{G}px;display:grid;grid-templat
 <div class="c" style="grid-column:1/5;background:{CREME};border-radius:22px"><img src="{M("logo-metalica")}" style="width:520px"></div>
 {"".join(f'<div class="sw" style="background:{c};color:{t};border-radius:16px">{c}</div>' for c,t in [(CREME,CARA),(BEGE,CHOC),(BRONZE,CREME),(CHOC,BEGE)])}
 <div class="c" style="grid-column:1/5;border-radius:22px">{pattern("monograma-bronze", PAPEL, 1060, 250)}</div>
-<div style="grid-column:1/3;border-radius:22px;background:{I("feed/"+P+"-post-06-fachada.png")}"></div>
-<div style="grid-column:3/5;height:100%;display:grid;grid-template-rows:1fr 1fr;gap:{G}px"><div style="border-radius:22px;background:{I(MK("07-avental"),"50% 38%","135%")}"></div><div style="border-radius:22px;background:{I("papelaria/"+P+"-cartao-visita-frente.jpg")}"></div></div></div>''')
+<div style="grid-column:1/3;border-radius:22px;background:{I("mockups-foto/"+P+"-foto-placa-luz-janela.jpg","50% 55%")}"></div>
+<div style="grid-column:3/5;height:100%;display:grid;grid-template-rows:1fr 1fr;gap:{G}px"><div style="border-radius:22px;background:{I("mockups-foto/"+P+"-foto-caneca.jpg","50% 45%")}"></div><div style="border-radius:22px;background:{I("mockups-foto/"+P+"-foto-cartoes-pedra.jpg","50% 40%")}"></div></div></div>''')
 # 02 · estilo "Ingrid": 2x2 com foto + símbolo, foto, logo completa, placa
 page("02", CREME, f'''<div class="a" style="inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
 <div class="c" style="background:{I(FOT+"/foto-nogueira.jpg")}"><div class="a" style="inset:0;background:rgba(43,33,24,.62)"></div><img src="{M("monograma-metalico-claro")}" style="width:330px;position:relative"></div>
 <div style="background:{I(FOT+"/foto-gaveta.jpg")}"></div>
 <div class="c" style="background:{CREME}"><img src="{M("logo-metalica")}" style="width:400px"></div>
-<div style="background:{I("feed/"+P+"-post-06-fachada.png","35% 45%","135%")}"></div></div>''')
+<div style="background:{I("mockups-foto/"+P+"-foto-placa-sombra-planta.jpg","45% 60%")}"></div></div>''')
 # 03 · estilo "Noatra": logo, sacola + negativa, padrão + símbolo, cartões
 page("03", CREME, f'''<div class="a" style="inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 1fr 1fr">
 <div class="c" style="grid-column:1/3;background:{CREME}"><img src="{M("logo-metalica")}" style="width:400px"></div>
-<div style="background:{I("feed/"+P+"-post-05-sacola.png")}"></div>
+<div style="background:{I("mockups-foto/"+P+"-foto-ecobag.jpg","50% 45%")}"></div>
 <div class="c" style="background:{CAFE}"><img src="{M("logo-metalica-clara")}" style="width:380px"></div>
 <div class="c">{pattern("monograma-bege-dourado", CHOC, 540, 525, 140)}</div>
 <div class="c" style="background:{PAPEL}"><img src="{M("selo-circular-creme")}" style="width:360px"></div></div>''')
 # 04 · estilo "Janaina": símbolo grande, foto real, logo sobre foto, ambiente
 page("04", CREME, f'''<div class="a" style="inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
 <div class="c" style="background:{PAPEL}"><img src="{M("monograma-metalico")}" style="width:380px"></div>
-<div style="background:{I(MK("02-caderno-caneta"),"50% 30%","120%")}"></div>
+<div style="background:{I("mockups-foto/"+P+"-foto-cartoes-pedra.jpg")}"></div>
 <div class="c" style="background:{I(FOT+"/foto-camarim.jpg")}"><div class="a" style="inset:0;background:rgba(89,64,43,.66)"></div><img src="{M("logo-metalica-clara")}" style="width:400px;position:relative"></div>
-<div style="background:{I(MK("01-copos"),"50% 30%","120%")}"></div></div>''')
+<div style="background:{I("mockups-foto/"+P+"-foto-caneca.jpg","45% 50%")}"></div></div>''')
 json.dump(jobs, open(f"{H}/jobs_bb.json", "w")); print(len(jobs))
