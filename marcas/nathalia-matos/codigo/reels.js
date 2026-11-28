@@ -3,8 +3,8 @@ const IG=(s,stroke)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="
 const GOLDG=`<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#9C7E43"/><stop offset=".5" stop-color="#E6CF97"/><stop offset="1" stop-color="#C6A867"/></linearGradient></defs></svg>`;
 // sweep panel
 const sweep=`<svg id="sw" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><defs><linearGradient id="sl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C6C71"/><stop offset=".5" stop-color="#E4E4E7"/><stop offset="1" stop-color="#7A7A7F"/></linearGradient></defs>
-<g id="swg"><path d="M260 0 C-40 640 340 1280 0 1920 L1900 1920 L1900 0 Z" fill="${G}"/><path d="M260 0 C-40 640 340 1280 0 1920" fill="none" stroke="url(#sl)" stroke-width="10"/><image id="swm" href="${K('monograma-para-fundo-escuro.svg')}" x="760" y="760" width="560" height="400"/></g></svg>`;
-const SWJS=`function sweepAt(t,a,d){const p=seg(t,a,a+d);const e=E.io(p);const x=1180-e*(1180+2000);document.getElementById('swg').setAttribute('transform','translate('+x+' 0)');document.getElementById('sw').style.display=(p>0&&p<1)?'block':'none'}`;
+<g id="swg"><path d="M260 0 C-40 640 340 1280 0 1920 L1700 1920 C2040 1280 1660 640 1960 0 Z" fill="${G}"/><path d="M1960 0 C1660 640 2040 1280 1700 1920" fill="none" stroke="url(#sl)" stroke-width="10"/><path d="M260 0 C-40 640 340 1280 0 1920" fill="none" stroke="url(#sl)" stroke-width="10"/><image id="swm" href="${K('monograma-para-fundo-escuro.svg')}" x="760" y="760" width="560" height="400" preserveAspectRatio="xMidYMid meet"/></g></svg>`;
+const SWJS=`function sweepAt(t,a,d){const p=seg(t,a,a+d);const q=(t-a)/d;let x;if(q<.375)x=1180-(1180+500)*E.o(q/.375);else if(q<.625)x=-500-40*((q-.375)/.25);else{const r=(q-.625)/.375;x=-540-(2300-540)*(r*r*r)}document.getElementById('swg').setAttribute('transform','translate('+x+' 0)');document.getElementById('sw').style.display=(p>0&&p<1)?'block':'none'}`;
 const endcard=`<div id="end" style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 45%,#2E2E31,${G} 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:${MIST}">${GOLDG}
  <img id="e1" src="${K('monograma-para-fundo-escuro.svg')}" style="width:420px">
  <div id="e2" style="margin-top:110px">${IG(150,'url(#igg)')}</div>
@@ -34,4 +34,4 @@ const scenes=[
  {name:'reels-transicao-chroma',noGrain:true,w:1080,h:1920,dur:1.4,html:`<div style="position:absolute;inset:0;background:#00B140"></div>${sweep}`,js:`${SWJS}function render(t){sweepAt(t,.1,1.2)}`},
  {name:'reels-encerramento',w:1080,h:1920,dur:4.5,html:endcard,js:`${ENDJS}function render(t){endAt(t,0)}`},
 ];
-module.exports={label,IG};if(require.main===module)A.renderAll(scenes,process.argv[2],'out/reels');
+module.exports={label,IG,sweep,SWJS};if(require.main===module)A.renderAll(scenes,process.argv[2],'out/reels');
