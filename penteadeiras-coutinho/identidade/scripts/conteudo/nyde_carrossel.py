@@ -63,11 +63,37 @@ slide(15, "papelaria", f'''<div class="a card" style="left:90px;top:190px;width:
 <div class="a card" style="left:340px;top:460px;width:620px;height:344px;transform:rotate(-2deg);{img(F("papelaria", P + "-cartao-visita-verso.jpg"))}"></div>
 <div class="a card" style="left:110px;top:620px;width:210px;height:344px;transform:rotate(6deg);{img(F("papelaria", P + "-tag-produto-frente.jpg"))}"></div>
 {foot("pronta para a <b>gráfica.</b>", "Cartão de visita, tag de produto e cartão de agradecimento.")}''')
-mos = sorted(f for f in os.listdir(f"{R}/colecao-dezembro") if f.endswith(".jpg"))[::-1][:9]
-slide(16, "coleção dezembro", grid(3, [img(F("colecao-dezembro", m)) for m in mos], top=140, side=200, gap=5, ratio="3/4") + foot("pôsteres pensados para <b>o mosaico.</b>"))
-slide(17, "humor", grid(2, [img(F("humor", P + "-humor-" + h + ".jpg")) for h in ["01-pai-eu-quero", "05-sonho-de-menina", "06-lista-de-natal", "09-notificacao-papai-noel"]], top=140, side=170, ratio="4/5") + foot("humor com <b>a cara da marca.</b>"))
-slide(18, "conteúdo", grid(2, [img(F("conteudo", P + "-editorial-" + e + ".jpg")) for e in ["01-lisa-polaroid", "05-qual-prefere", "09-direct", "15-colagem"]], top=140, side=170, ratio="4/5") + foot("com as penteadeiras <b>da loja.</b>"))
-slide(19, "natal e ano novo", grid(2, [img(F("posteres", P + "-poster-" + p + ".png")) for p in ["natal-bolinhas", "natal-presente", "ano-novo-fogos", "metas-2027"]], top=140, side=200, ratio="3/4") + foot("fim de ano <b>completo.</b>"))
+# --- sem fotos rosa: só exemplos neutros ---
+import calendar
+COL = {c["d"]: c["f"] for c in json.load(open(f"{H}/colecao.json"))}
+ROSA_COL = ("-02-", "-03-", "-05-", "-10-")
+col_ok = {d: f for d, f in COL.items() if not any(r in f for r in ROSA_COL)}
+cont = [f"conteudo/{f}" for f in sorted(os.listdir(f"{R}/conteudo")) if f.startswith(P + "-conteudo-")]
+hum_ok = [f"humor/{P}-humor-{h}.jpg" for h in ["01-pai-eu-quero", "02-carta-papai-noel", "04-ninguem-eu", "06-lista-de-natal", "07-dica-maridos", "08-sinais"]]
+pos_ok = [f"posteres/{P}-poster-{p}.png" for p in ["natal-bolinhas", "ano-novo-fogos", "metas-2027", "brilhe-na-virada", "peca-de-destaque", "luz-certa", "tudo-no-lugar"]]
+pool = []
+neutros = [f"posteres/{P}-poster-{p}.png" for p in ["peca-de-destaque", "luz-certa", "tudo-no-lugar"]]
+fixos = {"30/12": f"posteres/{P}-poster-brilhe-na-virada.png"}
+for i in range(max(len(cont), len(hum_ok), len(neutros))):
+    for L in (cont, hum_ok, neutros):
+        if i < len(L): pool.append(L[i])
+cells = ""; pi = 0
+first = calendar.weekday(2026, 12, 1)  # segunda = 0
+offset = (first + 1) % 7               # domingo primeiro
+for _ in range(offset): cells += "<div></div>"
+for d in range(1, 32):
+    k = f"{d:02d}/12"
+    if k in col_ok: src = f"colecao-dezembro/{col_ok[k]}"
+    elif k in fixos: src = fixos[k]
+    else: src = pool[pi % len(pool)]; pi += 1
+    cells += f'<div style="position:relative;aspect-ratio:4/5;background:url(file://{R}/{src}) center/cover"><span style="position:absolute;left:4px;top:4px;font:500 13px J;color:{INK};background:rgba(247,247,245,.92);border-radius:99px;padding:0 7px">{d}</span></div>'
+wd = "".join(f'<div class="lb" style="text-align:center;font-size:12px;letter-spacing:.2em">{w}</div>' for w in "DSTQQSS")
+slide(16, "proposta para o mês", f'''<div class="a" style="left:110px;right:110px;top:130px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px">{wd}{cells}</div>
+{foot("dezembro inteiro, <b>planejado.</b>", "Um post por dia, com legenda pronta: pôsteres, humor, dicas e datas.")}''')
+mos = [f"colecao-dezembro/{col_ok[d]}" for d in sorted(col_ok, key=lambda x: x[3:] + x[:2])]
+slide(17, "coleção dezembro", grid(4, [img(f"file://{R}/{m}") for m in mos], top=170, side=110, gap=6, ratio="3/4") + foot("pôsteres pensados para <b>o mosaico.</b>", "Série numerada, com a logo variando em cada peça."))
+slide(18, "humor", grid(2, [img(f"file://{R}/{h}") for h in hum_ok[:4]], top=140, side=170, ratio="4/5") + foot("humor com <b>a cara da marca.</b>"))
+slide(19, "natal e ano novo", grid(2, [img(f"file://{R}/{p}") for p in pos_ok[:4]], top=140, side=200, ratio="3/4") + foot("fim de ano <b>completo.</b>"))
 slide(20, "nyde creative", f'''<div class="a" style="left:64px;right:120px;top:440px"><div class="h" style="font-size:80px">quer uma marca <b>assim?</b></div>
 <p class="p" style="margin-top:40px">Logo, posts, mockups, papelaria e agenda de postagens.<br><b>Chama no direct.</b></p></div>
 <img class="a" src="file://{NK}/nyde-logo-branco.svg" style="left:64px;bottom:120px;width:200px">
