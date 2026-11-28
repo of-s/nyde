@@ -71,3 +71,9 @@ def mono_svg(c, shape=None, shape_color=None, frac=.64, extra="", bold=0):
     return f'<svg xmlns="http://www.w3.org/2000/svg" {extra} viewBox="0 0 {S} {S}">{bg}{mono_g(c, S*frac, 500, 515, bold)}</svg>'
 
 def mono_path_raw(): return J["m"], (MX0, MY0, MX1, MY1)
+
+def wordmark_svg(c1, c2=None, extra=""):
+    """Só o nome (PENTEADEIRAS + COUTINHO com filetes), sem o símbolo."""
+    c2 = c2 or c1; y0 = MY1 + (LH - MY1) * .18
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" {extra} viewBox="0 {y0:.0f} {LW:.0f} {LH - y0 + 8:.0f}">'
+            f'<path fill="{c1}" fill-rule="evenodd" d="{J["t1"]}"/><path fill="{c2}" fill-rule="evenodd" d="{J["t2"]}"/></svg>')
