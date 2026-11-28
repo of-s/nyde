@@ -18,6 +18,6 @@ function day(){const p=PLAN.find(x=>x.k===sel);const dt=new Date(p.y,p.m,p.d);co
 document.getElementById('calp').onclick=()=>{if(mi>0){mi--;grid()}};document.getElementById('caln').onclick=()=>{if(mi<months.length-1){mi++;grid()}};
 document.addEventListener('click',async e=>{const b=e.target.closest('.gday');if(!b)return;const p=PLAN.find(x=>x.k===b.dataset.k);const names=p.items.map(i=>i.f);
  if(window.claude){for(const n of names)await saveFile(n,b);return}
- const ready=names.every(n=>FC[n]);if(!ready){b.textContent='Preparando…';for(const n of names)await getFile(n)}const r=await toGallery(names.map(n=>FC[n]));
- if(r==='again'||(!ready&&r==='fail')){b.textContent='Toque de novo para salvar';return}if(r==='nos'){for(const n of names)aDown(n,FC[n])}b.textContent='Salvar os 3 na galeria'});
+ if(names.every(n=>FC[n])){if(!shareNow(names.map(n=>FC[n])))toast('Toque em cada arte e segure o dedo para Salvar na Fotos.',5000);return}
+ b.textContent='Preparando…';for(const n of names){try{await getFile(n)}catch(e){}}b.textContent='Toque para salvar os 3';toast('Pronto! Toque de novo para salvar.',4000)});
 grid();day()})();

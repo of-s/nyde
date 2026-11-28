@@ -196,6 +196,8 @@ img[data-g]{cursor:zoom-in}
 .di .dl{font-size:10px;padding:6px}.di p{margin:0;font-size:11px;line-height:1.4;color:var(--soft)}
 .di a{font-size:11px;color:var(--soft)}
 @media (min-width:700px){.cd b{font-size:14px}.dg{gap:16px}.di .lbl{font-size:11px}}
+#tst{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;transition:.3s;background:#232325;color:#F7F6F3;padding:13px 20px;font:400 14px/1.4 var(--body);z-index:60;max-width:calc(100% - 32px);text-align:center;pointer-events:none}#tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.lbh{color:#BDBDC1;font-size:13px;margin:0;text-align:center}.lbh b{color:#fff;font-weight:500}
 .tip{max-width:720px;margin:20px auto 0;font-size:14px;color:var(--soft);text-align:center}
 .lb{position:fixed;inset:0;background:rgba(20,20,22,.97);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
@@ -310,7 +312,7 @@ ${sec('estilos','18','Estilos de post','14 formatos inspirados em templates de I
 <div style="text-align:center;margin-top:20px"><button class="cta gal" data-set="es">Salvar todos na galeria</button><div class="gst"></div></div>`)}
 </main>
 <footer><div class="wrap">Nathalia Matos · Lash Design · Manual da marca · NYDE Creative</div></footer>
-<div class="lb" id="lb" hidden><img id="lbimg" alt=""><div class="row"><button class="ghost" id="lbp">‹</button><button id="lbs">Salvar arte</button><button class="ghost" id="lbn">›</button><button class="ghost" id="lbx">Fechar</button></div></div>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><p class="lbh">Ou segure o dedo na imagem e toque em <b>Salvar na Fotos</b></p><div class="row"><button class="ghost" id="lbp">‹</button><button id="lbs">Salvar arte</button><button class="ghost" id="lbn">›</button><button class="ghost" id="lbx">Fechar</button></div></div>
 <script src="jszip.min.js"></script>
 <script>
 const FEED=${JSON.stringify(feed)},ALL=${JSON.stringify(ALL)};const SETS={es:${JSON.stringify(esF)},af:${JSON.stringify(afF)},as:${JSON.stringify(asF)},aall:${JSON.stringify([...afF,...asF])},nf:${JSON.stringify(nfF)},ns:${JSON.stringify(nsF)},nall:${JSON.stringify([...nfF,...nsF,...ncF])},ct:${JSON.stringify(ctF)},feed:FEED,mov:${JSON.stringify(movF)},car:${JSON.stringify(car)},rid:${JSON.stringify(ridF)}};const POS={};
@@ -322,6 +324,7 @@ async function getFile(n){if(FC[n])return FC[n];const r=await fetch('dl/'+n);con
 function canShareFiles(fs){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
 async function toGallery(fs){if(!canShareFiles(fs))return 'nos';try{await navigator.share({files:fs});return 'ok'}catch(e){return e&&e.name==='AbortError'?'abort':(e&&e.name==='NotAllowedError'?'again':'fail')}}
 const GAL=f=>/\.(jpg|jpeg|png|mp4)$/i.test(f);
+if(!window.claude&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const f=en.target.dataset.f;if(f&&/\.(jpg|jpeg|png)$/i.test(f))getFile(f).catch(()=>{});io.unobserve(en.target)}),{rootMargin:'200px'});const watch=()=>document.querySelectorAll('.dl[data-f]').forEach(b=>{if(!b._w){b._w=1;io.observe(b)}});watch();setInterval(watch,1500)}
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.dl[data-f],#lbs');if(!b)return;const f=b.dataset.f||(typeof LIST!=='undefined'?LIST[cur]:null);if(f&&GAL(f)&&!window.claude)getFile(f).catch(()=>{})},{passive:true});
 function aDown(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 async function save(name,blob){const dl=await getDl();
@@ -330,8 +333,14 @@ async function save(name,blob){const dl=await getDl();
   if(c==='declined')return; if(c==='rate_limited'){say('Aguarde um instante e toque de novo.');return}
   if(c==='host_unavailable'||c==='unavailable'||c==='not_granted'){say('Este app não salva arquivos. Abra o link no navegador do celular ou no computador.');return}
   say('Não deu para salvar agora. Tente de novo.');}}
-async function saveFile(f,btn){if(!window.claude&&GAL(f)){const lbl=btn&&btn.textContent;const cached=!!FC[f];btn&&btn.classList.add('busy');let file;try{file=await getFile(f)}catch(e){btn&&btn.classList.remove('busy');say('Não deu para baixar agora. Tente de novo.');return}btn&&btn.classList.remove('busy');
- const r=await toGallery([file]);if(r==='ok'||r==='abort')return;if(r==='again'||(!cached&&r==='fail')){if(btn){btn.textContent='Toque de novo';setTimeout(()=>btn.textContent=lbl,2500)}return}aDown(f,file);return}
+function toast(t,ms){let e=document.getElementById('tst');if(!e){e=document.createElement('div');e.id='tst';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',ms||3200)}
+function shareNow(fs){if(!canShareFiles(fs))return false;navigator.share({files:fs}).then(()=>toast('Salvo! Confira nas Fotos.')).catch(e=>{if(e&&e.name==='AbortError')return;toast('Toque de novo para abrir o menu de salvar.')});return true}
+async function saveFile(f,btn){if(!window.claude&&GAL(f)){
+  if(FC[f]){if(!shareNow([FC[f]])){window.open('dl/'+f,'_blank');toast('Segure o dedo na imagem e toque em Salvar na Fotos.',5000)}return}
+  const lbl=btn&&btn.textContent;if(btn){btn.textContent='Preparando…';btn.classList.add('busy')}toast('Preparando a arte…',2000);
+  try{await getFile(f)}catch(e){if(btn){btn.textContent=lbl;btn.classList.remove('busy')}toast('Não deu para baixar agora. Verifique a internet e tente de novo.');return}
+  if(btn){btn.classList.remove('busy');btn.textContent='Toque para salvar';setTimeout(()=>{if(btn.textContent==='Toque para salvar')btn.textContent=lbl},8000)}
+  toast('Pronto! Toque de novo para salvar na galeria.',4000);return}
  btn&&btn.classList.add('busy');try{const r=await fetch('dl/'+f);await save(f,await r.blob())}finally{btn&&btn.classList.remove('busy')}}
 document.addEventListener('click',e=>{const cb=e.target.closest('.cpy');if(cb){const ta=document.getElementById(cb.dataset.t);navigator.clipboard?.writeText(ta.value).then(()=>{cb.textContent='Copiada ✓';setTimeout(()=>cb.textContent='Copiar legenda',1800)},()=>{ta.select();cb.textContent='Selecionada: copie'});return}const b=e.target.closest('.dl');if(b&&b.dataset.f)saveFile(b.dataset.f,b);
  const s=e.target.closest('.sw');if(s){const h=s.dataset.hex;navigator.clipboard?.writeText(h).then(()=>say('Cor '+h+' copiada.'),()=>say('Código da cor: '+h))}});
@@ -339,11 +348,8 @@ async function zip(list,name,btn){if(!window.JSZip){say('Não deu para montar o 
  for(const f of list){const r=await fetch('dl/'+f);const folder=f.includes('estilo-')?'estilos/':f.includes('anonovo-')?'ano-novo/':(f.includes('natal-')||f.includes('story-')||f.includes('capa-destaque'))?'natal-em-prata/':f.includes('conteudo-')?'conteudo-33-posts/':f.includes('carrossel-')?'carrossel/':f.includes('movimento-')?'movimento/':f.includes('acelera')||f.includes('reels-manifesto')?'reels-com-som/':f.includes('reels-')||f.includes('etiqueta')?'reels/':f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
  const blob=await z.generateAsync({type:'blob'});say('');btn.disabled=false;await save(name,blob)}
 async function gallery(btn){const key=btn.dataset.set,list=SETS[key],out=btn.parentElement.querySelector('.gst')||btn.parentElement.nextElementSibling;const dl=await getDl();
- if(!dl){const gl=list.filter(GAL);const ready=gl.every(n=>FC[n]);if(!ready){btn.disabled=true;let k=0;for(const n of gl){out.textContent='Preparando '+(++k)+' de '+gl.length+'…';await getFile(n)}btn.disabled=false}
-  const files=gl.map(n=>FC[n]);const r=await toGallery(files);
-  if(r==='ok'){out.textContent='Escolha "Salvar imagens" para mandar tudo para a galeria.';return}if(r==='abort')return;
-  if(r==='again'||(!ready&&r==='fail')){btn.textContent='Pronto! Toque de novo para salvar as '+files.length;out.textContent='As artes estão prontas. Toque no botão de novo.';return}
-  btn.disabled=true;for(let i=0;i<list.length;i++){out.textContent='Baixando '+(i+1)+' de '+list.length+'…';const f=FC[list[i]]||await getFile(list[i]);aDown(list[i],f);await new Promise(z=>setTimeout(z,700))}btn.disabled=false;out.textContent='Pronto: '+list.length+' arquivos.';return}
+ if(!dl){const gl=list.filter(GAL);if(gl.every(n=>FC[n])){if(!shareNow(gl.map(n=>FC[n]))){out.textContent='Seu navegador não abre o menu de salvar. Toque em cada arte e segure o dedo para Salvar na Fotos.'}else{out.textContent='Escolha "Salvar imagens" no menu.';btn.textContent='Salvar todos na galeria'}return}
+  btn.disabled=true;let k=0;for(const n of gl){out.textContent='Preparando '+(++k)+' de '+gl.length+'…';try{await getFile(n)}catch(e){}}btn.disabled=false;btn.textContent='Pronto! Toque para salvar as '+gl.length;out.textContent='Tudo carregado. Toque no botão de novo.';toast('Tudo pronto! Toque de novo no botão.',4000);return}
  btn.disabled=true;let i=POS[key]||0;
  for(;i<list.length;i++){out.textContent='Salvando '+(i+1)+' de '+list.length+'…';const f=list[i];
   try{const r=await fetch('dl/'+f);await dl.save({filename:f,data:await r.blob()})}catch(e){const c=e&&e.code;POS[key]=i;btn.disabled=false;
@@ -356,7 +362,7 @@ ${CALJS}
 document.getElementById('all').onclick=e=>zip(ALL,'nathalia-matos-identidade-visual.zip',e.currentTarget);
 document.getElementById('feedall').onclick=e=>zip(FEED,'nathalia-matos-feed.zip',e.currentTarget);
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
-let LIST=FEED;const show=(i,list)=>{if(list)LIST=list;cur=(i+LIST.length)%LIST.length;li.src='dl/'+LIST[cur];li.alt='Arte '+(cur+1);lb.hidden=false};
+let LIST=FEED;const show=(i,list)=>{if(list)LIST=list;cur=(i+LIST.length)%LIST.length;li.src='dl/'+LIST[cur];if(!window.claude)getFile(LIST[cur]).catch(()=>{});li.alt='Arte '+(cur+1);lb.hidden=false};
 const GROUPS={es:SETS.es,af:SETS.af,as:SETS.as,feed:FEED,ct:SETS.ct,car:SETS.car.filter(f=>f.endsWith('.jpg')),nf:SETS.nf,ns:SETS.ns};
 document.addEventListener('click',e=>{const im=e.target.closest('img[data-g]');if(!im)return;show(GROUPS[im.dataset.g].indexOf(im.dataset.f),GROUPS[im.dataset.g])});
 document.querySelectorAll('.feed button').forEach(b=>b.onclick=()=>show(+b.dataset.i,FEED));
