@@ -34,7 +34,7 @@ A mensagem já sai com o nome do cliente e a sua assinatura. Cada produto tem v�
 
 ## Reels ANIMADO · Central do Gerente (reels-central-animado.mp4, 27s, com som próprio)
 
-Animação com um cartão da Central que gira em 3D: cada giro revela uma frase e troca o fundo; no fim o cartão entra no celular, as telas do app saltam com zoom, cortes acelerados e partículas formando o logo. Som criado do zero (efeitos + batida), sem música de terceiros. Pode postar com o som original.
+Animação com a bolinha da marca: ela quica nas palavras e depois cai e bate na tela, abrindo cada frase a partir do impacto (ondas e faíscas, sem fio). O celular entra com zoom e saltam da tela 3 abordagens prontas (consórcio, seguros, consignado) e os resultados dos simuladores (parcela do consórcio, parcela do crédito, capital do seguro). Cortes acelerados e partículas formando o logo. Som criado do zero (efeitos + batida), sem música de terceiros. Pode postar com o som original.
 
 **Legenda**
 Sua rotina de gerente mais leve. 💚
