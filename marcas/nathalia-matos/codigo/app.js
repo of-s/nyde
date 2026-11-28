@@ -6,22 +6,27 @@ const D=new Function(['CHK','G','versoes','horiz','assin','reforc','fundos','mon
 const files=JSON.parse(fs.readFileSync('out/files.json','utf8'));
 const has=f=>!!files['dl/'+f];
 const CT=require('./conteudo_dados.js');const NT=JSON.parse(fs.readFileSync('out/natal/meta.json','utf8'));const AN=JSON.parse(fs.readFileSync('out/anonovo/meta.json','utf8'));const ES=JSON.parse(fs.readFileSync('out/estilos/meta.json','utf8'));
+const RS=JSON.parse(fs.readFileSync('out/resultados/meta.json','utf8'));
+for(const x of [...RS.feed,...RS.stories])files['dl/'+x.f]='out/resultados/'+x.f;files['dl/nathalia-matos-reels-abrindo-os-olhos.mp4']='out/resultados/nathalia-matos-reels-abrindo-os-olhos.mp4';files['img/poster-reels-abrindo-os-olhos.jpg']='out/resultados/_poster_reels-abrindo-os-olhos.jpg';
 const PLAN=require('./plano.js')();
 const H='#lashdesigner #extensaodecilios #cilios #lashdesign #lashmatos';
 const title=f=>f.replace(P,'').replace(/\.(jpg|png|mp4|svg)$/,'').replace(/^(natal|anonovo|estilo|story|carrossel)-/,'').replace(/^\d\d-/,'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
 // ---------- POSTS ----------
 const posts=[];
 CT.forEach((p,i)=>posts.push({f:P+'conteudo-'+String(i+1).padStart(2,'0')+'.jpg',t:'img',r:'4/5',c:'conteudo',n:p.title||p.q||p.name,cap:p.cap,d:p.d}));
+RS.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'resultados',n:title(p.f.replace('resultado-','')),cap:p.cap}));
 NT.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'natal',n:title(p.f),cap:p.cap}));
 AN.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'anonovo',n:title(p.f.replace('anonovo-','')),cap:p.cap}));
 ES.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'estilos',n:title(p.f),cap:p.cap}));
 fs.readdirSync('out/carrossel').sort().forEach((f,i)=>posts.push({f,t:f.endsWith('.mp4')?'vid':'img',poster:f.endsWith('.mp4')?'img/p-'+f.replace('.mp4','.jpg'):null,r:'4/5',c:'carrossel',n:'Slide '+(i+1)+' · '+title(f),cap:i===0?'Nova marca, o mesmo cuidado ✨\n\nArrasta para o lado e conhece a nova identidade 👉\n\n'+H:''}));
 for(let i=1;i<=12;i++)posts.push({f:P+'post-'+String(i).padStart(2,'0')+'.jpg',t:'img',r:'4/5',c:'feed',n:'Arte '+i+' da marca',cap:'Nova identidade da Nathalia Matos Lash Design ✨\n\n'+H});
 NT.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f),tip:p.tip}));
+RS.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f),tip:p.tip}));
 AN.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f.replace('anonovo-','')),tip:p.tip}));
 // ---------- VÍDEOS ----------
 const vpost=k=>files['img/poster-'+k+'.jpg']?'img/poster-'+k+'.jpg':files['img/p-'+P+k+'.jpg']?'img/p-'+P+k+'.jpg':null;
 const vids=[];
+vids.push({f:P+'reels-abrindo-os-olhos.mp4',t:'vid',poster:'img/poster-reels-abrindo-os-olhos.jpg',r:'9/16',c:'som',n:'Abrindo os olhos',tip:'Vídeo real de cliente, com som próprio · 16 s'});
 D.rid.forEach(([k,n,d])=>vids.push({f:P+k+'.mp4',t:'vid',poster:vpost(k),r:'9/16',c:'som',n,tip:d+' · com som próprio'}));
 D.mov.forEach(([k,n,d])=>vids.push({f:P+k+'.mp4',t:'vid',poster:vpost(k),r:k.includes('4x5')?'4/5':'9/16',c:'logo',n,tip:d}));
 D.anim.forEach(([k,n,d])=>vids.push({f:P+k+'.mp4',t:'vid',poster:vpost(k),r:d.includes('9:16')?'9/16':d.includes('1:1')?'1/1':'4/5',c:'logo',n,tip:d}));
