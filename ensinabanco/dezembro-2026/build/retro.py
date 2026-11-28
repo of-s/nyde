@@ -10,6 +10,13 @@ from render import ROOT, page, shoot, strip
 OUT = ROOT / "semana-5" / "post-20-retrospectiva-2026"
 FONTES_URL = "https://of-s.github.io/nydeprojetos/ensina-banco/fontes/"
 T = 9
+CREDIT = {
+    "abr-master.jpg": "Foto: Rovena Rosa/Agência Brasil",
+    "abr-pix.jpg": "Foto: Bruno Peres/Agência Brasil",
+    "abr-bc-torre.jpg": "Foto: Antonio Cruz/Agência Brasil",
+    "abr-bc-entrada.jpg": "Foto: Rafa Neddermeyer/Agência Brasil",
+    "abr-dinheiro.jpg": "Foto: Marcello Casal Jr/Agência Brasil",
+}
 
 
 def kwg(t):
@@ -33,27 +40,31 @@ body{background:linear-gradient(180deg,#181A1F 0%,#0B0C0F 100%);color:#fff}
 
 def cover():
     css = BASE + """
-    .bgph{bottom:0}
-    .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,15,.7) 0%,rgba(11,12,15,0) 26%,rgba(11,12,15,0) 38%,rgba(11,12,15,.85) 62%,rgba(11,12,15,.97) 100%)}
-    .cv{position:absolute;left:90px;right:90px;bottom:180px;display:flex;flex-direction:column;gap:30px}
-    .hl{font-weight:800;font-size:82px;line-height:1.28;letter-spacing:-.015em}
+    .col{position:absolute;left:0;right:0;top:0;height:760px;display:grid;grid-template-rows:1fr 1fr 1fr;gap:6px;background:#0B0C0F}
+    .col div{background-size:cover;background-position:center;position:relative}
+    .col div::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#2FC6D6,#35E08F)}
+    .colfade{position:absolute;left:0;right:0;top:520px;height:250px;background:linear-gradient(180deg,rgba(11,12,15,0),#0B0C0F)}
+    .topfade{position:absolute;left:0;right:0;top:0;height:230px;background:linear-gradient(180deg,rgba(11,12,15,.8),rgba(11,12,15,0))}
+    .cv{position:absolute;left:90px;right:90px;bottom:170px;display:flex;flex-direction:column;gap:28px}
+    .hl{font-weight:800;font-size:78px;line-height:1.3;letter-spacing:-.015em}
     .hl span.b{background:#fff;color:#0F1419;padding:2px 18px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
     .go{font-weight:700;font-size:30px;color:#fff;display:flex;gap:14px;align-items:center}
     .go i{color:#35E08F;font-style:normal;font-size:36px}
     """
-    bg = (f'<div class="bgph" style="background-image:url(data:image/jpeg;base64,{b64("retro-capa.jpg")})"></div><div class="shade"></div>'
-          if has("retro-capa.jpg") else "")
-    inner = (bg + '<div class="cv"><div class="tag">Retrospectiva 2026</div>'
+    pics = ["abr-master.jpg", "abr-pix.jpg", "abr-bc-torre.jpg"]
+    col = "".join(f'<div style="background-image:url(data:image/jpeg;base64,{b64(p)})"></div>' for p in pics)
+    inner = (f'<div class="col">{col}</div><div class="colfade"></div><div class="topfade"></div>'
+             '<div class="cv"><div class="tag">Retrospectiva 2026</div>'
              f'<div class="hl"><span class="b">{kw_block("2026 no universo bancário: as **manchetes** do ano")}</span></div>'
              '<div class="go"><i>&rarr;</i> Arrasta e relembre</div></div>'
-             + ('<div class="credit" style="bottom:120px;left:auto;right:90px">Imagem ilustrativa</div>' if bg else ""))
+             '<div class="credit">Fotos: Rovena Rosa, Bruno Peres e Antonio Cruz/Agência Brasil</div>')
     return page("profundo", inner, 1, T, extra_css=css)
 
 
 def news(i, img, mes, num, num_sub, title, text, fonte):
     photo = img and has(img)
     css = BASE + f"""
-    .bgph{{height:{560 if photo else 0}px;background-position:center 18%}}
+    .bgph{{height:{560 if photo else 0}px;background-position:center {('18%' if img=='retro-ir.jpg' else '40%')}}}
     .fade{{position:absolute;left:0;right:0;top:300px;height:262px;background:linear-gradient(180deg,rgba(24,26,31,0),#181A1F)}}
     .topfade{{position:absolute;left:0;right:0;top:0;height:240px;background:linear-gradient(180deg,rgba(11,12,15,.75),rgba(11,12,15,0))}}
     .nw{{position:absolute;left:90px;right:90px;top:{500 if photo else 250}px;bottom:200px;display:flex;flex-direction:column;justify-content:{'flex-start' if photo else 'center'}}}
@@ -69,7 +80,7 @@ def news(i, img, mes, num, num_sub, title, text, fonte):
           if photo else "")
     inner = (bg + f'<div class="nw"><div class="tag">{mes}</div><div class="num">{num}</div><div class="nsub">{num_sub}</div>'
              f'<div class="ttl">{kwg(title)}</div><div class="txt">{text}</div></div>'
-             f'<div class="src"><b>Fonte:</b> {fonte}' + (' · Imagem ilustrativa' if photo else '') + '</div>')
+             f'<div class="src"><b>Fonte:</b> {fonte}' + ((' · ' + CREDIT.get(img, 'Imagem ilustrativa')) if photo else '') + '</div>')
     return page("profundo", inner, i, T, swipe=True, extra_css=css)
 
 
@@ -118,19 +129,19 @@ SLIDES = [
                  "Isenção do IR para quem ganha até **R$ 5 mil** começa a valer",
                  "A nova tabela vale desde 1º de janeiro. Na declaração, o efeito aparece em 2027.",
                  "Planalto (gov.br)"),
-    lambda: news(3, "retro-fgc.jpg", "Janeiro", "R$ 32,5 bi", "pagos a 75% dos credores ainda em janeiro",
+    lambda: news(3, "abr-master.jpg", "Janeiro", "R$ 32,5 bi", "pagos a 75% dos credores ainda em janeiro",
                  "FGC começa a pagar os credores do **Banco Master**",
                  "Após a liquidação pelo Banco Central em novembro de 2025, a garantia de até R$ 250 mil por CPF funcionou.",
                  "Agência Brasil"),
-    lambda: news(4, "retro-med.jpg", "Fevereiro a setembro", "80 dias", "para contestar uma devolução (antes eram 30)",
+    lambda: news(4, "abr-pix.jpg", "Fevereiro a setembro", "80 dias", "para contestar uma devolução (antes eram 30)",
                  "**MED 2.0**: Pix ganha rastreamento contra golpes",
                  "Desde fevereiro, o dinheiro suspeito pode ser rastreado entre contas. Em setembro, o prazo de contestação aumentou.",
                  "Agência Brasil"),
-    lambda: news(5, "retro-fintech.jpg", "2026", "15 a 20", "instituições afetadas, segundo estimativa do BC",
+    lambda: news(5, "abr-bc-entrada.jpg", "2026", "15 a 20", "instituições afetadas, segundo estimativa do BC",
                  "Fintechs sem licença deixam de usar **“banco”** no nome",
                  "Pela Resolução Conjunta 17/2025, só instituições com licença bancária, ou de conglomerado com banco, podem usar “banco” ou “bank”.",
                  "Jornal de Brasília"),
-    lambda: news(6, "retro-selic.jpg", "Março a novembro", "13,75%", "Selic no fim do ciclo de cortes",
+    lambda: news(6, "abr-bc-torre.jpg", "Março a novembro", "13,75%", "Selic no fim do ciclo de cortes",
                  "Selic sai de 15% e chega a **13,75%**; em novembro, o Copom pausa",
                  "Foram cinco cortes de 0,25 ponto entre março e setembro. Em 4 de novembro, o Copom manteve a taxa por cautela com a inflação.",
                  "InfoMoney · Suno · Banco Central"),
