@@ -3,7 +3,7 @@ import os, shutil, sys, html as H_
 from PIL import Image
 from brand import *
 R = os.path.abspath(f"{H}/../..")
-K = sys.argv[1]; DL = f"{K}/dl"
+K = sys.argv[1]; PAGES = len(sys.argv) > 2 and sys.argv[2] == 'pages'; DL = f"{K}/dl"
 shutil.rmtree(K, ignore_errors=True); os.makedirs(DL)
 for f in os.listdir(f"{R}/marca"): shutil.copy(f"{R}/marca/{f}", DL)
 for f in os.listdir(f"{R}/site"):
@@ -169,7 +169,7 @@ function err(e){var c=e&&e.code;if(c==='declined')return 'declined';
  if(c==='host_unavailable'||c==='unavailable')toast('Abra esta página no navegador ou no computador para salvar.');
  else if(c==='rate_limited')toast('Aguarde um instante e toque de novo.');else toast('Não foi possível salvar agora.');return 'err'}
 function save(f,btn){return ready.then(function(dl){
- if(!dl){window.open('dl/'+f,'_blank');return 'opened'}
+ if(!dl){var a=document.createElement('a');a.href='dl/'+f;a.download=f;document.body.appendChild(a);a.click();a.remove();toast('Baixando: '+f);return 'ok'}
  if(btn)btn.classList.add('busy');
  return fetch('dl/'+f).then(function(r){return r.blob()}).then(function(b){return dl.save({filename:f,data:b})})
   .then(function(){toast('Pronto: '+f);return 'ok'}).catch(err).finally(function(){if(btn)btn.classList.remove('busy')})})}
@@ -188,7 +188,7 @@ zb.addEventListener('click',function(){ if(!window.JSZip){toast('Não foi possí
  zb.classList.add('busy');toast('Juntando '+ALL.length+' arquivos…');var z=new JSZip();
  Promise.all(ALL.map(function(f){return fetch('dl/'+f).then(function(r){return r.blob()}).then(function(b){z.file(f,b)})}))
  .then(function(){return z.generateAsync({type:'blob'})})
- .then(function(blob){return ready.then(function(dl){if(!dl){var u=URL.createObjectURL(blob);window.open(u,'_blank');return}
+ .then(function(blob){return ready.then(function(dl){if(!dl){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='penteadeiras-coutinho-marca.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);return}
    return dl.save({filename:'penteadeiras-coutinho-marca.zip',data:blob}).then(function(){toast('Pronto: penteadeiras-coutinho-marca.zip')})})})
  .catch(err).finally(function(){zb.classList.remove('busy')})});
 // visualizador do feed
@@ -220,5 +220,16 @@ page = f'''<title>Penteadeiras Coutinho</title>
 {"".join(sec)}
 <footer><span>Penteadeiras Coutinho · identidade visual</span><span>NYDE Creative</span></footer>
 </div>{SCRIPT}'''
+if PAGES:
+    U = "https://of-s.github.io/nydeprojetos/penteadeiras-coutinho/"
+    head = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Identidade visual da Penteadeiras Coutinho: logo, versões, monograma, feed e kit do site.">
+<meta property="og:title" content="Penteadeiras Coutinho"><meta property="og:description" content="Manual da marca com logos, monograma, feed e kit do site para baixar.">
+<meta property="og:image" content="{U}dl/previa-link.jpg?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="{U}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2B2118">
+<link rel="icon" type="image/png" sizes="32x32" href="dl/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="dl/apple-touch-icon.png">
+<style>:root{{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
+</head><body>'''
+    page = head + page + "</body></html>"
 open(f"{K}/index.html", "w").write(page)
 print(len(ALL), "arquivos", round(sum(os.path.getsize(f"{DL}/{f}") for f in ALL)/1e6, 1), "MB")
