@@ -18,7 +18,9 @@ CSS = f"""@font-face{{font-family:J;src:url(file://{FONTS}/Jost.ttf);font-weight
 jobs, VIDS = [], {}
 def chrome(i, sec): return (f'<div class="a lb" style="left:64px;top:58px">{sec}</div><div class="a lb" style="right:64px;top:58px">{i:02d} / {N}</div>'
                             f'<img class="a" src="file://{NK}/nyde-monograma-branco.svg" style="right:64px;bottom:58px;height:26px;opacity:.55">')
+NEWPOS = {13: 1, 9: 2, 1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 10, 10: 11, 11: 12, 12: 13}
 def slide(i, sec, body, bg=INK, video=None):
+    i = NEWPOS.get(i, i)
     name = f"nyde-penteadeiras-coutinho-{i:02d}" + ("-bg" if video else "")
     open(f"{OUT}/{name}.html", "w").write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body style="background:{bg}">{body}{chrome(i, sec)}</body>')
     jobs.append({"html": f"{OUT}/{name}.html", "out": f"{name}.jpg", "w": 1080, "h": 1350})
@@ -34,7 +36,7 @@ for y in range(0, 9):
     for x in range(-1, 6):
         cx = x * 205 + (102 if y % 2 else 0); cy = 110 + y * 150
         cells += f'<img class="a" src="{M("monograma-metalico-claro")}" style="left:{cx}px;top:{cy}px;width:150px;opacity:{rnd.choice([1,.85,.6,.4])}">'
-slide(1, "case · penteadeiras coutinho", cells)
+slide(1, "o padrão", cells)
 slide(2, "o desafio", f'''<div class="a" style="left:64px;right:120px;top:420px"><div class="h">como fazer uma fábrica de penteadeiras parecer <b>uma grife?</b></div>
 <p class="p" style="margin-top:44px;max-width:780px">A Penteadeiras Coutinho já tinha clientes apaixonadas. Faltava uma marca à altura: <b>elegante, memorável e com cara de luxo</b>, sem perder o carinho de sempre.</p></div>''')
 slide(3, "o símbolo", f'''<img class="a" src="{M("monograma-metalico-claro")}" style="left:140px;top:260px;width:800px">
@@ -54,7 +56,9 @@ slide(10, "cores", f'''<div class="a" style="left:64px;right:64px;top:280px;disp
 <div class="a" style="left:64px;top:560px;font:300 200px/1 J;color:{BEGE}">Aa <span style="font-weight:500">Aa</span></div>
 {foot("café, bronze e <b>creme.</b>", "Uma paleta quente, que lembra madeira, metal e luz suave.")}''')
 for i, (f, h) in zip(range(11, 15), [("01-copos", "a marca no <b>dia a dia.</b>"), ("02-caderno-caneta", "caderno e <b>caneta.</b>"), ("04-fachada", "a <b>fachada.</b>"), ("05-caixa-entrega", "do adesivo à <b>fita da caixa.</b>")]):
-    slide(i, "mockup", f'<div class="a card" style="left:120px;right:120px;top:140px;height:880px;background:url({F("mockups", P + "-mockup-" + f + ".jpg")}) 50% 40%/cover"></div>' + foot(h))
+    capa = f == "04-fachada"
+    if capa: h = "penteadeiras coutinho, <b>nova identidade.</b>"
+    slide(i, "case · penteadeiras coutinho" if capa else "mockup", f'<div class="a card" style="left:120px;right:120px;top:140px;height:880px;background:url({F("mockups", P + "-mockup-" + f + ".jpg")}) 50% 40%/cover"></div>' + foot(h))
 slide(15, "papelaria", f'''<div class="a card" style="left:90px;top:190px;width:620px;height:344px;transform:rotate(-7deg);{img(F("papelaria", P + "-cartao-visita-frente.jpg"))}"></div>
 <div class="a card" style="left:340px;top:460px;width:620px;height:344px;transform:rotate(-2deg);{img(F("papelaria", P + "-cartao-visita-verso.jpg"))}"></div>
 <div class="a card" style="left:110px;top:620px;width:210px;height:344px;transform:rotate(6deg);{img(F("papelaria", P + "-tag-produto-frente.jpg"))}"></div>
