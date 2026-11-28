@@ -34,7 +34,7 @@ A mensagem já sai com o nome do cliente e a sua assinatura. Cada produto tem v�
 
 ## Reels ANIMADO · Central do Gerente (reels-central-animado.mp4, 27s, com som próprio)
 
-Animação no estilo do reel manifesto da NYDE: bolinha quicando nas palavras, pêndulo que revela as frases, celular entrando com zoom, telas que saltam do app, cortes acelerados, partículas formando o logo. Som criado do zero (efeitos + batida), sem música de terceiros. Pode postar com o som original.
+Animação com um cartão da Central que gira em 3D: cada giro revela uma frase e troca o fundo; no fim o cartão entra no celular, as telas do app saltam com zoom, cortes acelerados e partículas formando o logo. Som criado do zero (efeitos + batida), sem música de terceiros. Pode postar com o som original.
 
 **Legenda**
 Sua rotina de gerente mais leve. 💚
