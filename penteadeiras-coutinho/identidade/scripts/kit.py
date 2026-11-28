@@ -56,7 +56,8 @@ sec.append(f'''<section id="monograma"><p class="eyebrow">monograma</p><h2>o sí
 APLIC = [("logo-redonda-cafe", "Logo redonda café"), ("logo-redonda-creme", "Logo redonda creme"), ("logo-redonda-bronze", "Logo redonda bronze"), ("logo-redonda-chocolate", "Logo redonda chocolate"),
          ("avatar-cafe", "Avatar café"), ("avatar-creme", "Avatar creme"), ("avatar-chocolate", "Avatar chocolate"), ("avatar-bronze", "Avatar bronze"),
          ("selo-premium-creme", "Selo premium"), ("selo-bronze-no-cafe", "Selo bronze no café"), ("selo-bronze-e-cafe", "Selo café e bronze"), ("selo-creme-no-chocolate", "Selo no chocolate"),
-         ("selo-cafe", "Selo café"), ("selo-bronze", "Selo bronze"), ("selo-creme", "Selo creme"), ("icone-cafe", "Ícone café"),
+         ("selo-cafe", "Selo café"), ("selo-bronze", "Selo bronze"), ("selo-creme", "Selo creme"), ("selo-circular-creme", "Selo circular creme"),
+         ("selo-circular-cafe", "Selo circular café"), ("selo-circular-chocolate", "Selo circular chocolate"), ("selo-circular-vazado-cafe", "Selo circular vazado"), ("icone-cafe", "Ícone café"),
          ("icone-creme", "Ícone creme"), ("icone-bronze", "Ícone bronze"), ("icone-quadrado-cafe", "Favicon café"), ("icone-quadrado-creme", "Favicon creme")]
 def card(n, lb):
     dark = n in ("selo-creme",)

@@ -54,6 +54,22 @@ def selo(bg, ring, txt1, txt2, mono_c, dot=None):
          f'{mono_g(mono_c, 430, 500, 492)}</svg>')
     return o
 
+def selo_circular(bg, ring, txt, mono_c):
+    T = "PENTEADEIRAS COUTINHO · ELEGÂNCIA DIANTE DO ESPELHO · "
+    r, size = 372, 44
+    s_ = size / UPM
+    base = sum(HM[CM[ord(c)]][0] * s_ for c in T)
+    track = (2 * math.pi * r - base) / (size * len(T))  # espaço para fechar o círculo
+    adv = [HM[CM[ord(c)]][0] * s_ + track * size for c in T]
+    head = sum(adv[:len("PENTEADEIRAS COUTINHO")]) - track * size
+    start = -90 - math.degrees(head / r) / 2  # PENTEADEIRAS COUTINHO centralizado no alto
+    d = arc_text(T, 500, 500, r, size, track, True, center_deg=start + 180)
+    fill = f'<circle cx="500" cy="500" r="500" fill="{bg}"/>' if bg else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">{fill}'
+            f'<circle cx="500" cy="500" r="{484 if bg else 488}" fill="none" stroke="{ring}" stroke-width="{4 if bg else 10}"/>'
+            f'<circle cx="500" cy="500" r="345" fill="none" stroke="{ring}" stroke-width="2.5"/>'
+            f'<path d="{d}" fill="{txt}"/>{mono_g(mono_c, 470, 500, 500)}</svg>')
+
 def redonda(bg, m, t1, t2):
     lw = 660; s = lw / LW; lh = LH * s
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="500" fill="{bg}"/>'
@@ -73,6 +89,10 @@ if __name__ == "__main__":
              ("selo-creme", selo(None, CREME, CREME, CREME, CREME)),
              ("selo-bronze-e-cafe", selo(PAPEL, CAFE, CAFE, CARA, "metal", dot=BRONZE)),
              ("avatar-bronze", mono_svg(CREME, "circle", BRONZE)),
+             ("selo-circular-creme", selo_circular(CREME, BRONZE, CHOC, "metal")),
+             ("selo-circular-cafe", selo_circular(CAFE, BRONZE, BEGE, "metal-claro")),
+             ("selo-circular-chocolate", selo_circular(CHOC, BEGE, CREME, BEGE)),
+             ("selo-circular-vazado-cafe", selo_circular(None, CAFE, CAFE, CAFE)),
              ("icone-cafe", mono_svg("metal-claro", "full", CAFE, frac=.7)),
              ("icone-creme", mono_svg("metal", "full", CREME, frac=.7)),
              ("icone-bronze", mono_svg(CREME, "full", BRONZE, frac=.7))]
