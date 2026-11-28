@@ -29,3 +29,17 @@ A mensagem já sai com o nome do cliente e a sua assinatura. Cada produto tem v�
 **CTA:** Link na bio, ou comenta CENTRAL que a gente te manda.
 
 **Hashtags:** #EnsinaBanco #CentralDoGerente #Bancarios #WhatsApp #Abordagem #Consorcio #Vendas
+
+---
+
+## Reels ANIMADO · Central do Gerente (reels-central-animado.mp4, 27s, com som próprio)
+
+Animação no estilo do reel manifesto da NYDE: bolinha quicando nas palavras, pêndulo que revela as frases, celular entrando com zoom, telas que saltam do app, cortes acelerados, partículas formando o logo. Som criado do zero (efeitos + batida), sem música de terceiros. Pode postar com o som original.
+
+**Legenda**
+Sua rotina de gerente mais leve. 💚
+Mensagem pronta de WhatsApp, simulação na hora, proteção sob medida e carreira em dia. Tudo num lugar só: a Central do Gerente.
+
+**CTA:** Link na bio, ou comenta CENTRAL que a gente te manda.
+
+**Hashtags:** #EnsinaBanco #CentralDoGerente #Bancarios #GerenteDeRelacionamento #MercadoFinanceiro #Reels
