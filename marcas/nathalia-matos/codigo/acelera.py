@@ -3,8 +3,8 @@ from PIL import Image
 sys.path.insert(0,'.');import sound as S
 v=sys.argv[1];D=f'out/acelera/{v}';FPS=30;W,H=1080,1920
 N=26;r=(0.07/0.47)**(1/(N-1));durs=[0.47*r**i for i in range(N)]
-order=[i%16 for i in range(N)]
-imgs={i:Image.open(f'{D}/{i:02d}.png').convert('RGB') for i in range(16)};fin=Image.open(f'{D}/fim.png').convert('RGB')
+import glob;NS=len(glob.glob(f'{D}/[0-9][0-9].png'));order=[i%NS for i in range(N)]
+imgs={i:Image.open(f'{D}/{i:02d}.png').convert('RGB') for i in range(NS)};fin=Image.open(f'{D}/fim.png').convert('RGB')
 def zoom(im,z):
     w,h=int(W*z),int(H*z);b=im.resize((w,h),Image.BILINEAR);x,y=(w-W)//2,(h-H)//2;return b.crop((x,y,x+W,y+H))
 frames=[];t=0;cuts=[]

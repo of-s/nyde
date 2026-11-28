@@ -15,6 +15,7 @@ const S=[
  ['05-cores','video','movimento-cores-4x5','Versões de cor'],
  ['06-versoes-claras','img',BONE,`<div style="position:absolute;inset:0;display:grid;grid-template-rows:repeat(3,1fr)">${cell(BONE,KI('logo-horizontal-premium'),8)}${cell(MIST,KI('logo-horizontal-grafite'),8)}${cell('#fff',KI('logo-horizontal-preto'),8)}</div>${head(SIL,'Fundos claros')}`],
  ['07-versoes-escuras','img',G,`<div style="position:absolute;inset:0;display:grid;grid-template-rows:repeat(3,1fr)">${cell(G,KI('logo-horizontal-para-fundo-escuro'),8)}${cell(INK,KI('logo-horizontal-branco'),8)}${cell('#8C8C91',KI('logo-horizontal-branco'),8)}</div>${head('#9A9994','Fundos escuros')}`],
+ ['xx-sobre-foto','file','out/foto/car-sobre-foto.jpg'],
  ['08-monograma','img',BONE,`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">${cell(BONE,KI('monograma-premium'),14)}${cell(G,KI('monograma-para-fundo-escuro'),14)}${cell(GOLD,KI('monograma-branco'),14)}${cell('#fff',KI('monograma-simples-preto'),18)}</div>${head(SIL,'Monograma')}`],
  ['09-selo','video','movimento-selo-4x5','Selo'],
  ['10-aplicacoes','img',MIST,`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">${cell(MIST,KI('avatar-grafite'),16)}${cell(BONE,KI('selo-premium-no-osso'),14)}${cell('#fff',KI('icone-grafite'),20)}${cell(MIST,KI('favicon'),28)}</div>${head(SIL,'Aplicações')}`],
@@ -27,11 +28,12 @@ const S=[
  ['16-cuidados','feed','08'],
  ['17-cortina','video','movimento-cortina-4x5','Revelação'],
  ['18-paleta','feed','09'],
- ['19-tipografia','feed','10'],
  ['20-agende','img',G,`<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;color:${MIST};text-align:center"><img src="${KI('monograma-para-fundo-escuro')}" style="width:360px"><div style="font:400 84px/1.05 'Cormorant Garamond'">Agende seu<br><i>horário</i></div><div><div class="lbl" style="font-size:17px;color:${GOLD}">WhatsApp</div><div style="font:300 40px Jost;letter-spacing:.06em;margin-top:12px">(21) 98802-3290</div><div style="font:300 28px Jost;letter-spacing:.06em;margin-top:22px;color:#A9A8AD">@lash_matos</div></div></div>${head(SIL,'Agendamentos')}`],
 ];
-(async()=>{const OUT='out/carrossel';fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
+S.forEach((s,i)=>{s[0]=String(i+1).padStart(2,'0')+'-'+s[0].slice(3)});
+(async()=>{const OUT='out/carrossel';for(const f of fs.readdirSync(OUT))fs.unlinkSync(OUT+'/'+f);fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
 for(const s of S){const [name,kind]=s;const file=`${OUT}/nathalia-matos-carrossel-${name}`;
+ if(kind==='file'){fs.copyFileSync(s[2],file+'.jpg');continue}
  if(kind==='feed'){fs.copyFileSync(`out/feed/nathalia-matos-post-${s[2]}.jpg`,file+'.jpg');continue}
  if(kind==='img'){fs.writeFileSync('out/_c.html',`<html><head>${fontCss}<style>${BASE}</style></head><body><div style="width:1080px;height:1350px;position:relative;overflow:hidden;background:${s[2]}">${s[3]}${grain(s[2]===G?.1:.05)}</div></body></html>`);
   await p.goto('file://'+path.resolve('out/_c.html'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:file+'.jpg',type:'jpeg',quality:92});continue}

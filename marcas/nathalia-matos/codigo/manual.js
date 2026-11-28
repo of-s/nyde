@@ -1,13 +1,13 @@
 const fs=require('fs');
 const P='nathalia-matos-';
-const kit=fs.readdirSync('out/kit').filter(f=>/\.(png|svg)$/.test(f));
+const kit=fs.readdirSync('out/kit').filter(f=>/\.(png|svg|jpg)$/.test(f));
 const feed=fs.readdirSync('out/feed').sort();
 const anim=[['abertura-logo-feed','Abertura do logo','Feed 4:5 · 7 s'],['abertura-logo-stories','Abertura do logo','Stories e Reels 9:16 · 7 s'],['agenda-aberta-stories','Agenda aberta','Stories 9:16 · 8 s'],['manifesto','Manifesto','Feed 4:5 · 8 s'],['papelaria','Papelaria','Feed 4:5 · 8 s'],['monograma-loop','Monograma em loop','Quadrado 1:1 · 6 s, emenda sem corte']];
 const animF=anim.map(a=>P+a[0]+'.mp4');
 const mov=[['movimento-mascara','Máscara','Letras sobem uma a uma'],['movimento-padrao','Padrão','Monogramas giram, alinham e dão zoom'],['movimento-cores','Cores','Passa pelas versões de cor'],['movimento-selo','Selo','Anel se desenha e o NM entra'],['movimento-cortina','Cortina','Painel sobe revelando o logo']];
 const movF=mov.map(m=>P+m[0]+'.mp4');
 const car=fs.readdirSync('out/carrossel').sort();
-const rid=[['reels-acelera-escuro','Acelera escuro','Logo fixa, fundos cada vez mais rápidos · 8 s'],['reels-acelera-claro','Acelera claro','Mesma ideia em fundos claros · 8 s'],['reels-manifesto','Manifesto','Tipografia em movimento · 19 s']];
+const rid=[['reels-acelera-retrato','Acelera retrato','Com as fotos da Nathalia, termina no logo sobre a foto · 8 s'],['reels-acelera-escuro','Acelera escuro','Logo fixa, fundos cada vez mais rápidos · 8 s'],['reels-acelera-claro','Acelera claro','Mesma ideia em fundos claros · 8 s'],['reels-manifesto','Manifesto','Tipografia em movimento · 19 s']];
 const ridF=rid.map(r=>P+r[0]+'.mp4');
 const reels=fs.readdirSync('out/reels').filter(f=>f.startsWith(P));
 const pap=fs.readdirSync('out/papelaria').filter(f=>f.startsWith(P));
@@ -24,6 +24,7 @@ const horiz=[['Horizontal prata','logo-horizontal-premium','#fff'],['Horizontal 
 const assin=[['Assinatura preta','assinatura-preto',CHK],['Assinatura grafite','assinatura-grafite',CHK],['Assinatura dourada','assinatura-dourado',CHK],['Assinatura branca','assinatura-branco','#9A9994']];
 const fundos=[['Prata no osso','fundo-premium-no-osso'],['Prata na névoa','fundo-premium-na-nevoa'],['Prata e ouro no grafite','fundo-branco-e-ouro-no-grafite'],['Branco no preto','fundo-branco-no-preto'],['Grafite no osso','fundo-grafite-no-osso'],['Dourado no osso','fundo-dourado-no-osso'],['Preto no branco','fundo-preto-no-branco']];
 const mono=[['Monograma prata','monograma-premium','#fff'],['Monograma para fundo escuro','monograma-para-fundo-escuro',G],['Monograma preto','monograma-preto',CHK],['Monograma grafite','monograma-grafite',CHK],['Monograma branco','monograma-branco','#9A9994'],['Simplificado preto','monograma-simples-preto',CHK],['Simplificado branco','monograma-simples-branco','#9A9994']];
+const fotos=[['Logo sobre foto 4:5','logo-sobre-foto-4x5.jpg','Feed e destaque'],['Logo sobre foto 9:16','logo-sobre-foto-9x16.jpg','Stories e capa de Reels'],['Avatar com foto','avatar-foto.png','Foto de perfil com filete dourado'],['Avatar com selo','avatar-foto-selo.png','Foto dentro do selo da marca']];
 const apl=[['Avatar grafite','avatar-grafite'],['Avatar osso','avatar-osso'],['Avatar névoa','avatar-nevoa'],['Selo grafite','selo-grafite'],['Selo prata e ouro','selo-dourado-no-grafite'],['Selo no osso','selo-premium-no-osso'],['Selo branco','selo-branco'],['Ícone grafite','icone-grafite'],['Ícone claro','icone-claro'],['Ícone dourado','icone-dourado'],['Favicon','favicon']];
 const cores=[['Grafite','#232325','Fundo principal, cartões, placa'],['Grafite médio','#3A3A3D','Textos e assinatura'],['Prata escura','#8C8C91','Rótulos e filetes'],['Prata','#C2C2C6','Brilho do metal'],['Névoa','#ECEBE8','Fundo de apoio'],['Osso','#F7F6F3','Papel e fundo claro'],['Dourado','#C6A867','Só nas estrelas e detalhes']];
 const papel=[['Cartão de visita','visita','90 × 50 mm','Papel couché 300 g, laminação fosca. Se possível, hot stamping prata no monograma.'],['Cartão fidelidade','fidelidade','90 × 50 mm','Verso sem laminação, para carimbar ou escrever.'],['Cartão de cuidados','cuidados','100 × 150 mm','Entregue após cada aplicação.']];
@@ -152,7 +153,7 @@ ${sec('logo','02','Logo','Use a versão vertical sempre que houver espaço. A ho
 <p class="lbl">Vertical</p><div class="grid">${versoes.map(([a,b,c])=>tile(a,b,c,{dark:c===G})).join('')}</div>
 <p class="lbl" style="margin-top:36px">Horizontal</p><div class="grid big">${horiz.map(([a,b,c])=>tile(a,b,c,{pad:'8%'})).join('')}</div>
 <p class="lbl" style="margin-top:36px">Assinatura</p><div class="grid big">${assin.map(([a,b,c])=>tile(a,b,c,{pad:'10%'})).join('')}</div>`)}
-${sec('fundos','03','Sobre fundos','Artes prontas em 2400 × 1800 px, para apresentação, stories e e-mail.',`<div class="grid big">${fundos.map(([a,b])=>tile(a,b,'#fff',{pad:'0'})).join('')}</div>`)}
+${sec('fundos','03','Sobre fundos','Artes prontas em 2400 × 1800 px, para apresentação, stories e e-mail.',`<div class="grid big">${fundos.map(([a,b])=>tile(a,b,'#fff',{pad:'0'})).join('')}</div><p class="lbl" style="margin-top:36px">Sobre foto · o logo fica sempre embaixo, nunca sobre o rosto</p><div class="grid">${fotos.map(([a,f,d])=>`<figure class="tile"><div class="pv" style="background:#3a3a3d;padding:6%"><img src="dl/${P}${f}" alt="${esc(a)}"></div><figcaption><span>${esc(a)}<br><small style="color:var(--mute)">${d}</small></span><span class="btns"><button class="dl" data-f="${P}${f}">↓ ${f.split('.').pop().toUpperCase()}</button></span></figcaption></figure>`).join('')}</div>`)}
 ${sec('monograma','04','Monograma','NM com o cílio é o símbolo da marca. O simplificado, sem cílio, é para tamanhos muito pequenos, bordado e carimbo.',`<div class="grid">${mono.map(([a,b,c])=>tile(a,b,c)).join('')}</div>`)}
 ${sec('aplicacoes','05','Aplicações','Foto de perfil, selo para embalagens e fachada, ícones para destaques do Instagram e favicon do site.',`<div class="grid">${apl.map(([a,b])=>tile(a,b,'#fff',{pad:'8%'})).join('')}</div>`)}
 ${sec('cores','06','Cores','Grafite e prata são a base. O dourado entra pouco, só nas estrelas e em detalhes. Toque numa cor para copiar o código.',`<div class="swatches">${cores.map(([n,h,u])=>`<button class="sw" data-hex="${h}"><i style="background:${n==='Prata'?'linear-gradient(110deg,#8E8E93,#E4E4E7 50%,#8E8E93)':h}"></i><span><b>${n}</b><code>${h}</code><br>${u}</span></button>`).join('')}</div>`)}
@@ -193,7 +194,7 @@ ${sec('carrossel','13','Carrossel da marca','20 slides em 4:5 para o perfil da N
 <p class="tip">Os números servem só para a ordem. Nos slides não tem contador, então dá para trocar a ordem se quiser.</p>`)}
 ${sec('reels-som','14','Reels de identidade com som','Som próprio, criado para estes vídeos, sem direitos autorais. Toque no vídeo para ouvir.',`<div class="vids">${rid.map(([f,t,d])=>`<figure class="vid"><video src="dl/${P}${f}.mp4" poster="img/poster-${f}.jpg" controls playsinline preload="metadata"></video><figcaption><span><b>${t}</b><small>${d}</small></span><button class="dl" data-f="${P}${f}.mp4">↓ MP4</button></figcaption></figure>`).join('')}</div>
 <div style="text-align:center;margin-top:22px"><button class="cta gal" data-set="rid">Salvar todos na galeria</button><div class="gst"></div></div>
-<p class="tip">As versões com foto da Nathalia entram aqui quando ela mandar a foto.</p>`)}
+<p class="tip">O Acelera retrato intercala as fotos da Nathalia com as cenas da marca. O logo fica no peito, abaixo do rosto.</p>`)}
 </main>
 <footer><div class="wrap">Nathalia Matos · Lash Design · Manual da marca · NYDE Creative</div></footer>
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><div class="row"><button class="ghost" id="lbp">‹</button><button id="lbs">Salvar arte</button><button class="ghost" id="lbn">›</button><button class="ghost" id="lbx">Fechar</button></div></div>
