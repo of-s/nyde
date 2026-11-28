@@ -96,8 +96,8 @@ h2{font-weight:800;font-size:66px;line-height:1.1;letter-spacing:-.015em}
   display:flex;align-items:center;gap:14px}
 .swipe span{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;
   background:var(--chip-bg);color:var(--chip-fg);font-size:30px}
-.progress{position:absolute;left:0;right:0;bottom:0;height:40px;display:grid;gap:4px}
-.cell{height:40px}
+.progress{position:absolute;left:90px;right:90px;bottom:62px;height:8px;display:grid;gap:10px}
+.cell{height:8px;border-radius:99px}
 """
 
 
@@ -113,16 +113,16 @@ def kw(text, theme):
     return re.sub(r"\*\*(.+?)\*\*", rep, text)
 
 
-def progress(i, total, theme, cells=27):
+def progress(i, total, theme):
     t = THEMES[theme]
-    filled = round(cells * i / total)
+    cells, filled = total, i
     html = [f'<div class="progress" style="grid-template-columns:repeat({cells},1fr)">']
     for c in range(cells):
         if c < filled:
             if "cell_on" in t:
                 color = t["cell_on"]
             else:  # degradê da marca ao longo da barra
-                f = c / (cells - 1)
+                f = c / max(cells - 1, 1)
                 a, b = (0x2F, 0xC6, 0xD6), (0x35, 0xE0, 0x8F)
                 color = "#%02X%02X%02X" % tuple(round(a[k] + (b[k] - a[k]) * f) for k in range(3))
         else:
