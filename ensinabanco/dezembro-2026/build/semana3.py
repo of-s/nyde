@@ -3,6 +3,7 @@ import sys
 
 from render import LOGO, ROOT, VERIFIED, kw, num_html, page, shoot, strip
 from semana1 import cover, point
+from fotos import cover_photo
 
 OUT = ROOT / "semana-3"
 
@@ -79,8 +80,8 @@ def post11():
 # ------------------------------------------------------------------ post 12 (qui 17, crédito)
 def post12():
     th, T = "petroleo", 5
-    s = [cover(th, "Vendas", "Férias ou dívidas? Como orientar o cliente no **crédito** de janeiro",
-               "Mesma linha de crédito, conversas diferentes.", 1, T)]
+    s = [cover_photo(th, "Vendas", "Férias ou dívidas? Como orientar o cliente no **crédito** de janeiro",
+               "Mesma linha de crédito, conversas diferentes.", "familia-ferias.jpg", 1, T, pos="center 45%")]
     s.append(point(th, "01", "Antes de simular", "Entenda o **motivo**",
                    "Viagem e quitar dívida pedem conversas diferentes. Pergunte para que é o dinheiro antes de abrir o simulador.", 2, T))
     s.append(point(th, "02", "Na simulação", "Compare o **CET**, não só a parcela", None, 3, T,

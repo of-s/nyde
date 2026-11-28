@@ -5,6 +5,7 @@ from render import ROOT, kw, page, shoot, strip
 from semana1 import cover, point
 from semana3 import comment_cta
 from semana4 import ORN, ORN_CSS
+from fotos import cover_photo, full_photo
 
 OUT = ROOT / "semana-5"
 
@@ -12,7 +13,7 @@ OUT = ROOT / "semana-5"
 # ------------------------------------------------------------------ post 18 (ter 29, oferta)
 def post18():
     th, T = "neon", 5
-    s = [cover(th, "Virada de ano", "Prepare seu **2027** agora, não em janeiro", "A diferença entre começar do zero e começar na frente.", 1, T)]
+    s = [cover_photo(th, "Virada de ano", "Prepare seu **2027** agora, não em janeiro", "A diferença entre começar do zero e começar na frente.", "fogos-reveillon.jpg", 1, T, pos="center 25%")]
     s.append(point(th, "01", "O que acontece em janeiro", "Todo mundo começa do **zero**", None, 2, T,
                    card="Quem se prepara em dezembro já chega em janeiro <b>sabendo o que dizer</b> para cada cliente."))
     chk_css = """
@@ -39,10 +40,8 @@ def post18():
 def post19():
     th, T = "intenso", 4
     css = ORN_CSS + ":root{--line-c:rgba(255,255,255,.22)}"
-    s = [page(th, ORN + '<div class="xmas"><div class="chip">Réveillon</div>'
-              f'<h1>{kw("Feliz **2027**!", th)}</h1>'
-              '<div class="body">Que o ano novo venha com metas batidas, clientes satisfeitos e muita carreira.</div></div>',
-              1, T, swipe=True, extra_css=css)]
+    s = [full_photo("fogos-reveillon.jpg", "Réveillon", "Feliz **2027**!",
+                    "Que o ano novo venha com metas batidas, clientes satisfeitos e muita carreira.", "", 1, T, swipe=True)]
     s.append(point(th, "💚", "Obrigado", "Por cada **atendimento** de 2026",
                    "Cada meta batida e cada cliente que saiu mais tranquilo da sua mesa. Isso é o que move o mercado financeiro.", 2, T))
     s.append(point(th, "→", "Em 2027", "A gente continua do seu **lado**",

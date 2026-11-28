@@ -4,6 +4,7 @@ import sys
 from render import ROOT, kw, page, shoot, strip
 from semana1 import cover, point
 from semana3 import comment_cta, tweet
+from fotos import cover_photo, full_photo
 
 OUT = ROOT / "semana-4"
 
@@ -46,23 +47,16 @@ def post15():
 # ------------------------------------------------------------------ post 16 (qui 24, véspera)
 def post16():
     th = "offwhite"
-    inner = (ORN + '<div class="xmas"><div class="chip">Véspera de Natal</div>'
-             f'<h1>{kw("Feliz **véspera** de Natal", th)}</h1>'
-             '<div class="body">Hoje a agência fecha mais cedo, mas o cuidado com cada cliente fica.</div>'
-             '<div class="body" style="margin-top:24px;color:var(--sub)">A todos que fazem o mercado financeiro acontecer: obrigado.</div>'
-             '</div>')
-    return [page(th, inner, 1, 1, extra_css=ORN_CSS + ":root{--line-c:#D9D4C7}")]
+    return [cover_photo(th, "Véspera de Natal", "Feliz **véspera** de Natal",
+                        "Hoje a agência fecha mais cedo, mas o cuidado com cada cliente fica. A todos que fazem o mercado financeiro acontecer: obrigado.",
+                        "bolinhas-natal.jpg", 1, 1, pos="center 40%")]
 
 
 # ------------------------------------------------------------------ post 17 (sex 25, Natal)
 def post17():
-    th = "profundo"
-    inner = (ORN + '<div class="xmas"><div class="chip">Natal</div>'
-             f'<h1>{kw("Feliz **Natal**!", th)}</h1>'
-             '<div class="body">Obrigado por estar com a gente em 2026.</div>'
-             '<div class="body" style="margin-top:24px;color:var(--sub)">Que 2027 venha com metas batidas e muitos clientes satisfeitos.</div>'
-             '<div class="sign">Com carinho, Ensina Banco 💚</div></div>')
-    return [page(th, inner, 1, 1, extra_css=ORN_CSS + ":root{--line-c:rgba(255,255,255,.22)}")]
+    return [full_photo("bolinhas-natal.jpg", "Natal", "Feliz **Natal**!",
+                       "Obrigado por estar com a gente em 2026. Que 2027 venha com metas batidas e muitos clientes satisfeitos.",
+                       "Com carinho, Ensina Banco 💚")]
 
 
 POSTS = {

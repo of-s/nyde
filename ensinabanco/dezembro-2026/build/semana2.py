@@ -25,22 +25,7 @@ def qr_b64(url):
     return base64.b64encode(buf.getvalue()).decode()
 
 
-PHOTO_CSS = """
-.frame{margin-top:44px;border-radius:34px;padding:6px;background:linear-gradient(135deg,#2FC6D6,#35E08F)}
-.frame img{display:block;width:100%;height:400px;object-fit:cover;border-radius:28px}
-h1.ph{font-size:72px}
-.credit{position:absolute;left:90px;bottom:112px;font-weight:500;font-size:20px;color:var(--sub)}
-"""
-
-
-def cover_photo(theme, chip, title, sub, img, i, total):
-    if not (FOTOS / img).exists():  # sem foto em alta: capa só tipográfica
-        return cover(theme, chip, title, sub, i, total)
-    inner = (f'<div class="safe"><div class="chip">{chip}</div><h1 class="ph">{kw(title, theme)}</h1>'
-             f'<div class="sub" style="margin-top:24px">{sub}</div>'
-             f'<div class="frame"><img src="data:image/jpeg;base64,{foto(img)}"></div></div>'
-             '<div class="credit">Imagem ilustrativa</div>')
-    return page(theme, inner, i, total, swipe=True, extra_css=PHOTO_CSS)
+from fotos import cover_photo
 
 
 # ------------------------------------------------------------------ post 5 (tweet motivacional)
@@ -72,7 +57,7 @@ def post5():
 def post6():
     th, T = "offwhite", 5
     s = [cover_photo(th, "Vendas", "Sobrou 13º? Ajude o cliente a **investir com segurança**",
-                     "Antes do produto, a ordem certa.", "13-salario.jpg", 1, T)]
+                     "Antes do produto, a ordem certa.", "gerente-atendimento.jpg", 1, T)]
     s.append(point(th, "01", "Primeiro", "Quitar as **dívidas caras**",
                    "Se o cliente tem rotativo do cartão ou cheque especial, quitar costuma valer mais do que qualquer investimento.", 2, T))
     s.append(point(th, "02", "Depois", "Montar a **reserva de emergência**",
@@ -98,7 +83,7 @@ def post6():
 def post8():
     th, T = "petroleo", 5
     s = [cover_photo(th, "Vendas", "Comece 2027 **protegido**: como falar de seguro sem assustar o cliente",
-                     "Tranquilidade vende mais que medo.", "seguros-ferias.jpg", 1, T)]
+                     "Tranquilidade vende mais que medo.", "familia-ferias.jpg", 1, T)]
     s.append(point(th, "01", "Venda tranquilidade, não medo", "Troque o **“e se acontecer?”**", None, 2, T,
                    card="Em vez de “e se acontecer alguma coisa?”, pergunte:<br><br><b>“O que você quer garantir em 2027?”</b>"))
     list_css = """

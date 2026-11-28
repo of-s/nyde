@@ -25,8 +25,9 @@ def point(theme, n, label, title, body, i, total, card=None, swipe=True):
 def post1():
     th, T = "profundo", 6
     s = []
-    s.append(cover(th, "Vendas", "13º na conta: como oferecer **capitalização** sem parecer empurrado",
-                   "A abordagem que transforma oferta em conversa.", 1, T))
+    from fotos import cover_photo
+    s.append(cover_photo(th, "Vendas", "13º na conta: como oferecer **capitalização** sem parecer empurrado",
+                   "A abordagem que transforma oferta em conversa.", "aperto-de-mao.jpg", 1, T))
     s.append(point(th, "01", "O erro mais comum", "Começar pelo **produto**",
                    None, 2, T,
                    card="“Tenho uma capitalização ótima pra você.”<br><br>O cliente escuta: <b>“ele quer me vender alguma coisa.”</b>"))
@@ -92,8 +93,9 @@ def post2():
 def post3():
     th, T = "neon", 5
     s = []
-    s.append(cover(th, "Vendas", "Cliente com plano para 2027 é cliente pronto para o **consórcio**",
-                   "Use o clima de planejamento a seu favor.", 1, T))
+    from fotos import cover_photo
+    s.append(cover_photo(th, "Vendas", "Cliente com plano para 2027 é cliente pronto para o **consórcio**",
+                   "Use o clima de planejamento a seu favor.", "consorcio-chave-carro.jpg", 1, T, pos="center 30%"))
     s.append(point(th, "01", "Dezembro é mês de planos", "O cliente já está pensando em **2027**",
                    "Carro novo, reforma, imóvel, viagem. Você só precisa perguntar.", 2, T))
     s.append(point(th, "02", "A pergunta que abre a conversa", "Comece pelo **sonho**, não pela cota",
@@ -133,8 +135,9 @@ def post3():
 def post4():
     th, T = "menta", 6
     s = []
-    s.append(cover(th, "Dica", "Como ajudar o cliente a **organizar as dívidas** antes de virar o ano",
-                   "4 passos para uma conversa que o cliente não esquece.", 1, T))
+    from fotos import cover_photo
+    s.append(cover_photo(th, "Dica", "Como ajudar o cliente a **organizar as dívidas** antes de virar o ano",
+                   "4 passos para uma conversa que o cliente não esquece.", "organizar-dividas.jpg", 1, T))
     s.append(point(th, "01", "Passo 1", "Liste **tudo**",
                    "Cada dívida com valor, parcela, taxa e se está em atraso. Sem essa foto, não dá pra decidir nada.", 2, T))
     s.append(point(th, "02", "Passo 2", "Priorize as **mais caras**",
