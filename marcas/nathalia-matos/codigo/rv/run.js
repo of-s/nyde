@@ -1,0 +1,15 @@
+// Renderiza um vídeo de revelação: node rv/run.js <nome>
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),{spawn}=require('child_process');const {fontCss,K,BASE}=require('../common.js');
+const name=process.argv[2];const V=require('./'+name+'.js');const FPS=30,W=1080,H=1920;
+const OUTRO=`<div id="ox" style="position:absolute;inset:0;z-index:50;pointer-events:none;opacity:0;background:rgba(10,10,11,.72)"></div>
+<div id="oi" style="position:absolute;left:0;right:0;top:820px;z-index:51;text-align:center;opacity:0"><svg viewBox="0 0 100 100" style="width:150px;height:150px"><defs><linearGradient id="og" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8C8C91"/><stop offset=".5" stop-color="#F4F4F6"/><stop offset="1" stop-color="#B39250"/></linearGradient></defs><rect id="orr" x="8" y="8" width="84" height="84" rx="24" fill="none" stroke="#fff" stroke-width="7"/><circle id="oc" cx="50" cy="50" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle id="od" cx="73" cy="27" r="5" fill="#fff"/></svg>
+<div style="font:500 34px Jost;letter-spacing:.06em;color:#fff;margin-top:22px">@lash_matos</div></div>
+<script>window.OUT=function(t,t0){const ox=document.getElementById('ox'),oi=document.getElementById('oi');const a=Math.max(0,Math.min(1,(t-t0)/.5));ox.style.opacity=a;const b=Math.max(0,Math.min(1,(t-t0-.25)/.4));const e=1-Math.pow(1-b,3);oi.style.opacity=b;oi.style.transform='scale('+(.7+.3*e+(b<1?0:0))+')';const g=(t-t0)>0.9&&(t-t0)<1.6;['orr','oc'].forEach(i=>document.getElementById(i).setAttribute('stroke',g?'url(#og)':'#fff'));document.getElementById('od').setAttribute('fill',g?'url(#og)':'#fff')}</script>`;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:W,height:H}});
+ const html=`<html><head>${fontCss}<style>${BASE}html,body{margin:0;background:#111}#st{position:relative;width:${W}px;height:${H}px;overflow:hidden}</style></head><body><div id="st">${V.html}${OUTRO}</div><script>${V.js}</script></body></html>`;
+ fs.writeFileSync('out/_rv_'+name+'.html',html);await p.goto('file://'+path.resolve('out/_rv_'+name+'.html'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(600);
+ fs.mkdirSync('out/rv',{recursive:true});const out='out/rv/'+name+'_v.mp4';
+ const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',''+FPS,'-i','-','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p',out]);
+ const N=Math.round(V.dur*FPS);const only=process.argv[3]?process.argv[3].split(',').map(Number):null;
+ for(let f=0;f<N;f++){const t=f/FPS;if(only&&!only.some(x=>Math.abs(x-t)<.5/FPS))continue;await p.evaluate(([t,to])=>{R(t);OUT(t,to)},[t,V.outro]);const buf=await p.screenshot({type:'jpeg',quality:90});if(only){fs.writeFileSync(`out/rv/${name}_${t.toFixed(1)}.jpg`,buf)}else ff.stdin.write(buf)}
+ ff.stdin.end();await new Promise(r=>ff.on('close',r));if(!only)fs.writeFileSync('out/rv/'+name+'.json',JSON.stringify({dur:V.dur,ev:V.ev}));await b.close();console.log('ok',name,N)})();

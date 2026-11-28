@@ -29,7 +29,7 @@ for(let i=0;i<49;i++){const dt=new Date(d0.getTime()+i*864e5);const dd=String(dt
  // stories
  const ab=mm==='11'||(mm==='12'&&+dd<5);
  const AB={'28/11':'faltam-poucos-dias','29/11':'lista-de-espera','01/12':'natal-ou-reveillon','02/12':'faltam-poucos-dias','04/12':'e-amanha'};
- if(AB[key])story=aas(AB[key]);else if(key==='05/12')story=nrs('natal-real-agenda');
+ const RVD={'28/11':'rasgo-meio','30/11':'parede','02/12':'cartazes','03/12':'circulo','05/12':'rasgo','06/12':'adesivos'};if(RVD[key])story={...reel('reels-revelacao-'+RVD[key],'Reels ou story','A agenda de Natal e Réveillon abre dia 05/12 ✨'),sec:'revel'};else if(AB[key])story=aas(AB[key]);else if(key==='05/12')story=nrs('natal-real-agenda');
  else if(ab)story=ns('agenda-abre');
  else if(key==='24/12'||key==='25/12')story=ns('feliz-natal');
  else if(key==='31/12'||key==='01/01')story=as('feliz-2027');

@@ -11,6 +11,7 @@ for(const x of [...RS.feed,...RS.stories])files['dl/'+x.f]='out/resultados/'+x.f
 const NR=JSON.parse(fs.readFileSync('out/natal-real/meta.json','utf8'));for(const x of [...NR.feed,...NR.stories])files['dl/'+x.f]='out/natal-real/'+x.f;
 const AA=JSON.parse(fs.readFileSync('out/agenda-abre/meta.json','utf8'));for(const x of [...AA.feed,...AA.stories])files['dl/'+x.f]='out/agenda-abre/'+x.f;
 const HM=JSON.parse(fs.readFileSync('out/humor/meta.json','utf8'));for(const x of HM.feed)files['dl/'+x.f]='out/humor/'+x.f;
+const RVL=[["rasgo", "Papel rasgando em estrela", "Revela a foto real e a data 05.12 · 14 s"], ["rasgo-meio", "Papel rasgado no meio", "Abre um buraco no papel grafite e mostra o anúncio · 13 s"], ["parede", "Folha descolando da parede", "A folha branca descola e aparece o save the date · 13 s"], ["cartazes", "Cartazes colados", "Em breve, Agenda de Natal e Réveillon colados na parede · 13 s"], ["circulo", "Texto em círculo", "Texto girando em volta da foto da Nathalia · 13 s"], ["adesivos", "Adesivos", "Adesivo prata colado em vários fundos · 12 s"]];for(const [k] of RVL){files['dl/nathalia-matos-reels-revelacao-'+k+'.mp4']='out/rv/nathalia-matos-reels-revelacao-'+k+'.mp4';files['img/poster-reels-revelacao-'+k+'.jpg']='out/rv/_poster_reels-revelacao-'+k+'.jpg'}
 const PLAN=require('./plano.js')();
 const H='#lashdesigner #extensaodecilios #cilios #lashdesign #lashmatos';
 const title=f=>f.replace(P,'').replace(/\.(jpg|png|mp4|svg)$/,'').replace(/^(natal|anonovo|estilo|story|carrossel)-/,'').replace(/^\d\d-/,'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
@@ -34,6 +35,7 @@ AN.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f
 // ---------- VÍDEOS ----------
 const vpost=k=>files['img/poster-'+k+'.jpg']?'img/poster-'+k+'.jpg':files['img/p-'+P+k+'.jpg']?'img/p-'+P+k+'.jpg':null;
 const vids=[];
+RVL.forEach(([k,n,d])=>vids.push({f:P+'reels-revelacao-'+k+'.mp4',t:'vid',poster:'img/poster-reels-revelacao-'+k+'.jpg',r:'9/16',c:'revel',n,tip:d+' · com som próprio'}));
 vids.push({f:P+'reels-abrindo-os-olhos.mp4',t:'vid',poster:'img/poster-reels-abrindo-os-olhos.jpg',r:'9/16',c:'som',n:'Abrindo os olhos',tip:'Vídeo real de cliente, com som próprio · 16 s'});
 D.rid.forEach(([k,n,d])=>vids.push({f:P+k+'.mp4',t:'vid',poster:vpost(k),r:'9/16',c:'som',n,tip:d+' · com som próprio'}));
 D.mov.forEach(([k,n,d])=>vids.push({f:P+k+'.mp4',t:'vid',poster:vpost(k),r:k.includes('4x5')?'4/5':'9/16',c:'logo',n,tip:d}));
