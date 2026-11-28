@@ -10,6 +10,7 @@ const car=fs.readdirSync('out/carrossel').sort();
 const rid=[['reels-acelera-retrato','Acelera retrato','Com as fotos da Nathalia, termina no logo sobre a foto · 8 s'],['reels-acelera-escuro','Acelera escuro','Logo fixa, fundos cada vez mais rápidos · 8 s'],['reels-acelera-claro','Acelera claro','Mesma ideia em fundos claros · 8 s'],['reels-manifesto','Manifesto','Tipografia em movimento · 19 s']];
 const ridF=rid.map(r=>P+r[0]+'.mp4');
 const reels=fs.readdirSync('out/reels').filter(f=>f.startsWith(P));
+const PLAN=require('./plano.js')();const CALJS=fs.readFileSync(__dirname+'/cal_client.js','utf8').replace('__PLAN__',()=>JSON.stringify(PLAN).replace(/</g,'\\u003c'));
 const CT=require('./conteudo_dados.js');const ctF=CT.map((_,i)=>P+'conteudo-'+String(i+1).padStart(2,'0')+'.jpg');
 const FONTES=[['Revista Oeste: tendência de extensões mais naturais em 2026','https://revistaoeste.com/oestegeral/2026/05/05/diga-adeus-as-extensoes-de-cilios-exageradas-esta-e-a-tendencia-que-domina-os-saloes-em-2026/'],['Catraca Livre: a tendência mais natural nos salões em 2026','https://catracalivre.com.br/saude-bem-estar/diga-adeus-as-extensoes-de-cilios-exageradas-a-tendencia-mais-natural-que-esta-conquistando-os-saloes-em-2026/'],['Daily Front Row: mais individualidade, menos moldes','https://fashionweekdaily.com/2026-trends-in-eyelash-extensions-more-individuality-fewer-templates/'],['ALLASH: tendências de extensão de cílios 2026','https://allash.us/lash-guide/eyelash-extension-trends-2026'],['Lashfine: tendências 2026 (materiais e tecnologia)','https://qdlashfine.com/eyelash-extensions-trends-2026/'],['KYA: wet look e cílios marrons','https://kya-shop.com/blogs/kya-beauty-guide-summer-edition/5-eyelash-extension-trends-redefining-the-look-in-2026'],['Estudo do ciclo do cílio (PMC/NIH, 2020)','https://pmc.ncbi.nlm.nih.gov/articles/PMC7482127/figure/f3'],['StatPearls: anatomia do cílio','https://www.ncbi.nlm.nih.gov/books/NBK537278/'],['João da Beleza: cola e umidade','https://joaodabeleza.com.br/blogs/blog-extensao-de-cilios/cola-de-cilios-para-alta-umidade'],['Academia Americana de Oftalmologia: segurança das extensões','https://www.aao.org/eye-health/drugs/eyelash-extension-facts-safety'],['EyeWiki (AAO): extensões de cílios','https://eyewiki.aao.org/Eyelash_Extensions'],['Itatiaia: oftalmologista explica cuidados','https://www.itatiaia.com.br/saude/extensao-de-cilios-oftalmologista-explica-cuidados-e-alerta-para-riscos/'],['A União: cresce a busca por beleza no fim do ano','https://www.auniao.pb.gov.br/noticias/economia/cresce-a-busca-por-servicos-de-beleza-no-fim-do-ano'],['Diário do Pará: salões bombando para as festas','https://diariodopara.com.br/para/saloes-de-beleza-estao-bombando-para-as-festas-do-final-de-ano/'],['Folha Vitória: salões projetam aumento no fim do ano','https://www.folhavitoria.com.br/economia/saloes-de-beleza-projetam-aumento-de-ate-70-no-faturamento-no-es/'],['Droga Raia: lash lifting e extensão','https://www.drogaraia.com.br/blog/beleza/maquiagem/lash-lifting-e-extensao'],['Vitat: lash lifting e extensão','https://vitat.com.br/lash-lifting-e-extensao/']];
 const NT=JSON.parse(fs.readFileSync('out/natal/meta.json','utf8'));const nfF=NT.feed.map(x=>x.f),nsF=NT.stories.map(x=>x.f),ncF=NT.capas.map(x=>x.f);
@@ -169,6 +170,30 @@ img[data-g]{cursor:zoom-in}
 .sw4{display:grid!important;grid-template-columns:1fr 1fr}.sw4 i{display:block}
 .ht em{display:flex;height:100%;align-items:center;justify-content:center;font:400 46px var(--display);font-style:normal;background:#232325;color:#ECEBE8}
 .hall{text-align:center;margin-top:28px}
+.cal{max-width:760px;margin:10px auto 0;padding-block:10px 20px}
+.calh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}.calt{font:400 34px/1.1 var(--display);margin:6px 0 0}
+.caln{display:flex;gap:6px}.caln .dl{font-size:20px;padding:6px 14px}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calw span{text-align:center;font:500 11px var(--body);color:var(--mute);letter-spacing:.14em;padding-bottom:6px}
+.cd{position:relative;aspect-ratio:4/5;border:1px solid var(--line);background:var(--paper);padding:0;cursor:pointer;overflow:hidden;font:inherit;color:inherit;min-width:0}
+.cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.cd b{position:absolute;left:4px;top:3px;font:500 12px var(--body);background:rgba(247,246,243,.9);padding:1px 5px;color:var(--ink);z-index:2}
+.cd .dots{position:absolute;right:4px;bottom:4px;display:flex;gap:2px;z-index:2}.cd .dots i,.leg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.d1{background:#232325}.d2{background:#A9A9AE}.d3{background:#C6A867}
+.cd.off{background:transparent;border-color:transparent;cursor:default}.cd.sel{outline:2px solid var(--gold);outline-offset:1px}
+.cd.today b{background:var(--ink);color:#fff}
+.leg{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--soft);margin:12px 0 4px}.leg span{display:flex;gap:6px;align-items:center}
+.dia{margin-top:14px;background:var(--paper);border:1px solid var(--line);padding:16px}
+.diah{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.diah h3{font:400 26px var(--display);margin:0}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.di{display:flex;flex-direction:column;gap:6px;min-width:0}.di .lbl{font-size:10px}
+.di img,.di video{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#ECEBE8;cursor:zoom-in}
+.di video{cursor:default}
+.di details summary{cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.di textarea{width:100%;box-sizing:border-box;font:300 12px/1.45 var(--body);border:1px solid var(--line);padding:6px;resize:vertical;background:var(--bg);color:var(--ink)}
+.di .dl{font-size:10px;padding:6px}.di p{margin:0;font-size:11px;line-height:1.4;color:var(--soft)}
+.di a{font-size:11px;color:var(--soft)}
+@media (min-width:700px){.cd b{font-size:14px}.dg{gap:16px}.di .lbl{font-size:11px}}
 .tip{max-width:720px;margin:20px auto 0;font-size:14px;color:var(--soft);text-align:center}
 .lb{position:fixed;inset:0;background:rgba(20,20,22,.97);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
@@ -184,6 +209,10 @@ footer{padding-block:48px 64px;text-align:center;border-top:1px solid var(--line
 <main class="wrap">
 <div class="hero"><img class="lg" src="dl/${P}logo-principal-premium.svg" alt="Nathalia Matos Lash Design">
 <p class="hsub">Manual da marca · tudo pronto para usar e postar</p></div>
+<section id="calendario" class="cal"><div class="calh"><div><p class="lbl" style="margin:0">Calendário de postagens</p><h2 class="calt" id="calm">Dezembro 2026</h2></div><div class="caln"><button class="dl" id="calp" aria-label="Mês anterior">‹</button><button class="dl" id="caln" aria-label="Próximo mês">›</button></div></div>
+<div class="calw">${['D','S','T','Q','Q','S','S'].map(d=>`<span>${d}</span>`).join('')}</div><div class="calg" id="calg"></div>
+<div class="leg"><span><i class="d1"></i>Feed</span><span><i class="d2"></i>Stories</span><span><i class="d3"></i>Extra</span></div>
+<div class="dia" id="dia"></div></section>
 <div class="hub"><p class="lbl hg">Para postar</p><div class="hgrid">${[
 ['natal','Natal em prata','6 posts, 10 stories e capas',`dl/${P}natal-agenda-de-natal.jpg`],
 ['anonovo','Ano Novo','8 posts e 4 stories',`dl/${P}anonovo-brinde.jpg`],
@@ -309,6 +338,7 @@ async function gallery(btn){const key=btn.dataset.set,list=SETS[key],out=btn.par
    out.textContent='Este app não salva arquivos. Abra o link no navegador do celular ou no computador.';return}}
  POS[key]=0;btn.disabled=false;btn.textContent='Salvar todos na galeria';out.textContent='Pronto: '+list.length+' arquivos salvos.'}
 document.querySelectorAll('.gal').forEach(b=>b.onclick=()=>gallery(b));
+${CALJS}
 document.getElementById('all').onclick=e=>zip(ALL,'nathalia-matos-identidade-visual.zip',e.currentTarget);
 document.getElementById('feedall').onclick=e=>zip(FEED,'nathalia-matos-feed.zip',e.currentTarget);
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
