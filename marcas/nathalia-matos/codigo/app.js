@@ -10,6 +10,7 @@ const RS=JSON.parse(fs.readFileSync('out/resultados/meta.json','utf8'));
 for(const x of [...RS.feed,...RS.stories])files['dl/'+x.f]='out/resultados/'+x.f;files['dl/nathalia-matos-reels-abrindo-os-olhos.mp4']='out/resultados/nathalia-matos-reels-abrindo-os-olhos.mp4';files['img/poster-reels-abrindo-os-olhos.jpg']='out/resultados/_poster_reels-abrindo-os-olhos.jpg';
 const NR=JSON.parse(fs.readFileSync('out/natal-real/meta.json','utf8'));for(const x of [...NR.feed,...NR.stories])files['dl/'+x.f]='out/natal-real/'+x.f;
 const AA=JSON.parse(fs.readFileSync('out/agenda-abre/meta.json','utf8'));for(const x of [...AA.feed,...AA.stories])files['dl/'+x.f]='out/agenda-abre/'+x.f;
+const HM=JSON.parse(fs.readFileSync('out/humor/meta.json','utf8'));for(const x of HM.feed)files['dl/'+x.f]='out/humor/'+x.f;
 const PLAN=require('./plano.js')();
 const H='#lashdesigner #extensaodecilios #cilios #lashdesign #lashmatos';
 const title=f=>f.replace(P,'').replace(/\.(jpg|png|mp4|svg)$/,'').replace(/^(natal|anonovo|estilo|story|carrossel)-/,'').replace(/^\d\d-/,'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
@@ -17,6 +18,7 @@ const title=f=>f.replace(P,'').replace(/\.(jpg|png|mp4|svg)$/,'').replace(/^(nat
 const posts=[];
 CT.forEach((p,i)=>posts.push({f:P+'conteudo-'+String(i+1).padStart(2,'0')+'.jpg',t:'img',r:'4/5',c:'conteudo',n:p.title||p.q||p.name,cap:p.cap,d:p.d}));
 AA.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'agenda',n:title(p.f.replace('agenda-','')),cap:p.cap}));
+HM.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'humor',n:title(p.f.replace('humor-','')),cap:p.cap}));
 RS.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'resultados',n:title(p.f.replace('resultado-','')),cap:p.cap}));
 NR.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'natal',n:title(p.f.replace('natal-real-','')),cap:p.cap}));
 NT.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'natal',n:title(p.f),cap:p.cap}));
