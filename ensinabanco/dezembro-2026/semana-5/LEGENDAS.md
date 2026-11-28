@@ -28,3 +28,20 @@ Em 2027 a gente continua do seu lado, com mais conteúdo, mais abordagens e mais
 **CTA:** Qual é a sua meta pessoal para 2027? Conta aqui nos comentários.
 
 **Hashtags:** #EnsinaBanco #FelizAnoNovo #Bancarios #Reveillon #Meta2027
+
+---
+
+## Post 20 · Seg 28/12 · 7h · RETROSPECTIVA 2026 · Carrossel 9 slides · Modelo Manchete (grafite)
+Pasta: `post-20-retrospectiva-2026/`
+(O tweet sarcástico de retrospectiva do dia 28 vai para os stories.)
+
+**Legenda**
+📰 2026 no universo bancário: as manchetes do ano.
+Isenção do IR até R$ 5 mil, FGC pagando os credores do Banco Master, MED 2.0 no Pix, fintechs sem "banco" no nome, Selic em queda até 13,75% e reestruturações no fim do ano.
+Foi um ano de cliente mais protegido, juros ainda altos e um setor mudando rápido.
+
+Fontes: Planalto (gov.br), Agência Brasil, FGC, Jornal de Brasília, InfoMoney, Suno, Banco Central e Seu Dinheiro. Todos os links no QR Code do último slide.
+
+**CTA:** Qual manchete mais mexeu com o seu dia a dia? Conta aqui.
+
+**Hashtags:** #EnsinaBanco #Retrospectiva2026 #Bancarios #MercadoFinanceiro #Selic #Pix #FGC
