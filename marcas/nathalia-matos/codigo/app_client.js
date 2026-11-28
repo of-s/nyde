@@ -5,7 +5,7 @@ function toast(t,ms){const e=$('#tst');e.textContent=t;e.className='on';clearTim
 /* ---------- salvar ---------- */
 let dlP=null;const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
 const FC={},MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg';
-async function getFile(n){if(FC[n])return FC[n];const r=await fetch('dl/'+n);if(!r.ok)throw 0;const b=await r.blob();return FC[n]=new File([b],n,{type:b.type||MT(n)})}
+async function getFile(n){if(FC[n])return FC[n];const r=await fetch('dl/'+n+'?v='+(DATA.V||''));if(!r.ok)throw 0;const b=await r.blob();return FC[n]=new File([b],n,{type:b.type||MT(n)})}
 const GAL=n=>/\.(jpg|jpeg|png|mp4)$/i.test(n);
 function canShare(fs){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
 function shareNow(fs){if(!canShare(fs))return false;navigator.share({files:fs}).then(()=>toast('Salvo! Confira nas Fotos.')).catch(e=>{if(e&&e.name!=='AbortError')toast('Toque de novo para abrir o menu de salvar.')});return true}
@@ -27,7 +27,7 @@ let VL=[],VI=0;const vw=$('#vw');
 function openV(list,i){VL=list;VI=i;drawV();vw.hidden=false;document.body.style.overflow='hidden'}
 function closeV(){vw.hidden=true;vw.innerHTML='';document.body.style.overflow=''}
 function drawV(){const it=VL[VI];if(!window.claude&&GAL(it.f))getFile(it.f).catch(()=>{});
- const media=it.t==='vid'?`<video src="dl/${E(it.f)}" ${it.poster?`poster="${E(it.poster)}"`:''} controls autoplay playsinline></video>`:it.kit?`<div class="kbg ${it.bg==='chk'?'chk':''}" style="${it.bg&&it.bg!=='chk'?'background:'+E(it.bg):''}${it.full?';padding:0':''}"><img src="dl/${E(it.pv||it.f)}" alt=""></div>`:`<img src="dl/${E(it.f)}" alt="">`;
+ const media=it.t==='vid'?`<video src="dl/${E(it.f)}" ${it.poster?`poster="${E(it.poster)}"`:''} controls autoplay playsinline></video>`:it.kit?`<div class="kbg ${it.bg==='chk'?'chk':''}" style="${it.bg&&it.bg!=='chk'?'background:'+E(it.bg):''}${it.full?';padding:0':''}"><img src="dl/${E(it.pv||it.f)}?v=${DATA.V}" alt=""></div>`:`<img src="dl/${E(it.f)}?v=${DATA.V}" alt="">`;
  const txt=it.cap||it.tip||'';
  vw.innerHTML=`<div class="vt"><button class="x" id="vx" aria-label="Fechar">✕</button><span class="cn">${VL.length>1?(VI+1)+' de '+VL.length:''}</span><span class="nv">${VL.length>1?'<button id="vp" aria-label="Anterior">‹</button><button id="vn" aria-label="Próxima">›</button>':''}</span></div>
  <div class="vm" id="vm">${media}</div>
@@ -41,7 +41,7 @@ function drawV(){const it=VL[VI];if(!window.claude&&GAL(it.f))getFile(it.f).catc
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')closeV();if(e.key==='ArrowRight'&&VL.length>1){VI=(VI+1)%VL.length;drawV()}if(e.key==='ArrowLeft'&&VL.length>1){VI=(VI-1+VL.length)%VL.length;drawV()}});
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Legenda copiada ✓'),()=>toast('Não deu para copiar. Segure o dedo no texto.'));else toast('Segure o dedo no texto para copiar.')}
 /* ---------- helpers de tela ---------- */
-const thumbSrc=it=>it.t==='vid'?(it.poster||''):'dl/'+it.f;
+const thumbSrc=it=>it.t==='vid'?(it.poster?it.poster+'?v='+(DATA.V||''):''):'dl/'+it.f+'?v='+(DATA.V||'');
 const CATN={conteudo:'Conteúdo',resultados:'Resultados reais',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};
 /* ---------- AGENDA ---------- */
 const P=DATA.PLAN;const now=new Date();const tk=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0');

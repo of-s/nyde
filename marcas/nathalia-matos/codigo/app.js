@@ -50,7 +50,7 @@ const M=[
 ];
 const papel=D.papel.map(([n,k,s,d])=>({n,s,d,pdf:P+'cartao-'+k+'-grafica.pdf',fr:P+'cartao-'+k+'-frente.jpg',vs:P+'cartao-'+k+'-verso.jpg'}));
 const ALL=Object.keys(files).filter(k=>k.startsWith('dl/')).map(k=>k.slice(3));
-const DATA={posts,vids,M,papel,cores:D.cores,PLAN,ALL};
+const DATA={posts,vids,M,papel,cores:D.cores,PLAN,ALL,V:Date.now().toString(36)};
 // extra posters
 files['img/poster-reels-transicao.jpg']='out/reels/_poster_reels-transicao-chroma.jpg';files['img/poster-reels-encerramento.jpg']='out/reels/_poster_reels-encerramento.jpg';
 fs.writeFileSync('out/files.json',JSON.stringify(files));
