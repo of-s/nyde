@@ -5,7 +5,7 @@ const DEF=`<defs><radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset
 <radialGradient id="ballg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#D9D9DD"/><stop offset=".7" stop-color="#8E8E93"/><stop offset="1" stop-color="#4A4A4E"/></radialGradient>
 <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6C6C71"/><stop offset=".5" stop-color="#F0F0F2"/><stop offset="1" stop-color="#6C6C71"/></linearGradient>
 <linearGradient id="silv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A7A7F"/><stop offset=".45" stop-color="#F2F2F4"/><stop offset=".7" stop-color="#A9A9AE"/><stop offset="1" stop-color="#6C6C71"/></linearGradient>
-<filter id="sh"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-opacity=".35"/></filter></defs>`;
+<filter id="sh" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-opacity=".35"/></filter></defs>`;
 const sv=(w,h,body)=>`<svg style="position:absolute;inset:0" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${DEF}${body}</svg>`;
 const ball=(x,y,r,len,th='#8C8C91',alt)=>`<line x1="${x}" y1="0" x2="${x}" y2="${y-r-r*.3}" stroke="${th}" stroke-width="1.5"/><g filter="url(#sh)"><rect x="${x-r*.22}" y="${y-r-r*.32}" width="${r*.44}" height="${r*.3}" rx="3" fill="url(#cap)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${alt?'ballg':'ball'})"/></g><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.18}" ry="${r*.1}" fill="#fff" opacity=".7" transform="rotate(-35 ${x-r*.35} ${y-r*.4})"/>`;
 const spark=(x,y,s,c='#E4E4E7',o=1)=>`<path transform="translate(${x} ${y}) scale(${s/10})" d="M0 -10Q1.2 -1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2 -10 0Q-1.2 -1.2 0 -10Z" fill="${c}" opacity="${o}"/>`;
