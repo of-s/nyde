@@ -183,6 +183,8 @@ img[data-g]{cursor:zoom-in}
 .cd.off{background:transparent;border-color:transparent;cursor:default}.cd.sel{outline:2px solid var(--gold);outline-offset:1px}
 .cd.today b{background:var(--ink);color:#fff}
 .leg{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--soft);margin:12px 0 4px}.leg span{display:flex;gap:6px;align-items:center}
+.gtip{text-align:center;font-size:12px;color:var(--soft);margin:4px 0 0}.gtip b{font-weight:500;color:var(--ink)}
+.diah .gday{font-size:10px;padding:7px 9px}
 .dia{margin-top:14px;background:var(--paper);border:1px solid var(--line);padding:16px}
 .diah{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.diah h3{font:400 26px var(--display);margin:0}
 .dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -211,7 +213,7 @@ footer{padding-block:48px 64px;text-align:center;border-top:1px solid var(--line
 <p class="hsub">Manual da marca · tudo pronto para usar e postar</p></div>
 <section id="calendario" class="cal"><div class="calh"><div><p class="lbl" style="margin:0">Calendário de postagens</p><h2 class="calt" id="calm">Dezembro 2026</h2></div><div class="caln"><button class="dl" id="calp" aria-label="Mês anterior">‹</button><button class="dl" id="caln" aria-label="Próximo mês">›</button></div></div>
 <div class="calw">${['D','S','T','Q','Q','S','S'].map(d=>`<span>${d}</span>`).join('')}</div><div class="calg" id="calg"></div>
-<div class="leg"><span><i class="d1"></i>Feed</span><span><i class="d2"></i>Stories</span><span><i class="d3"></i>Extra</span></div>
+<div class="leg"><span><i class="d1"></i>Feed</span><span><i class="d2"></i>Stories</span><span><i class="d3"></i>Extra</span></div><p class="gtip">No iPhone: toque em ↓ e escolha <b>Salvar imagem</b> ou <b>Salvar vídeo</b> para ir direto para a galeria.</p>
 <div class="dia" id="dia"></div></section>
 <div class="hub"><p class="lbl hg">Para postar</p><div class="hgrid">${[
 ['natal','Natal em prata','6 posts, 10 stories e capas',`dl/${P}natal-agenda-de-natal.jpg`],
@@ -315,6 +317,12 @@ const FEED=${JSON.stringify(feed)},ALL=${JSON.stringify(ALL)};const SETS={es:${J
 const st=document.getElementById('st');let dlP=null;
 const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
 function say(t){st.textContent=t}
+const FC={};const MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg';
+async function getFile(n){if(FC[n])return FC[n];const r=await fetch('dl/'+n);const b=await r.blob();FC[n]=new File([b],n,{type:b.type||MT(n)});return FC[n]}
+function canShareFiles(fs){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
+async function toGallery(fs){if(!canShareFiles(fs))return 'nos';try{await navigator.share({files:fs});return 'ok'}catch(e){return e&&e.name==='AbortError'?'abort':(e&&e.name==='NotAllowedError'?'again':'fail')}}
+const GAL=f=>/\.(jpg|jpeg|png|mp4)$/i.test(f);
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.dl[data-f],#lbs');if(!b)return;const f=b.dataset.f||(typeof LIST!=='undefined'?LIST[cur]:null);if(f&&GAL(f)&&!window.claude)getFile(f).catch(()=>{})},{passive:true});
 function aDown(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 async function save(name,blob){const dl=await getDl();
  if(!dl){aDown(name,blob);return}
@@ -322,14 +330,20 @@ async function save(name,blob){const dl=await getDl();
   if(c==='declined')return; if(c==='rate_limited'){say('Aguarde um instante e toque de novo.');return}
   if(c==='host_unavailable'||c==='unavailable'||c==='not_granted'){say('Este app não salva arquivos. Abra o link no navegador do celular ou no computador.');return}
   say('Não deu para salvar agora. Tente de novo.');}}
-async function saveFile(f,btn){btn&&btn.classList.add('busy');try{const r=await fetch('dl/'+f);await save(f,await r.blob())}finally{btn&&btn.classList.remove('busy')}}
+async function saveFile(f,btn){if(!window.claude&&GAL(f)){const lbl=btn&&btn.textContent;const cached=!!FC[f];btn&&btn.classList.add('busy');let file;try{file=await getFile(f)}catch(e){btn&&btn.classList.remove('busy');say('Não deu para baixar agora. Tente de novo.');return}btn&&btn.classList.remove('busy');
+ const r=await toGallery([file]);if(r==='ok'||r==='abort')return;if(r==='again'||(!cached&&r==='fail')){if(btn){btn.textContent='Toque de novo';setTimeout(()=>btn.textContent=lbl,2500)}return}aDown(f,file);return}
+ btn&&btn.classList.add('busy');try{const r=await fetch('dl/'+f);await save(f,await r.blob())}finally{btn&&btn.classList.remove('busy')}}
 document.addEventListener('click',e=>{const cb=e.target.closest('.cpy');if(cb){const ta=document.getElementById(cb.dataset.t);navigator.clipboard?.writeText(ta.value).then(()=>{cb.textContent='Copiada ✓';setTimeout(()=>cb.textContent='Copiar legenda',1800)},()=>{ta.select();cb.textContent='Selecionada: copie'});return}const b=e.target.closest('.dl');if(b&&b.dataset.f)saveFile(b.dataset.f,b);
  const s=e.target.closest('.sw');if(s){const h=s.dataset.hex;navigator.clipboard?.writeText(h).then(()=>say('Cor '+h+' copiada.'),()=>say('Código da cor: '+h))}});
 async function zip(list,name,btn){if(!window.JSZip){say('Não deu para montar o .zip aqui.');return}btn.disabled=true;const z=new JSZip();let n=0;
  for(const f of list){const r=await fetch('dl/'+f);const folder=f.includes('estilo-')?'estilos/':f.includes('anonovo-')?'ano-novo/':(f.includes('natal-')||f.includes('story-')||f.includes('capa-destaque'))?'natal-em-prata/':f.includes('conteudo-')?'conteudo-33-posts/':f.includes('carrossel-')?'carrossel/':f.includes('movimento-')?'movimento/':f.includes('acelera')||f.includes('reels-manifesto')?'reels-com-som/':f.includes('reels-')||f.includes('etiqueta')?'reels/':f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
  const blob=await z.generateAsync({type:'blob'});say('');btn.disabled=false;await save(name,blob)}
 async function gallery(btn){const key=btn.dataset.set,list=SETS[key],out=btn.parentElement.querySelector('.gst')||btn.parentElement.nextElementSibling;const dl=await getDl();
- if(!dl){btn.disabled=true;for(let i=0;i<list.length;i++){out.textContent='Baixando '+(i+1)+' de '+list.length+'…';const r=await fetch('dl/'+list[i]);aDown(list[i],await r.blob());await new Promise(z=>setTimeout(z,700))}btn.disabled=false;out.textContent='Pronto: '+list.length+' arquivos.';return}
+ if(!dl){const gl=list.filter(GAL);const ready=gl.every(n=>FC[n]);if(!ready){btn.disabled=true;let k=0;for(const n of gl){out.textContent='Preparando '+(++k)+' de '+gl.length+'…';await getFile(n)}btn.disabled=false}
+  const files=gl.map(n=>FC[n]);const r=await toGallery(files);
+  if(r==='ok'){out.textContent='Escolha "Salvar imagens" para mandar tudo para a galeria.';return}if(r==='abort')return;
+  if(r==='again'||(!ready&&r==='fail')){btn.textContent='Pronto! Toque de novo para salvar as '+files.length;out.textContent='As artes estão prontas. Toque no botão de novo.';return}
+  btn.disabled=true;for(let i=0;i<list.length;i++){out.textContent='Baixando '+(i+1)+' de '+list.length+'…';const f=FC[list[i]]||await getFile(list[i]);aDown(list[i],f);await new Promise(z=>setTimeout(z,700))}btn.disabled=false;out.textContent='Pronto: '+list.length+' arquivos.';return}
  btn.disabled=true;let i=POS[key]||0;
  for(;i<list.length;i++){out.textContent='Salvando '+(i+1)+' de '+list.length+'…';const f=list[i];
   try{const r=await fetch('dl/'+f);await dl.save({filename:f,data:await r.blob()})}catch(e){const c=e&&e.code;POS[key]=i;btn.disabled=false;
