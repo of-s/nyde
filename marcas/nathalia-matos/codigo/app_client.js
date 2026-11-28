@@ -42,7 +42,7 @@ document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Legenda copiada ✓'),()=>toast('Não deu para copiar. Segure o dedo no texto.'));else toast('Segure o dedo no texto para copiar.')}
 /* ---------- helpers de tela ---------- */
 const thumbSrc=it=>it.t==='vid'?(it.poster?it.poster+'?v='+(DATA.V||''):''):'dl/'+it.f+'?v='+(DATA.V||'');
-const CATN={todos:'Tudo',conteudo:'Conteúdo',resultados:'Resultados reais',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};
+const CATN={todos:'Tudo',agenda:'Abertura da agenda',conteudo:'Conteúdo',resultados:'Resultados reais',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};
 /* ---------- AGENDA ---------- */
 const P=DATA.PLAN;const now=new Date();const tk=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0');
 let SEL=(P.find(p=>p.k===tk&&p.y===now.getFullYear())||P[0]).k,MI=null;
@@ -65,7 +65,7 @@ function agenda(){const p=P.find(x=>x.k===SEL);const dt=new Date(p.y,p.m,p.d);co
  const on=$('#strip .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});if(!window.claude)items.forEach(it=>it.t==='img'&&getFile(it.f).catch(()=>{}));watch()}
 /* ---------- POSTS ---------- */
 let PF='todos';
-function posts(){const cats=['todos','conteudo','resultados','natal','anonovo','estilos','carrossel','stories','feed'];const list=DATA.posts.filter(x=>PF==='todos'||x.c===PF).map(x=>({...x,meta:CATN[x.c]+(x.d?' · '+x.d:'')}));
+function posts(){const cats=['todos','agenda','conteudo','resultados','natal','anonovo','estilos','carrossel','stories','feed'];const list=DATA.posts.filter(x=>PF==='todos'||x.c===PF).map(x=>({...x,meta:CATN[x.c]+(x.d?' · '+x.d:'')}));
  const r=PF==='stories'?'9/16':'4/5';
  app.innerHTML=`<section class="view wrap"><p class="eyb">Biblioteca</p><h1 class="h1">Posts <i>prontos</i></h1><p class="sub">Toque numa arte para ver grande, copiar a legenda e salvar.</p>
  <div class="chips">${cats.map(c=>`<button class="chip${c===PF?' on':''}" data-c="${c}">${CATN[c]}<small>${DATA.posts.filter(x=>c==='todos'||x.c===c).length}</small></button>`).join('')}</div>

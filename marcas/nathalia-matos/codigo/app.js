@@ -9,12 +9,14 @@ const CT=require('./conteudo_dados.js');const NT=JSON.parse(fs.readFileSync('out
 const RS=JSON.parse(fs.readFileSync('out/resultados/meta.json','utf8'));
 for(const x of [...RS.feed,...RS.stories])files['dl/'+x.f]='out/resultados/'+x.f;files['dl/nathalia-matos-reels-abrindo-os-olhos.mp4']='out/resultados/nathalia-matos-reels-abrindo-os-olhos.mp4';files['img/poster-reels-abrindo-os-olhos.jpg']='out/resultados/_poster_reels-abrindo-os-olhos.jpg';
 const NR=JSON.parse(fs.readFileSync('out/natal-real/meta.json','utf8'));for(const x of [...NR.feed,...NR.stories])files['dl/'+x.f]='out/natal-real/'+x.f;
+const AA=JSON.parse(fs.readFileSync('out/agenda-abre/meta.json','utf8'));for(const x of [...AA.feed,...AA.stories])files['dl/'+x.f]='out/agenda-abre/'+x.f;
 const PLAN=require('./plano.js')();
 const H='#lashdesigner #extensaodecilios #cilios #lashdesign #lashmatos';
 const title=f=>f.replace(P,'').replace(/\.(jpg|png|mp4|svg)$/,'').replace(/^(natal|anonovo|estilo|story|carrossel)-/,'').replace(/^\d\d-/,'').replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
 // ---------- POSTS ----------
 const posts=[];
 CT.forEach((p,i)=>posts.push({f:P+'conteudo-'+String(i+1).padStart(2,'0')+'.jpg',t:'img',r:'4/5',c:'conteudo',n:p.title||p.q||p.name,cap:p.cap,d:p.d}));
+AA.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'agenda',n:title(p.f.replace('agenda-','')),cap:p.cap}));
 RS.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'resultados',n:title(p.f.replace('resultado-','')),cap:p.cap}));
 NR.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'natal',n:title(p.f.replace('natal-real-','')),cap:p.cap}));
 NT.feed.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'natal',n:title(p.f),cap:p.cap}));
@@ -23,6 +25,7 @@ ES.forEach(p=>posts.push({f:p.f,t:'img',r:'4/5',c:'estilos',n:title(p.f),cap:p.c
 fs.readdirSync('out/carrossel').sort().forEach((f,i)=>posts.push({f,t:f.endsWith('.mp4')?'vid':'img',poster:f.endsWith('.mp4')?'img/p-'+f.replace('.mp4','.jpg'):null,r:'4/5',c:'carrossel',n:'Slide '+(i+1)+' · '+title(f),cap:i===0?'Nova marca, o mesmo cuidado ✨\n\nArrasta para o lado e conhece a nova identidade 👉\n\n'+H:''}));
 for(let i=1;i<=12;i++)posts.push({f:P+'post-'+String(i).padStart(2,'0')+'.jpg',t:'img',r:'4/5',c:'feed',n:'Arte '+i+' da marca',cap:'Nova identidade da Nathalia Matos Lash Design ✨\n\n'+H});
 NT.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f),tip:p.tip}));
+AA.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f),tip:p.tip}));
 RS.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f),tip:p.tip}));
 NR.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f.replace('story-natal-real-','story-')),tip:p.tip}));
 AN.stories.forEach(p=>posts.push({f:p.f,t:'img',r:'9/16',c:'stories',n:title(p.f.replace('anonovo-','')),tip:p.tip}));
