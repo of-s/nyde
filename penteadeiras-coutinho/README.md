@@ -1,45 +1,46 @@
-# Penteadeiras Coutinho | Identidade visual (fase 1: monograma)
+# Penteadeiras Coutinho | Identidade visual
 
-Quatro construções diferentes do monograma **PC**, cada uma com prancha própria, assinatura em duas versões tipográficas e testes de aplicação.
+Logo escolhida: monograma **PC infinito** em bronze, com PENTEADEIRAS em letras espaçadas e COUTINHO entre filetes.
+Original em `identidade/origem/logo-escolhida.jpg`, traçado vetorial em `identidade/origem/logo-tracado.svg`.
 
-## Pranchas
+## Pastas
 
-| Conceito | Ideia central | Prancha |
-|---|---|---|
-| 01 Traço contínuo | Um único gesto desenha o C e se curva para dentro formando o bojo do p. O topo do C é também o topo do p. A haste atravessa o C com um respiro de espaço negativo. | `apresentacao/conceito-01.png` |
-| 02 O p que vira C | O bojo do p se abre e passa a ser o C. A haste é o dorso do C. Alto contraste (haste firme, curvas finas) e terminal em gota. | `apresentacao/conceito-02.png` |
-| 03 Infinito | O bojo do p e o C são os dois laços de um infinito, com cruzamento por cima e por baixo. A haste do p desce do laço esquerdo. | `apresentacao/conceito-03.png` |
-| 04 Geométrico | O C envolve o p em anéis concêntricos de mesma espessura. O espaço negativo separa as letras onde elas se cruzam. | `apresentacao/conceito-04.png` |
-
-## Arquivos vetoriais (`svg/`)
-
-Todos os desenhos estão convertidos em curvas (sem dependência de fonte instalada).
-
-* `monograma-0N-cafe.svg` e `monograma-0N-creme.svg`: símbolo isolado, fundo transparente.
-* `assinatura-0N-serif.svg`: Penteadeiras em serifa (Cormorant Garamond) + COUTINHO espaçado (Jost).
-* `assinatura-0N-script.svg`: Penteadeiras em caligrafia (Pinyon Script) + COUTINHO espaçado (Jost).
-* `-negativo`: versões para fundo escuro (creme e bege dourado).
+| Pasta | O que tem |
+|---|---|
+| `marca/` | Logo e monograma em SVG (vetor) e PNG (até 3000 px): metálica, chapadas em cada cor, artes com fundo, perfil, selo e ícones |
+| `feed/` | 12 artes 1080 × 1350 de apresentação (padrão, símbolo, logo, cartões, sacola, fachada, gravação na madeira, frase, embalagem, paleta, tipografia, papelaria) |
+| `site/` | Favicon 32 px, ícone 180 px (iPhone), ícone 512 px, prévia de link 1200 × 630 e `head.html` com as tags para colar no `<head>` do site |
+| `identidade/scripts/` | Código que gera tudo (`prep.py` → `gen.py` → `posts.py` → `previa.py`) |
+| `exploracao/` | Primeira rodada de conceitos de monograma (não escolhidos) |
 
 ## Paleta
 
-| Cor | Hex | Uso sugerido |
-|---|---|---|
-| Café profundo | `#2B2118` | Símbolo e nome |
-| Marrom chocolate | `#59402B` | Fundos escuros, textos de apoio |
-| Caramelo | `#89613A` | COUTINHO |
-| Bronze | `#B58B56` | Versão monocromática, hot stamping |
-| Bege dourado | `#D8B98A` | Símbolo sobre café |
-| Creme | `#F3E8D3` | Fundo principal |
+| Cor | Hex |
+|---|---|
+| Café profundo | `#2B2118` |
+| Marrom chocolate | `#59402B` |
+| Caramelo | `#89613A` |
+| Bronze | `#B58B56` |
+| Bege dourado | `#D8B98A` |
+| Creme | `#F3E8D3` |
 
-## Leitura de desempenho
+A versão **metálica** (degradê feito só com as cores da paleta) é a principal para redes e site. As versões **chapadas** (uma cor) servem para gravação na madeira, carimbo, bordado, adesivo e hot stamping.
 
-| | 01 | 02 | 03 | 04 |
-|---|---|---|---|---|
-| Leitura do P e do C | boa | ótima | ótima | ótima |
-| Tamanho pequeno (perfil, favicon) | boa | média (traços finos) | boa | ótima |
-| Gravação / corte na madeira | ótima (monolinha) | média | ótima | ótima |
-| Personalidade de grife | alta | muito alta | média | alta |
+## Tipografia
 
-## Fonte do desenho (`fonte/`)
+Jost: Light (300) para textos, Medium (500) para destaques, caixa alta com espaçamento largo para rótulos.
 
-Os monogramas são construídos por geometria em `fonte/mono.py` (círculos, arcos e tangentes calculados) e exportados por `fonte/build.py`. Para regerar: `pip install shapely fonttools` e `python3 build.py` dentro de `fonte/`. As fontes usadas (licença OFL, uso comercial livre) estão em `fonte/fonts/`.
+## Regerar
+
+```
+pip install shapely fonttools pillow
+cd identidade/scripts
+python3 prep.py && python3 gen.py && node <skill>/scripts/render_files.js $PWD/jobs.json
+python3 posts.py && node render_posts.js /tmp/feed.png
+python3 previa.py && node <skill>/scripts/render_files.js $PWD/jobs_previa.json
+```
+
+## Pendências
+
+* Confirmar o @ do Instagram usado nos mockups (`@penteadeirascoutinho`).
+* Enviar fotos reais das penteadeiras para a versão "logo sobre foto" e para a prévia de link com imagem.
