@@ -1,0 +1,179 @@
+const fs=require('fs');
+const P='nathalia-matos-';
+const kit=fs.readdirSync('out/kit').filter(f=>/\.(png|svg)$/.test(f));
+const feed=fs.readdirSync('out/feed').sort();
+const pap=fs.readdirSync('out/papelaria').filter(f=>f.startsWith(P));
+const ALL=[...kit,...feed,...pap];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const CHK='repeating-conic-gradient(#E6E5E1 0 25%,#F2F1EE 0 50%) 0 0/18px 18px';
+function tile(label,base,bg,{wide=false,dark=false,pad='12%'}={}){
+ const files=[base+'.png',base+'.svg'].filter(f=>kit.includes(P+f));
+ return `<figure class="tile${wide?' wide':''}"><div class="pv" style="background:${bg};padding:${pad}"><img src="dl/${P}${base}.svg" alt="${esc(label)}"></div><figcaption><span>${esc(label)}</span><span class="btns">${files.map(f=>`<button class="dl" data-f="${P}${f}">↓ ${f.split('.').pop().toUpperCase()}</button>`).join('')}</span></figcaption></figure>`}
+const G='#232325';
+const sec=(id,n,t,lead,body)=>`<section id="${id}"><header class="sh"><span class="num">${n}</span><h2>${t}</h2>${lead?`<p class="lead">${lead}</p>`:''}</header>${body}</section>`;
+const versoes=[['Prata premium','logo-principal-premium','#fff'],['Para fundo escuro','logo-principal-para-fundo-escuro',G],['Preto','logo-principal-preto',CHK],['Grafite','logo-principal-grafite',CHK],['Prata chapado','logo-principal-prata',CHK],['Dourado','logo-principal-dourado',CHK],['Branco','logo-principal-branco','#9A9994']];
+const horiz=[['Horizontal prata','logo-horizontal-premium','#fff'],['Horizontal para fundo escuro','logo-horizontal-para-fundo-escuro',G],['Horizontal preto','logo-horizontal-preto',CHK],['Horizontal branco','logo-horizontal-branco','#9A9994']];
+const assin=[['Assinatura preta','assinatura-preto',CHK],['Assinatura grafite','assinatura-grafite',CHK],['Assinatura dourada','assinatura-dourado',CHK],['Assinatura branca','assinatura-branco','#9A9994']];
+const fundos=[['Prata no osso','fundo-premium-no-osso'],['Prata na névoa','fundo-premium-na-nevoa'],['Prata e ouro no grafite','fundo-branco-e-ouro-no-grafite'],['Branco no preto','fundo-branco-no-preto'],['Grafite no osso','fundo-grafite-no-osso'],['Dourado no osso','fundo-dourado-no-osso'],['Preto no branco','fundo-preto-no-branco']];
+const mono=[['Monograma prata','monograma-premium','#fff'],['Monograma para fundo escuro','monograma-para-fundo-escuro',G],['Monograma preto','monograma-preto',CHK],['Monograma grafite','monograma-grafite',CHK],['Monograma branco','monograma-branco','#9A9994'],['Simplificado preto','monograma-simples-preto',CHK],['Simplificado branco','monograma-simples-branco','#9A9994']];
+const apl=[['Avatar grafite','avatar-grafite'],['Avatar osso','avatar-osso'],['Avatar névoa','avatar-nevoa'],['Selo grafite','selo-grafite'],['Selo prata e ouro','selo-dourado-no-grafite'],['Selo no osso','selo-premium-no-osso'],['Selo branco','selo-branco'],['Ícone grafite','icone-grafite'],['Ícone claro','icone-claro'],['Ícone dourado','icone-dourado'],['Favicon','favicon']];
+const cores=[['Grafite','#232325','Fundo principal, cartões, placa'],['Grafite médio','#3A3A3D','Textos e assinatura'],['Prata escura','#8C8C91','Rótulos e filetes'],['Prata','#C2C2C6','Brilho do metal'],['Névoa','#ECEBE8','Fundo de apoio'],['Osso','#F7F6F3','Papel e fundo claro'],['Dourado','#C6A867','Só nas estrelas e detalhes']];
+const papel=[['Cartão de visita','visita','90 × 50 mm','Papel couché 300 g, laminação fosca. Se possível, hot stamping prata no monograma.'],['Cartão fidelidade','fidelidade','90 × 50 mm','Verso sem laminação, para carimbar ou escrever.'],['Cartão de cuidados','cuidados','100 × 150 mm','Entregue após cada aplicação.']];
+const html=`<title>Nathalia Matos Lash Design</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap">
+<style>
+/* Manual editorial claro: coluna central, quadros de arquivo em grade, filetes finos */
+:root{--bg:#F7F6F3;--paper:#FFFFFF;--ink:#232325;--soft:#5C5B5F;--mute:#8C8C91;--line:#DEDCD7;--gold:#B39250;--goldL:#C6A867;
+--display:'Cormorant Garamond',Georgia,serif;--body:'Jost','Helvetica Neue',Arial,sans-serif;--sig:'Mrs Saint Delafield','Snell Roundhand',cursive;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lbl{font:400 12px/1.4 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+nav.top img{height:28px}
+nav.top .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.top .links a{font:400 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none;white-space:nowrap}
+nav.top .links a:hover{color:var(--ink)}
+.hero{padding-block:72px 56px;text-align:center}
+.hero img.lg{width:min(520px,82%)}
+.hero h1{font:400 clamp(34px,5vw,56px)/1.05 var(--display);margin:36px 0 10px;text-wrap:balance}
+.hero p{max-width:60ch;margin:0 auto;color:var(--soft)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;background:var(--ink);color:#F7F6F3;border:0;padding:15px 26px;font:400 12px var(--body);letter-spacing:.26em;text-transform:uppercase;cursor:pointer}
+.cta:hover{background:#000}.cta:focus-visible,.dl:focus-visible,.sw:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.status{min-height:1.4em;font-size:13px;color:var(--soft);margin-top:12px}
+section{padding-block:64px;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:72px 1fr;column-gap:16px;margin-bottom:32px}
+.sh .num{font:400 15px var(--display);color:var(--gold);padding-top:10px}
+.sh h2{font:400 clamp(30px,3.6vw,42px)/1.1 var(--display);margin:0}
+.sh .lead{grid-column:2;max-width:62ch;color:var(--soft);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.tile{margin:0;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.tile .pv{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;max-width:100%}
+.tile .pv img{max-width:100%;max-height:100%;object-fit:contain}
+.tile figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-size:13px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btns{display:flex;gap:6px}
+.dl{background:none;border:1px solid var(--line);padding:6px 9px;font:400 11px var(--body);letter-spacing:.12em;color:var(--ink);cursor:pointer}
+.dl:hover{border-color:var(--ink)}
+.dl.busy{opacity:.5}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compare figure{margin:0;background:var(--paper);border:1px solid var(--line)}
+.compare img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.compare figcaption{padding:12px 14px;font-size:13px;color:var(--soft)}
+.compare figcaption b{font-weight:500;color:var(--ink);display:block;letter-spacing:.2em;text-transform:uppercase;font-size:11px;margin-bottom:4px}
+ul.changes{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 28px}
+ul.changes li{border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+ul.changes b{font-weight:500;display:block}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sw{border:1px solid var(--line);background:var(--paper);text-align:left;padding:0;cursor:pointer;font:inherit;color:inherit}
+.sw i{display:block;aspect-ratio:3/2}
+.sw span{display:block;padding:10px 12px;font-size:13px;line-height:1.5}
+.sw b{font-weight:500;display:block}.sw code{font:400 12px var(--body);letter-spacing:.12em;color:var(--mute)}
+.types{display:grid;gap:18px}
+.type{background:var(--paper);border:1px solid var(--line);padding:26px 28px;display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:center}
+.type .spec{font-size:14px;color:var(--soft)}.type .spec b{display:block;font-weight:500;color:var(--ink);font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);padding:22px}
+.card h3{font:400 24px var(--display);margin:0 0 10px}
+.donts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.dont{margin:0;background:var(--paper);border:1px solid var(--line)}
+.dont div{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12%;position:relative}
+.dont div::after{content:"";position:absolute;inset:auto 0 0 auto;width:26px;height:26px;margin:8px;border-radius:50%;background:#B5483E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E") center/14px no-repeat}
+.dont figcaption{padding:9px 12px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+.clear{position:relative;background:var(--paper);border:1px solid var(--line);padding:34px;display:flex;justify-content:center}
+.clear .box{position:relative;outline:1px dashed var(--goldL);outline-offset:0;padding:9%;width:min(520px,100%)}
+.clear .box img{display:block;width:100%;outline:1px solid var(--line)}
+.clear .tag{position:absolute;top:6px;left:8px;font-size:11px;color:var(--gold);letter-spacing:.14em}
+.paper{display:grid;gap:22px}
+.pp{background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1.6fr 1fr;align-items:center}
+.pp .imgs{display:flex;gap:12px;padding:22px;background:#ECEBE8;align-items:center;justify-content:center;flex-wrap:wrap}
+.pp .imgs img{width:calc(50% - 6px);box-shadow:0 1px 2px rgba(0,0,0,.15),0 10px 24px rgba(0,0,0,.12)}
+.pp .info{padding:22px 26px;display:flex;flex-direction:column;gap:10px}
+.pp h3{font:400 28px var(--display);margin:0}
+.pp p{margin:0;font-size:14px;color:var(--soft)}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:720px;margin:0 auto}
+.feed button{padding:0;border:0;background:none;cursor:pointer;display:block}
+.feed img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.tip{max-width:720px;margin:20px auto 0;font-size:14px;color:var(--soft);text-align:center}
+.lb{position:fixed;inset:0;background:rgba(20,20,22,.92);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none}
+.lb img{max-height:78vh;max-width:100%}
+.lb .row{display:flex;gap:10px}
+.lb button{background:#F7F6F3;color:#232325;border:0;padding:12px 20px;font:400 12px var(--body);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.lb button.ghost{background:transparent;color:#F7F6F3;border:1px solid #6b6b70}
+footer{padding-block:48px 64px;text-align:center;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+@media (max-width:640px){.sh{grid-template-columns:1fr}.sh .lead{grid-column:1}.sh .num{padding:0}.compare,.type,.pp{grid-template-columns:1fr}.grid,.grid.big{grid-template-columns:1fr 1fr}.tile figcaption{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<nav class="top"><div class="wrap"><img src="dl/${P}monograma-premium.svg" alt="NM"><div class="links"><a href="#antes">O que mudou</a><a href="#logo">Logo</a><a href="#fundos">Fundos</a><a href="#monograma">Monograma</a><a href="#aplicacoes">Aplicações</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#regras">Regras</a><a href="#papelaria">Papelaria</a><a href="#feed">Feed</a></div></div></nav>
+<main class="wrap">
+<div class="hero"><img class="lg" src="dl/${P}logo-principal-premium.svg" alt="Nathalia Matos Lash Design">
+<h1>Manual da marca</h1><p>Logo redesenhado em vetor, todas as versões prontas para usar, cores, fontes, papelaria para gráfica e 12 artes de apresentação para o Instagram. Toque em ↓ PNG ou ↓ SVG em qualquer quadro.</p>
+<button class="cta" id="all">↓ Baixar tudo (.zip)</button><div class="status" id="st" role="status"></div></div>
+${sec('antes','01','O que mudou','Juntei o melhor das três versões e redesenhei tudo em vetor, para ficar nítido do favicon à fachada.',`
+<div class="compare"><figure><img src="img/antes.jpg" alt="Logo anterior"><figcaption><b>Antes</b>Imagem com efeito 3D, só funciona em fundo branco e perde qualidade ao ampliar.</figcaption></figure>
+<figure><img src="dl/${P}fundo-premium-no-osso.svg" alt="Logo novo"><figcaption><b>Depois</b>Vetor limpo, versões chapadas para bordado, carimbo e gravação, e versões para fundo escuro.</figcaption></figure></div>
+<ul class="changes"><li><b>Um só traço</b>A perna do N vira a primeira perna do M, deixando o monograma mais leve.</li><li><b>Cílio desenhado em vetor</b>Fio a fio, mais denso na raiz e com o canto externo alongado, como um olho gatinho.</li><li><b>Estrelas douradas</b>Da versão 3: duas sob o traço e uma de fecho. São o único ponto de cor.</li><li><b>Filetes da versão 1</b>Só ao lado de LASH DESIGN, deixando o nome respirar.</li></ul>`)}
+${sec('logo','02','Logo','Use a versão vertical sempre que houver espaço. A horizontal é para faixas estreitas, como topo de site e rodapé de e-mail. A assinatura é para quando o monograma já aparece por perto.',`
+<p class="lbl">Vertical</p><div class="grid">${versoes.map(([a,b,c])=>tile(a,b,c,{dark:c===G})).join('')}</div>
+<p class="lbl" style="margin-top:36px">Horizontal</p><div class="grid big">${horiz.map(([a,b,c])=>tile(a,b,c,{pad:'8%'})).join('')}</div>
+<p class="lbl" style="margin-top:36px">Assinatura</p><div class="grid big">${assin.map(([a,b,c])=>tile(a,b,c,{pad:'10%'})).join('')}</div>`)}
+${sec('fundos','03','Sobre fundos','Artes prontas em 2400 × 1800 px, para apresentação, stories e e-mail.',`<div class="grid big">${fundos.map(([a,b])=>tile(a,b,'#fff',{pad:'0'})).join('')}</div>`)}
+${sec('monograma','04','Monograma','NM com o cílio é o símbolo da marca. O simplificado, sem cílio, é para tamanhos muito pequenos, bordado e carimbo.',`<div class="grid">${mono.map(([a,b,c])=>tile(a,b,c)).join('')}</div>`)}
+${sec('aplicacoes','05','Aplicações','Foto de perfil, selo para embalagens e fachada, ícones para destaques do Instagram e favicon do site.',`<div class="grid">${apl.map(([a,b])=>tile(a,b,'#fff',{pad:'8%'})).join('')}</div>`)}
+${sec('cores','06','Cores','Grafite e prata são a base. O dourado entra pouco, só nas estrelas e em detalhes. Toque numa cor para copiar o código.',`<div class="swatches">${cores.map(([n,h,u])=>`<button class="sw" data-hex="${h}"><i style="background:${n==='Prata'?'linear-gradient(110deg,#8E8E93,#E4E4E7 50%,#8E8E93)':h}"></i><span><b>${n}</b><code>${h}</code><br>${u}</span></button>`).join('')}</div>`)}
+${sec('tipografia','07','Tipografia','As três fontes são gratuitas no Google Fonts e funcionam no Canva.',`<div class="types">
+<div class="type"><div style="font:500 64px/1 var(--display)">Aa Bb Cc</div><div class="spec"><b>Cormorant Garamond</b>Títulos, frases e números. Peso 400 ou 500, itálico para destaque.</div></div>
+<div class="type"><div style="font:400 64px/1.1 var(--sig)">Nathalia Matos</div><div class="spec"><b>Mrs Saint Delafield</b>Só para o nome. Nunca em frases ou textos longos.</div></div>
+<div class="type"><div><div style="font:300 22px/1.5 var(--body)">Extensão de cílios, volume brasileiro e lash lifting.</div><div class="lbl" style="color:var(--ink);margin-top:8px;font-size:14px">Lash design</div></div><div class="spec"><b>Jost</b>Textos em Light 300. Rótulos em caixa alta com letras bem espaçadas.</div></div></div>`)}
+${sec('regras','08','Regras de uso','',`<div class="rules"><div class="clear"><div class="box"><span class="tag">X</span><img src="dl/${P}monograma-preto.svg" alt="Área de proteção"></div></div>
+<div class="card"><h3>Respiro e tamanho mínimo</h3><p>Deixe em volta do logo um espaço livre igual à altura da perna do N dividida por quatro, marcado em X.</p><p>Tamanho mínimo: logo vertical com 3 cm de largura no impresso e 180 px na tela. Abaixo disso, use o monograma simplificado.</p></div></div>
+<p class="lbl" style="margin-top:36px">Evite</p><div class="donts">
+<figure class="dont"><div style="background:#fff"><img src="dl/${P}logo-principal-premium.svg" style="transform:scaleX(1.45)" alt=""></div><figcaption>Esticar ou achatar</figcaption></figure>
+<figure class="dont"><div style="background:#fff"><img src="dl/${P}logo-principal-premium.svg" style="transform:rotate(-14deg)" alt=""></div><figcaption>Girar</figcaption></figure>
+<figure class="dont"><div style="background:#C88FA0"><img src="dl/${P}logo-principal-premium.svg" alt=""></div><figcaption>Fundos coloridos que brigam com o prata</figcaption></figure>
+<figure class="dont"><div style="background:#232325"><img src="dl/${P}logo-principal-preto.svg" alt=""></div><figcaption>Versão escura em fundo escuro</figcaption></figure>
+<figure class="dont"><div style="background:#fff"><img src="dl/${P}logo-principal-premium.svg" style="filter:drop-shadow(6px 8px 4px rgba(0,0,0,.5))" alt=""></div><figcaption>Sombras e efeitos</figcaption></figure></div>`)}
+${sec('papelaria','09','Papelaria','Os PDFs já têm 3 mm de sangria em volta, é só mandar para a gráfica. Troque telefone, @ e endereço antes de imprimir, se ainda estiverem com o texto de exemplo.',`<div class="paper">${papel.map(([t,k,s,d])=>`<div class="pp"><div class="imgs"><img src="dl/${P}cartao-${k}-frente.jpg" alt="${t} frente"><img src="dl/${P}cartao-${k}-verso.jpg" alt="${t} verso"></div><div class="info"><span class="lbl">${s} · frente e verso</span><h3>${t}</h3><p>${d}</p><div class="btns"><button class="dl" data-f="${P}cartao-${k}-grafica.pdf">↓ PDF gráfica</button><button class="dl" data-f="${P}cartao-${k}-frente.jpg">↓ Frente</button><button class="dl" data-f="${P}cartao-${k}-verso.jpg">↓ Verso</button></div></div></div>`).join('')}</div>`)}
+${sec('feed','10','Feed de apresentação','12 artes em 1080 × 1350 px. Toque numa arte para ver grande e salvar.',`<div class="feed">${feed.map((f,i)=>`<button data-i="${i}" aria-label="Arte ${i+1}"><img src="dl/${f}" alt="Arte ${i+1}"></button>`).join('')}</div>
+<p class="tip">No Instagram a última arte postada aparece primeiro. Para o perfil ficar igual a esta grade, poste de trás para frente: da 12 até a 1.</p>
+<div style="text-align:center"><button class="cta" id="feedall">↓ Baixar as 12 artes</button></div>`)}
+</main>
+<footer><div class="wrap">Nathalia Matos · Lash Design · Manual da marca · NYDE Creative</div></footer>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""><div class="row"><button class="ghost" id="lbp">‹</button><button id="lbs">Salvar arte</button><button class="ghost" id="lbn">›</button><button class="ghost" id="lbx">Fechar</button></div></div>
+<script src="jszip.min.js"></script>
+<script>
+const FEED=${JSON.stringify(feed)},ALL=${JSON.stringify(ALL)};
+const st=document.getElementById('st');let dlP=null;
+const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
+function say(t){st.textContent=t}
+async function save(name,blob){const dl=await getDl();
+ if(!dl){window.open(URL.createObjectURL(blob),'_blank');return}
+ try{await dl.save({filename:name,data:blob})}catch(e){const c=e&&e.code;
+  if(c==='declined')return; if(c==='rate_limited'){say('Aguarde um instante e toque de novo.');return}
+  if(c==='host_unavailable'||c==='unavailable'||c==='not_granted'){say('Este app não salva arquivos. Abra o link no navegador do celular ou no computador.');return}
+  say('Não deu para salvar agora. Tente de novo.');}}
+async function saveFile(f,btn){btn&&btn.classList.add('busy');try{const r=await fetch('dl/'+f);await save(f,await r.blob())}finally{btn&&btn.classList.remove('busy')}}
+document.addEventListener('click',e=>{const b=e.target.closest('.dl');if(b)saveFile(b.dataset.f,b);
+ const s=e.target.closest('.sw');if(s){const h=s.dataset.hex;navigator.clipboard?.writeText(h).then(()=>say('Cor '+h+' copiada.'),()=>say('Código da cor: '+h))}});
+async function zip(list,name,btn){if(!window.JSZip){say('Não deu para montar o .zip aqui.');return}btn.disabled=true;const z=new JSZip();let n=0;
+ for(const f of list){const r=await fetch('dl/'+f);const folder=f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
+ const blob=await z.generateAsync({type:'blob'});say('');btn.disabled=false;await save(name,blob)}
+document.getElementById('all').onclick=e=>zip(ALL,'nathalia-matos-identidade-visual.zip',e.currentTarget);
+document.getElementById('feedall').onclick=e=>zip(FEED,'nathalia-matos-feed.zip',e.currentTarget);
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
+const show=i=>{cur=(i+FEED.length)%FEED.length;li.src='dl/'+FEED[cur];li.alt='Arte '+(cur+1);lb.hidden=false};
+document.querySelectorAll('.feed button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+document.getElementById('lbx').onclick=()=>lb.hidden=true;document.getElementById('lbp').onclick=()=>show(cur-1);document.getElementById('lbn').onclick=()=>show(cur+1);
+document.getElementById('lbs').onclick=()=>saveFile(FEED[cur]);
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+</script>`;
+fs.writeFileSync('out/site/index.html',html);
+const files={'img/antes.jpg':'out/site/img/antes.jpg','jszip.min.js':'out/site/jszip.min.js'};
+for(const f of kit)files['dl/'+f]='out/kit/'+f;for(const f of feed)files['dl/'+f]='out/feed/'+f;for(const f of pap)files['dl/'+f]='out/papelaria/'+f;
+fs.writeFileSync('out/files.json',JSON.stringify(files));console.log(Object.keys(files).length)
