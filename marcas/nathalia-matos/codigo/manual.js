@@ -4,9 +4,14 @@ const kit=fs.readdirSync('out/kit').filter(f=>/\.(png|svg)$/.test(f));
 const feed=fs.readdirSync('out/feed').sort();
 const anim=[['abertura-logo-feed','Abertura do logo','Feed 4:5 · 7 s'],['abertura-logo-stories','Abertura do logo','Stories e Reels 9:16 · 7 s'],['agenda-aberta-stories','Agenda aberta','Stories 9:16 · 8 s'],['manifesto','Manifesto','Feed 4:5 · 8 s'],['papelaria','Papelaria','Feed 4:5 · 8 s'],['monograma-loop','Monograma em loop','Quadrado 1:1 · 6 s, emenda sem corte']];
 const animF=anim.map(a=>P+a[0]+'.mp4');
+const mov=[['movimento-mascara','Máscara','Letras sobem uma a uma'],['movimento-padrao','Padrão','Monogramas giram, alinham e dão zoom'],['movimento-cores','Cores','Passa pelas versões de cor'],['movimento-selo','Selo','Anel se desenha e o NM entra'],['movimento-cortina','Cortina','Painel sobe revelando o logo']];
+const movF=mov.map(m=>P+m[0]+'.mp4');
+const car=fs.readdirSync('out/carrossel').sort();
+const rid=[['reels-acelera-escuro','Acelera escuro','Logo fixa, fundos cada vez mais rápidos · 8 s'],['reels-acelera-claro','Acelera claro','Mesma ideia em fundos claros · 8 s'],['reels-manifesto','Manifesto','Tipografia em movimento · 19 s']];
+const ridF=rid.map(r=>P+r[0]+'.mp4');
 const reels=fs.readdirSync('out/reels').filter(f=>f.startsWith(P));
 const pap=fs.readdirSync('out/papelaria').filter(f=>f.startsWith(P));
-const ALL=[...kit,...feed,...pap,...animF,...reels];
+const ALL=[...kit,...feed,...pap,...animF,...reels,...movF,...car,...ridF];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const CHK='repeating-conic-gradient(#E6E5E1 0 25%,#F2F1EE 0 50%) 0 0/18px 18px';
 function tile(label,base,bg,{wide=false,dark=false,pad='12%'}={}){
@@ -116,6 +121,13 @@ ul.changes b{font-weight:500;display:block}
 .piece{background:var(--paper);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--soft)}
 .piece b{color:var(--ink);font-weight:500;font-size:14px}.piece img{background:#4a4a4e;padding:10px;max-height:120px;object-fit:contain}
 @media (max-width:640px){.rl{grid-template-columns:1fr}}
+.car{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cs{margin:0;position:relative;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.cs img,.cs video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.cs .dl{border:0;border-top:1px solid var(--line);padding:8px}
+.cn{position:absolute;top:6px;left:6px;background:rgba(35,35,37,.75);color:#F7F6F3;font:400 11px var(--body);padding:3px 7px;z-index:2}
+.ghostb{background:transparent;color:var(--ink);border:1px solid var(--ink)}.ghostb:hover{background:transparent}
+.gst{min-height:1.3em;font-size:13px;color:var(--soft);margin-top:10px}
 .tip{max-width:720px;margin:20px auto 0;font-size:14px;color:var(--soft);text-align:center}
 .lb{position:fixed;inset:0;background:rgba(20,20,22,.92);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
@@ -127,10 +139,10 @@ footer{padding-block:48px 64px;text-align:center;border-top:1px solid var(--line
 @media (max-width:640px){.sh{grid-template-columns:1fr}.sh .lead{grid-column:1}.sh .num{padding:0}.compare,.type,.pp{grid-template-columns:1fr}.grid,.grid.big{grid-template-columns:1fr 1fr}.tile figcaption{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<nav class="top"><div class="wrap"><img src="dl/${P}monograma-premium.svg" alt="NM"><div class="links"><a href="#antes">O que mudou</a><a href="#logo">Logo</a><a href="#fundos">Fundos</a><a href="#monograma">Monograma</a><a href="#aplicacoes">Aplicações</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#regras">Regras</a><a href="#papelaria">Papelaria</a><a href="#feed">Feed</a><a href="#animadas">Animadas</a><a href="#reels">Reels</a></div></div></nav>
+<nav class="top"><div class="wrap"><img src="dl/${P}monograma-premium.svg" alt="NM"><div class="links"><a href="#antes">O que mudou</a><a href="#logo">Logo</a><a href="#fundos">Fundos</a><a href="#monograma">Monograma</a><a href="#aplicacoes">Aplicações</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#regras">Regras</a><a href="#papelaria">Papelaria</a><a href="#feed">Feed</a><a href="#animadas">Animadas</a><a href="#reels">Antes e depois</a><a href="#carrossel">Carrossel</a><a href="#reels-som">Reels com som</a></div></div></nav>
 <main class="wrap">
 <div class="hero"><img class="lg" src="dl/${P}logo-principal-premium.svg" alt="Nathalia Matos Lash Design">
-<h1>Manual da marca</h1><p>Logo redesenhado em vetor, todas as versões prontas para usar, cores, fontes, papelaria para gráfica e 12 artes de apresentação e 6 animações para o Instagram. Toque em ↓ PNG ou ↓ SVG em qualquer quadro.</p>
+<h1>Manual da marca</h1><p>Logo redesenhado em vetor, todas as versões prontas para usar, cores, fontes, papelaria para gráfica e 12 artes de feed, carrossel de 20 slides, logo em movimento e reels com som para o Instagram. Toque em ↓ PNG ou ↓ SVG em qualquer quadro.</p>
 <button class="cta" id="all">↓ Baixar tudo (.zip)</button><div class="status" id="st" role="status"></div></div>
 ${sec('antes','01','O que mudou','Juntei o melhor das três versões e redesenhei tudo em vetor, para ficar nítido do favicon à fachada.',`
 <div class="compare"><figure><img src="img/antes.jpg" alt="Logo anterior"><figcaption><b>Antes</b>Imagem com efeito 3D, só funciona em fundo branco e perde qualidade ao ampliar.</figcaption></figure>
@@ -159,8 +171,10 @@ ${sec('regras','08','Regras de uso','',`<div class="rules"><div class="clear"><d
 ${sec('papelaria','09','Papelaria','Os PDFs já têm 3 mm de sangria em volta, é só mandar para a gráfica. Já estão com o WhatsApp (21) 98802-3290 e o Instagram @lash_matos.',`<div class="paper">${papel.map(([t,k,s,d])=>`<div class="pp"><div class="imgs"><img src="dl/${P}cartao-${k}-frente.jpg" alt="${t} frente"><img src="dl/${P}cartao-${k}-verso.jpg" alt="${t} verso"></div><div class="info"><span class="lbl">${s} · frente e verso</span><h3>${t}</h3><p>${d}</p><div class="btns"><button class="dl" data-f="${P}cartao-${k}-grafica.pdf">↓ PDF gráfica</button><button class="dl" data-f="${P}cartao-${k}-frente.jpg">↓ Frente</button><button class="dl" data-f="${P}cartao-${k}-verso.jpg">↓ Verso</button></div></div></div>`).join('')}</div>`)}
 ${sec('feed','10','Feed de apresentação','12 artes em 1080 × 1350 px. Toque numa arte para ver grande e salvar.',`<div class="feed">${feed.map((f,i)=>`<button data-i="${i}" aria-label="Arte ${i+1}"><img src="dl/${f}" alt="Arte ${i+1}"></button>`).join('')}</div>
 <p class="tip">No Instagram a última arte postada aparece primeiro. Para o perfil ficar igual a esta grade, poste de trás para frente: da 12 até a 1.</p>
-<div style="text-align:center"><button class="cta" id="feedall">↓ Baixar as 12 artes</button></div>`)}
+<div style="text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="cta gal" data-set="feed">Salvar todas na galeria</button><button class="cta ghostb" id="feedall">↓ .zip (computador)</button></div><div class="gst" style="text-align:center"></div>`)}
 ${sec('animadas','11','Artes animadas','Vídeos MP4 prontos para Reels, Stories e feed. Sem música, para você escolher o áudio direto no Instagram.',`<div class="vids">${anim.map(([f,t,d])=>`<figure class="vid"><video src="dl/${P}${f}.mp4" poster="img/poster-${f}.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span><b>${t}</b><small>${d}</small></span><button class="dl" data-f="${P}${f}.mp4">↓ MP4</button></figcaption></figure>`).join('')}</div>
+<p class="lbl" style="margin:44px 0 14px">Logo em movimento · 9:16 · sem som</p><div class="vids">${mov.map(([f,t,d])=>`<figure class="vid"><video src="dl/${P}${f}.mp4" poster="img/p-${P}${f}.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span><b>${t}</b><small>${d}</small></span><button class="dl" data-f="${P}${f}.mp4">↓ MP4</button></figcaption></figure>`).join('')}</div>
+<div style="text-align:center;margin-top:22px"><button class="cta gal" data-set="mov">Salvar todos na galeria</button><div class="gst"></div></div>
 <p class="tip">Dica: poste a abertura do logo como Reels e fixe no perfil. A agenda aberta funciona bem nos Stories com o sticker de link do WhatsApp por cima do botão.</p>`)}
 ${sec('reels','12','Reels antes e depois','Modelo no formato antes, passada de mão, depois e encerramento com o @. Os quadros pontilhados mostram onde entram os vídeos da Nathalia.',`<div class="rl"><figure class="vid"><video src="dl/${P}reels-modelo.mp4" poster="img/poster-reels-modelo.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span><b>Modelo completo</b><small>9:16 · 15 s</small></span><button class="dl" data-f="${P}reels-modelo.mp4">↓ MP4</button></figcaption></figure>
 <div><p class="lbl" style="margin:0 0 14px">Como gravar</p><ol class="steps">
@@ -174,12 +188,18 @@ ${sec('reels','12','Reels antes e depois','Modelo no formato antes, passada de m
 <div class="piece"><b>Transição com fundo verde</b>Varredura grafite com o monograma, 1,4 s.<button class="dl" data-f="${P}reels-transicao-chroma.mp4">↓ MP4</button></div>
 <div class="piece"><b>Encerramento</b>Monograma, Instagram, @lash_matos e WhatsApp, 4,5 s.<button class="dl" data-f="${P}reels-encerramento.mp4">↓ MP4</button></div>
 ${reels.filter(f=>f.includes('etiqueta')).map(f=>`<div class="piece"><img src="dl/${f}" alt=""><b>${f.replace(P+'etiqueta-','').replace('.png','').replace(/-/g,' ')}</b><button class="dl" data-f="${f}">↓ PNG</button></div>`).join('')}</div>`)}
+${sec('carrossel','13','Carrossel da marca','20 slides em 4:5 para o perfil da Nathalia, com imagens e vídeos. No Instagram, escolha até 20 itens na ordem abaixo.',`<div class="car">${car.map((f,i)=>`<figure class="cs"><span class="cn">${i+1}</span>${f.endsWith('.mp4')?`<video src="dl/${f}" poster="img/p-${f.replace('.mp4','.jpg')}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="dl/${f}" alt="Slide ${i+1}">`}<button class="dl" data-f="${f}">↓ ${f.endsWith('.mp4')?'MP4':'JPG'}</button></figure>`).join('')}</div>
+<div style="text-align:center;margin-top:24px"><button class="cta gal" data-set="car">Salvar todos na galeria</button><div class="gst"></div></div>
+<p class="tip">Os números servem só para a ordem. Nos slides não tem contador, então dá para trocar a ordem se quiser.</p>`)}
+${sec('reels-som','14','Reels de identidade com som','Som próprio, criado para estes vídeos, sem direitos autorais. Toque no vídeo para ouvir.',`<div class="vids">${rid.map(([f,t,d])=>`<figure class="vid"><video src="dl/${P}${f}.mp4" poster="img/poster-${f}.jpg" controls playsinline preload="metadata"></video><figcaption><span><b>${t}</b><small>${d}</small></span><button class="dl" data-f="${P}${f}.mp4">↓ MP4</button></figcaption></figure>`).join('')}</div>
+<div style="text-align:center;margin-top:22px"><button class="cta gal" data-set="rid">Salvar todos na galeria</button><div class="gst"></div></div>
+<p class="tip">As versões com foto da Nathalia entram aqui quando ela mandar a foto.</p>`)}
 </main>
 <footer><div class="wrap">Nathalia Matos · Lash Design · Manual da marca · NYDE Creative</div></footer>
 <div class="lb" id="lb" hidden><img id="lbimg" alt=""><div class="row"><button class="ghost" id="lbp">‹</button><button id="lbs">Salvar arte</button><button class="ghost" id="lbn">›</button><button class="ghost" id="lbx">Fechar</button></div></div>
 <script src="jszip.min.js"></script>
 <script>
-const FEED=${JSON.stringify(feed)},ALL=${JSON.stringify(ALL)};
+const FEED=${JSON.stringify(feed)},ALL=${JSON.stringify(ALL)};const SETS={feed:FEED,mov:${JSON.stringify(movF)},car:${JSON.stringify(car)},rid:${JSON.stringify(ridF)}};const POS={};
 const st=document.getElementById('st');let dlP=null;
 const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
 function say(t){st.textContent=t}
@@ -193,8 +213,18 @@ async function saveFile(f,btn){btn&&btn.classList.add('busy');try{const r=await 
 document.addEventListener('click',e=>{const b=e.target.closest('.dl');if(b)saveFile(b.dataset.f,b);
  const s=e.target.closest('.sw');if(s){const h=s.dataset.hex;navigator.clipboard?.writeText(h).then(()=>say('Cor '+h+' copiada.'),()=>say('Código da cor: '+h))}});
 async function zip(list,name,btn){if(!window.JSZip){say('Não deu para montar o .zip aqui.');return}btn.disabled=true;const z=new JSZip();let n=0;
- for(const f of list){const r=await fetch('dl/'+f);const folder=f.includes('reels-')||f.includes('etiqueta')?'reels/':f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
+ for(const f of list){const r=await fetch('dl/'+f);const folder=f.includes('carrossel-')?'carrossel/':f.includes('movimento-')?'movimento/':f.includes('acelera')||f.includes('reels-manifesto')?'reels-com-som/':f.includes('reels-')||f.includes('etiqueta')?'reels/':f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
  const blob=await z.generateAsync({type:'blob'});say('');btn.disabled=false;await save(name,blob)}
+async function gallery(btn){const key=btn.dataset.set,list=SETS[key],out=btn.parentElement.querySelector('.gst')||btn.parentElement.nextElementSibling;const dl=await getDl();
+ if(!dl){out.textContent='Abra este link no navegador do celular para salvar.';return}
+ btn.disabled=true;let i=POS[key]||0;
+ for(;i<list.length;i++){out.textContent='Salvando '+(i+1)+' de '+list.length+'…';const f=list[i];
+  try{const r=await fetch('dl/'+f);await dl.save({filename:f,data:await r.blob()})}catch(e){const c=e&&e.code;POS[key]=i;btn.disabled=false;
+   if(c==='declined'){btn.textContent='Continuar de onde parou ('+(i+1)+' de '+list.length+')';out.textContent='Pausado. Toque para continuar.';return}
+   if(c==='rate_limited'){btn.textContent='Continuar ('+(i+1)+' de '+list.length+')';out.textContent='Aguarde um instante e toque para continuar.';return}
+   out.textContent='Este app não salva arquivos. Abra o link no navegador do celular ou no computador.';return}}
+ POS[key]=0;btn.disabled=false;btn.textContent='Salvar todos na galeria';out.textContent='Pronto: '+list.length+' arquivos salvos.'}
+document.querySelectorAll('.gal').forEach(b=>b.onclick=()=>gallery(b));
 document.getElementById('all').onclick=e=>zip(ALL,'nathalia-matos-identidade-visual.zip',e.currentTarget);
 document.getElementById('feedall').onclick=e=>zip(FEED,'nathalia-matos-feed.zip',e.currentTarget);
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
@@ -206,5 +236,5 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 </script>`;
 fs.writeFileSync('out/site/index.html',html);
 const files={'img/antes.jpg':'out/site/img/antes.jpg','jszip.min.js':'out/site/jszip.min.js'};
-for(const f of kit)files['dl/'+f]='out/kit/'+f;for(const f of feed)files['dl/'+f]='out/feed/'+f;for(const f of pap)files['dl/'+f]='out/papelaria/'+f;for(const f of reels)files['dl/'+f]='out/reels/'+f;files['img/poster-reels-modelo.jpg']='out/reels/_poster_reels-modelo.jpg';for(const a of anim){files['dl/'+P+a[0]+'.mp4']='out/animadas/'+P+a[0]+'.mp4';files['img/poster-'+a[0]+'.jpg']='out/animadas/_poster_'+a[0]+'.jpg'}
+for(const f of kit)files['dl/'+f]='out/kit/'+f;for(const f of feed)files['dl/'+f]='out/feed/'+f;for(const f of pap)files['dl/'+f]='out/papelaria/'+f;for(const f of fs.readdirSync('out/posters'))files['img/p-'+f]='out/posters/'+f;for(const f of movF)files['dl/'+f]='out/movimento/'+f;for(const f of car)files['dl/'+f]='out/carrossel/'+f;for(const r of rid){files['dl/'+P+r[0]+'.mp4']='out/reels-identidade/'+P+r[0]+'.mp4';files['img/poster-'+r[0]+'.jpg']='out/reels-identidade/_poster_'+r[0]+'.jpg'}for(const f of reels)files['dl/'+f]='out/reels/'+f;files['img/poster-reels-modelo.jpg']='out/reels/_poster_reels-modelo.jpg';for(const a of anim){files['dl/'+P+a[0]+'.mp4']='out/animadas/'+P+a[0]+'.mp4';files['img/poster-'+a[0]+'.jpg']='out/animadas/_poster_'+a[0]+'.jpg'}
 fs.writeFileSync('out/files.json',JSON.stringify(files));console.log(Object.keys(files).length)

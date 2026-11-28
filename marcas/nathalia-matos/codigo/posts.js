@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
 const {fontCss,K,grain,STAR,BASE}=require('./common.js');
 const PP=n=>'file://'+path.resolve('out/papelaria/_trim_'+n+'.png');
 const G='#232325',INK='#1E1E20',BONE='#F7F6F3',MIST='#ECEBE8',GOLD='#C6A867',GR='#3A3A3D',SIL='#8C8C91';
-const head=(c,n)=>`<div style="position:absolute;top:64px;left:72px;right:72px;display:flex;justify-content:space-between;font-size:15px;color:${c}" class="lbl"><span>Nathalia Matos</span><span>${n} / 12</span></div>`;
+const head=(c,n)=>`<div style="position:absolute;top:64px;left:72px;right:72px;display:flex;justify-content:space-between;font-size:15px;color:${c}" class="lbl"><span>Nathalia Matos</span><span>Lash design</span></div>`;
 const foot=(c,t)=>`<div style="position:absolute;bottom:60px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:${c}" class="lbl"><span>${t}</span>${STAR(GOLD,18)}</div>`;
 const shadow='0 2px 3px rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.22),0 40px 80px rgba(0,0,0,.12)';
 // pattern
