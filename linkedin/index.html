@@ -600,7 +600,7 @@ function drawPost(ctx,p,st,W,H){
     ctx.fillStyle=C.branco;ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,34);ctx.fill();ctx.restore();
     const pad=54;
     if(IMG.eu1){ctx.save();ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.clip();
-      const im=IMG.eu1,sz=im.width*0.44;ctx.drawImage(im,im.width*0.53-sz/2,im.height*0.33-sz/2,sz,sz,cx+pad,cy+pad,76,76);ctx.restore();}
+      const im=IMG.eu1,sz=im.width*0.66;ctx.drawImage(im,im.width*0.52-sz/2,im.height*0.35-sz/2,sz,sz,cx+pad,cy+pad,76,76);ctx.restore();}
     else{ctx.fillStyle=C.cafe;ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.fill();
     ctx.fillStyle=C.creme;ctx.font='500 34px "Cormorant Garamond", Georgia, serif';ctx.textAlign='center';ctx.fillText(initials(cfg.nome),cx+pad+38,cy+pad+50);ctx.textAlign='left';}
     ctx.fillStyle=C.cafe;ctx.font='500 30px Jost, Arial, sans-serif';ctx.fillText(cfg.nome,cx+pad+96,cy+pad+30);
