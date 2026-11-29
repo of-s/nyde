@@ -156,7 +156,7 @@ h2{font-size:30px}
   <div class="hero">
     <span class="rot">LinkedIn · marrom e branco</span>
     <h1 style="margin-top:10px">Seu <i>estúdio</i> de posts</h1>
-    <p class="lead">Frases com a sua foto e com fotos reais de fundo, do jeito que a gente posta no dia a dia, mais motivação, humor e crescimento. Toque em qualquer banner para trocar o estilo, a cor, a fonte e a foto, e salvar.</p>
+    <p class="lead">Frases com a sua foto e com fotos reais de fundo, do jeito que a gente posta no dia a dia, mais motivação, leveza e crescimento. Toque em qualquer banner para trocar o estilo, a cor, a fonte e a foto, e salvar.</p>
   </div>
   <span class="rot">Post de hoje</span>
   <button class="hoje" id="hoje" type="button"></button>
@@ -172,7 +172,7 @@ h2{font-size:30px}
 <section class="view" id="v-agenda" hidden>
   <div class="head"><span class="rot">Plano de postagem</span><h2>O que postar <i>cada dia</i></h2>
   <p class="lead">Três posts por semana, alternando claro e escuro para o perfil ficar harmônico.</p></div>
-  <div class="dica"><b>Ritmo:</b> segunda é o post com foto, quarta alterna entre um post com a sua foto e um de crescimento, e sexta é humor. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
+  <div class="dica"><b>Ritmo:</b> segunda é o post com foto, quarta alterna entre um post com a sua foto e um de crescimento, e sexta é leveza no trabalho. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
   <div id="agenda"></div>
 </section>
 
@@ -204,7 +204,7 @@ h2{font-size:30px}
       <textarea id="fFrase">um dia de cada vez.
 sem pressa, mas sem *parar*.</textarea></label>
     <div class="row2">
-      <label for="fCat">Tema<select id="fCat"><option value="organico">Com foto</option><option value="motivacao">Motivação</option><option value="humor">Humor</option><option value="crescimento">Crescimento</option></select></label>
+      <label for="fCat">Tema<select id="fCat"><option value="organico">Com foto</option><option value="motivacao">Motivação</option><option value="humor">Leveza</option><option value="crescimento">Crescimento</option></select></label>
       <label for="fEst">Estilo<select id="fEst"></select></label>
     </div>
     <div class="row2">
@@ -285,7 +285,7 @@ const CATS={
   eu:{nome:'Com você',rot:'',tags:'#MercadoFinanceiro #Pessoas #Negocios #Carreira #LinkedInBrasil'},
   organico:{nome:'Com foto',rot:'',tags:'#Carreira #DesenvolvimentoPessoal #Constancia #Motivacao #LinkedInBrasil'},
   motivacao:{nome:'Motivação',rot:'MOTIVAÇÃO',tags:'#Motivacao #Carreira #Mindset #Desenvolvimento #LinkedInBrasil'},
-  humor:{nome:'Humor',rot:'HUMOR CORPORATIVO',tags:'#VidaCorporativa #HumorNoTrabalho #Trabalho #Carreira #LinkedInBrasil'},
+  humor:{nome:'Leveza',rot:'LEVEZA NO TRABALHO',tags:'#BomHumor #RotinaDeTrabalho #Produtividade #Carreira #LinkedInBrasil'},
   crescimento:{nome:'Crescimento',rot:'CRESCIMENTO',tags:'#CrescimentoProfissional #Carreira #Aprendizado #Lideranca #LinkedInBrasil'},
   datas:{nome:'Datas',rot:'DATA ESPECIAL',tags:'#FimDeAno #Gratidao #Carreira #NovoCiclo #LinkedInBrasil'}
 };
@@ -313,7 +313,7 @@ eu:[
 ['mercado financeiro\ntambém é sobre *gente*.','Produto, taxa e prazo importam. Mas o que fica na memória é como a pessoa foi tratada.\n\nVocê concorda?','foto','eu2'],
 ['ouvir bem é metade\nda *solução*.','Muitas vezes a pessoa chega com uma dúvida e, ouvindo com calma, a gente descobre que a necessidade é outra.\n\nVocê se considera uma pessoa que escuta bem?','revista','eu1'],
 ['cada cliente me ensina\nalguma coisa *nova*.','Sobre paciência, sobre negociação, sobre a vida. Atender gente é uma escola diária.\n\nQual foi a maior lição que alguém já te ensinou no trabalho?','lado','eu3'],
-['resultado vem de relação,\nnão de *pressa*.','Dá vontade de acelerar tudo, principalmente em fim de mês. Mas negócio que se sustenta nasce de relação bem cuidada.\n\nComo você equilibra meta e relacionamento?','foto','eu1'],
+['resultado vem de relação,\nnão de *pressa*.','Meta é importante, e relação bem cuidada é o que faz o resultado durar. Gosto de construir as duas coisas juntas.\n\nComo você equilibra meta e relacionamento?','foto','eu1'],
 ['aprendo todo dia:\ncom números, com pessoas\ne com os meus *erros*.','Ninguém chega pronto. Cada semana traz uma situação nova, e é isso que me faz crescer.\n\nO que você aprendeu essa semana?','lado','eu2'],
 ['negócio bom é aquele em que\nos dois lados *saem bem*.','Pra mim, uma negociação só deu certo quando o cliente sai satisfeito e a relação continua.\n\nVocê pensa assim também?','revista','eu3'],
 ['escolhi crescer aqui.\ne todo dia escolho *de novo*.','Carreira é feita de escolhas repetidas: estudar mais um pouco, atender melhor, aprender com quem está do lado.\n\nO que te motiva a continuar crescendo?','foto','eu2']
@@ -323,7 +323,7 @@ organico:[
 ['hoje eu escolhi fazer o simples *bem feito*.','Nem todo dia dá pra fazer algo grandioso. Mas dá pra fazer o básico com capricho, e isso já muda muita coisa.\n\nQual foi o simples bem feito do seu dia?','nota','p14'],
 ['não foi rápido.\nmas foi *meu*.','Teve atalho que eu não peguei e etapa que demorou mais do que eu queria. Mesmo assim, cada parte do caminho tem a minha cara.\n\nO que você construiu devagar e hoje tem orgulho?','escrito','p6'],
 ['devagar também *chega*.','Às vezes a gente olha pro lado e acha que tá atrasado. Mas cada um tem a sua estrada e o seu tempo.\n\nVocê também se cobra demais com prazo?','foto','p9'],
-['tem dia que a vitória é só ter *aparecido*.','Nem todo dia rende. Tem dia que o máximo possível é cumprir o combinado e seguir. E isso também conta.\n\nComo foi o seu dia hoje?','revista','p3'],
+['tem dia que a vitória é\n*não desistir*.','Nem todo dia é fácil, mas cada dia de dedicação soma. Seguir firme também é uma conquista.\n\nO que te ajuda a manter o foco nos dias mais puxados?','revista','p3'],
 ['a gente cresce no que *ninguém tá vendo*.','Estudo, treino, conversa difícil, recomeço. Quase nada disso aparece no feed, mas é onde a mudança acontece de verdade.\n\nQual parte do seu processo ninguém vê?','foto','p17'],
 ['menos pressa,\nmais *presença*.','Tô tentando fazer uma coisa de cada vez, com atenção de verdade. Tem me deixado mais leve e, curiosamente, mais produtiva.\n\nVocê consegue desligar o modo correria?','foto','p1'],
 ['eu não sei tudo.\nmas sei por onde *começar*.','Não ter todas as respostas não me impede de dar o primeiro passo. A clareza vem com o movimento.\n\nQual é o primeiro passo que você vem adiando?','nota','p13'],
@@ -351,26 +351,26 @@ motivacao:[
 ['A segunda-feira não é inimiga. É a chance de fazer *diferente*.','Semana nova, página em branco. Escolhe uma coisa só para fazer melhor do que na semana passada.\n\nQual é a sua prioridade dessa semana?']
 ],
 humor:[
-['Eu: hoje vou dormir cedo.\nTambém eu: ajustando slide à *meia-noite*.','Toda noite a mesma promessa. Toda noite o mesmo slide.\n\nMe conta que eu não sou a única.'],
-['“É rapidinho” no trabalho é a maior mentira da semana. Durou a tarde *toda*.','Cinco minutinhos que viraram três horas e duas reuniões.\n\nQual foi o seu “rapidinho” mais longo?'],
-['Reunião que podia ser um e-mail. *A série.* Temporada 47.','E a próxima temporada já está confirmada na agenda de amanhã.\n\nQuantas dessas você teve essa semana?'],
-['Meu café de segunda tem mais responsabilidade que *eu*.','Ele chega primeiro, liga o sistema e ainda me acorda.\n\nTime café ou time chá?'],
-['Sexta, 17h59.\nAlguém: “só uma coisinha *rápida*?”','A coisinha rápida sempre aparece quando a mochila já está nas costas.\n\nQuem nunca, né?'],
-['Desligar a câmera na call e descobrir que o microfone estava *ligado*.','O frio na espinha é o mesmo toda vez.\n\nQual foi a sua gafe de call mais marcante?'],
-['“Conforme e-mail anterior” é o jeito educado de dizer: *lê o e-mail*.','O corporativês tem frases que são verdadeiras obras de arte.\n\nQual é a sua expressão favorita?'],
-['Minha agenda: lotada.\nMinha energia: *em manutenção*.','Dezembro chegando e o corpo pedindo um modo avião.\n\nComo está a sua bateria hoje, de 0 a 100?'],
-['Abri a planilha pra conferir um número. Saí com *três abas* novas.','Era só uma conferência. Agora tem gráfico, filtro e até uma aba de resumo.\n\nAlguém mais é assim?'],
-['Planejamento do ano: feito. Agora só falta o ano *colaborar*.','A gente faz a parte da gente, o resto a gente ajusta no caminho.\n\nO seu planejamento já está pronto?'],
-['“Vamos alinhar” é o meu cardio *corporativo*.','Alinhamento de manhã, realinhamento à tarde e um alinhamento final pra fechar.\n\nQuantos alinhamentos você fez hoje?'],
-['Quando a impressora funciona de primeira, eu desconfio de *tudo*.','Alguma coisa está errada. Ninguém tem tanta sorte assim numa terça.\n\nQual equipamento do escritório é o seu maior rival?']
+['Lista de tarefas riscada até o fim: a melhor *sensação* da semana.','Nada como fechar o dia com tudo feito e a cabeça leve. Organização é o meu jeito de cuidar do trabalho e de mim.\n\nVocê é do time da lista no papel ou no celular?'],
+['Quando a planilha fecha de primeira, eu comemoro *em silêncio*.','Pequenas vitórias também merecem ser comemoradas. Elas mostram que o cuidado com os detalhes vale a pena.\n\nQual foi a sua pequena vitória de hoje?'],
+['Aprendi algo novo no trabalho e já quero ensinar pra *todo mundo*.','Conhecimento bom é conhecimento compartilhado. Ensinar também é um jeito de aprender de novo.\n\nO que você aprendeu recentemente e achou incrível?'],
+['Segunda-feira chegou.\nCafé na mão e *meta* na cabeça.','Semana nova, energia renovada. Gosto de começar sabendo qual é a prioridade número um.\n\nQual é a sua meta dessa semana?'],
+['Agenda organizada,\nmente *tranquila*.','Separar uns minutos para planejar o dia muda completamente o meu rendimento.\n\nVocê planeja o dia de manhã ou na noite anterior?'],
+['Quando o cliente sai satisfeito, o meu dia já *valeu*.','Resolver a necessidade de alguém com atenção e clareza é uma das partes que eu mais gosto do meu trabalho.\n\nO que mais te dá satisfação na sua rotina?'],
+['Eu e o meu bloquinho de anotações: *dupla imbatível*.','Anotar ajuda a não esquecer nada, a organizar ideias e a dar retorno no prazo.\n\nVocê também não vive sem as suas anotações?'],
+['Feedback recebido:\nanotado, agradecido e *aplicado*.','Cada feedback é uma chance de melhorar. Prefiro ouvir, refletir e colocar em prática.\n\nComo você costuma lidar com feedback?'],
+['Sexta-feira com a sensação de *dever cumprido*.','Semana encerrada com entregas feitas e aprendizados na bagagem. Agora é descansar pra voltar com tudo.\n\nQual foi a melhor parte da sua semana?'],
+['Trabalho em equipe: quando um ajuda, *todo mundo* chega mais longe.','Ninguém cresce sozinho. Ter gente boa do lado faz toda a diferença no resultado e no dia a dia.\n\nQuem te ajudou a crescer esse ano?'],
+['Meu passatempo favorito: transformar dúvida em *aprendizado*.','Toda pergunta que eu não sei responder vira uma pesquisa, uma conversa ou um curso novo.\n\nQual foi a última coisa que você foi atrás de aprender?'],
+['Café quentinho, prioridades claras e *bora* fazer acontecer.','Rotina simples, foco no que importa e disposição para entregar o melhor.\n\nQual é o seu ritual pra começar bem o dia?']
 ],
 crescimento:[
 ['Quem para de aprender começa a *ficar para trás*.','O mercado muda rápido. Curiosidade virou habilidade profissional.\n\nO que você aprendeu de novo esse mês?'],
 ['Pede feedback. Dói um pouco e faz você *crescer* muito.','Feedback é um atalho: mostra o que você não consegue enxergar sozinho.\n\nQual foi o feedback que mais mudou a sua carreira?'],
 ['Seu networking é feito de gente que lembra *como você trata* os outros.','Contato não é número na lista. É a impressão que você deixa em cada conversa.\n\nQuem marcou a sua trajetória pelo jeito de tratar as pessoas?'],
-['Crescer também é dizer *não* para o que não cabe mais.','Cada sim tem um preço. Escolher bem também é estratégia.\n\nA que você precisa dizer não em 2027?'],
+['Crescer também é escolher bem as *prioridades*.','Quando a gente sabe o que é mais importante, entrega melhor e com mais qualidade.\n\nQual é a sua prioridade profissional para 2027?'],
 ['Conhecimento guardado não rende. *Compartilha.*','Ensinar é a forma mais rápida de aprender de novo. E ainda ajuda quem vem atrás.\n\nO que você poderia ensinar hoje?'],
-['O cargo muda. O que te sustenta é a sua *reputação*.','Empresa, função e título passam. O jeito que você trabalha fica.\n\nPelo que você quer ser lembrado?'],
+['O cargo muda. O que te sustenta é a sua *reputação*.','O jeito que você trabalha, trata as pessoas e cumpre o combinado é o que fica.\n\nPelo que você quer ser lembrado?'],
 ['Errar rápido, ajustar rápido, *evoluir* rápido.','Erro que vira aprendizado não é fracasso, é dado.\n\nQual erro te ensinou mais?'],
 ['Antes de pedir oportunidade, mostra *o que você já faz*.','Visibilidade é parte do trabalho. Quem não mostra, não é lembrado.\n\nO que você fez esse ano que merece ser mostrado?'],
 ['Comparação tira o foco. Referência *dá direção*.','Olhar para quem está à frente pode inspirar ou paralisar. A escolha é sua.\n\nQuem é a sua referência profissional?'],
@@ -689,7 +689,7 @@ async function copy(text){
   catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'Legenda copiada':'Não deu para copiar. Segure o dedo no texto');}
 }
-const SLUG={eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'humor',crescimento:'crescimento',datas:'datas'};
+const SLUG={eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'leveza',crescimento:'crescimento',datas:'datas'};
 const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
 
 /* ---------- miniaturas ---------- */
@@ -709,7 +709,7 @@ const optsOf=(p,fmt)=>({fmt,st:stOf(p),ph:phOf(p),pal:palOf(p),fo:foOf(p)});
 
 /* ---------- Posts ---------- */
 let filtro='tudo',fmt='45';
-const filtros=[['tudo','Tudo'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Humor'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro']];
+const filtros=[['tudo','Tudo'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro']];
 const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
 function lista(){
   if(filtro==='tudo')return POSTS;
