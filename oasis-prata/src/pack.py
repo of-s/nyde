@@ -390,12 +390,12 @@ def teclado(W, H, name, itens):
             mk = Image.new('L', im.size, 0); ImageDraw.Draw(mk).ellipse([0, 0, 2 * R - 1, 2 * R - 1], fill=255); im.putalpha(mk); circ[f] = im
         return circ[f]
     t_key = .35; t_call = .6 + len(press) * t_key + .3; t_show = t_call + 1.6; per = 1.4; t_end = t_show + per * len(itens); n = int((t_end + 2.4) * FPS)
-    photos = [f for f, _ in itens]; band = logo_band(W, H)
+    photos = [c for c, f, _ in itens]; band = logo_band(W, H)
     def frame(k):
         t = k / FPS
         if t >= t_end: return endcard(W, H, t - t_end, dark=True)
         if t >= t_show:
-            i = int((t - t_show) // per); f, nm = itens[i]; u = (t - t_show - i * per) / per
+            i = int((t - t_show) // per); _, f, nm = itens[i]; u = (t - t_show - i * per) / per
             im = shade(framed(f, W, H, t, 1.02 + .04 * u, band)); logo_on(im, W, H)
             lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
             dl.text((W / 2, H * .74 + W * .13), nm, font=corm(int(W * .07), True), fill=(255, 255, 255, int(255 * ease(u / .2))), anchor='mm'); im.paste(lay, (0, 0), lay)
@@ -522,7 +522,7 @@ JOBS = {
  'acelera-claro': lambda: acelera_vivo(1080, 1920, 'reels-acelera-claro', ['f27', 'f02', 'f20', 'f36', 'f09', 'f40', 'f13', 'f38', 'f52', 'f42'], ('osso', 'padrao', 'osso', 'musgo')),
  'grade': lambda: grade(1080, 1920, 'reels-grade', ['f13', 'f20', 'f43', 'f37', 'f04', 'f52', 'f38', 'f27', 'f15']),
  'roleta': lambda: roleta(1080, 1920, 'reels-roleta', ['f37', 'f43', 'f23', 'f33', 'f15', 'f52', 'f18', 'f27', 'f26', 'f28', 'f44', 'f20'], 'f23', 'Bracelete duo'),
- 'teclado': lambda: teclado(1080, 1920, 'reels-teclado', [('f23', 'Bracelete duo'), ('f35', 'Choker ondulada'), ('f43', 'Colar veneziano'), ('f52', 'Coleção Glow'), ('f20', 'Coleção Alura'), ('f32', 'Coleção Aura'), ('f27', 'Dourados')]),
+ 'teclado': lambda: teclado(1080, 1920, 'reels-teclado', [('f23', 'f23', 'Bracelete duo'), ('f35', 'f35', 'Choker ondulada'), ('f41', 'f43', 'Colar veneziano'), ('f52', 'f52', 'Coleção Glow'), ('f17', 'f20', 'Coleção Alura'), ('f32', 'f32', 'Coleção Aura')]),
  'vitrine': lambda: vitrine(1080, 1920, 'reels-vitrine', [('f41', 'Colar veneziano'), ('f36', 'Choker ondulada'), ('f08', 'Coleção Alura'), ('f50', 'Coleção Glow'), ('f42', 'Mix de prata'), ('f10', 'Look branco')]),
  'manifesto': lambda: manifesto(1080, 1920, 'reels-manifesto', ['f20', 'f35', 'f52', 'f32', 'f48']),
  'encerramento': lambda: encerramento(1080, 1920, 'reels-encerramento', 'f27'),
