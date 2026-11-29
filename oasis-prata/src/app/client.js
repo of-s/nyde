@@ -58,7 +58,7 @@ function drawV(){const it=VL[VI];if(!window.claude&&GAL(it.f))getFile(it.f).catc
 /* ---------- editor de texto da arte ---------- */
 let EDW=null;
 function openEd(id,it){
- const o=document.createElement('div');o.className='ed';o.innerHTML=`<div class="edt-top"><button id="edx" aria-label="Fechar">✕</button><span>Toque no texto da arte para mudar</span></div>
+ const o=document.createElement('div');o.className='ed';o.innerHTML=`<div class="edt-top"><button id="edx" aria-label="Fechar">✕</button><span>Toque no texto para mudar · arraste o ✥ para mover · toque na logo e no + para trocar o estilo</span></div>
  <iframe id="edf" title="Editar arte" src="ed/art.html?edit=1&id=${encodeURIComponent(id)}"></iframe>
  <div class="edt-bot"><button class="btn ghost sm" id="edr">Voltar ao original</button><button class="btn" id="eds" disabled>Salvar imagem</button></div>`;
  document.body.appendChild(o);EDW=o;const fr=o.querySelector('#edf'),bs=o.querySelector('#eds');
