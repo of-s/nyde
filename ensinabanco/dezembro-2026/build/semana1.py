@@ -93,9 +93,14 @@ def post2():
 def post3():
     th, T = "neon", 5
     s = []
-    from fotos import cover_photo
-    s.append(cover_photo(th, "Vendas", "Cliente com plano para 2027 é cliente pronto para o **consórcio**",
-                   "Use o clima de planejamento a seu favor.", "consorcio-chave-carro.jpg", 1, T))
+    from fotos import b64
+    css = """.strip{position:absolute;left:0;right:0;top:0;height:690px;background-size:cover;background-position:center}
+    .sfade{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,rgba(6,23,15,.85),rgba(6,23,15,0))}.top{z-index:5}.name{color:#fff}.handle{color:#E6F5EE}
+    .cv{position:absolute;left:90px;right:90px;top:740px;bottom:170px;display:flex;flex-direction:column}
+    .cv h1{font-size:72px}.credit{position:absolute;right:30px;top:650px;font-weight:500;font-size:19px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}"""
+    s.append(page(th, f'<div class="strip" style="background-image:url(data:image/jpeg;base64,{b64("abr-transito.jpg")})"></div><div class="sfade"></div>'
+                  f'<div class="credit">Foto: Rafa Neddermeyer/Agência Brasil</div><div class="cv"><div class="chip">Vendas</div><h1>{kw("Cliente com plano para 2027 é cliente pronto para o **consórcio**", th)}</h1>'
+                  '<div class="sub" style="margin-top:20px">Use o clima de planejamento a seu favor.</div></div>', 1, T, swipe=True, extra_css=css))
     s.append(point(th, "01", "Dezembro é mês de planos", "O cliente já está pensando em **2027**",
                    "Carro novo, reforma, imóvel, viagem. Você só precisa perguntar.", 2, T))
     s.append(point(th, "02", "A pergunta que abre a conversa", "Comece pelo **sonho**, não pela cota",

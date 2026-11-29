@@ -9,11 +9,11 @@ Segunda-feira = motivacional (fixo). Posts às 17h; segundas às 7h.
 | 02/12 Qua · programado 07:30 | Nubank passou o Bradesco (post próprio) | Carrossel | `feed/02-nubank/` |
 | 03/12 Qui · programado 12:30 | Vs: retrospectiva | Estático | `feed/03-vs-retro/` |
 | 03/12 Qui · programado 12:30 | Humor: dezembro vs banco | Estático | `feed/03-vs/` |
-| 04/12 Sex · 17h | Tweet: me empresta um dinheiro? | Tweet | `feed/04-tw-empresta/` |
+| 04/12 Sex · 17h | Tweet: a senha de sempre | Tweet | `feed/04-tw-empresta/` |
 | 05/12 Sáb · 17h | Seguros para 2027 | Carrossel · 5 slides | `feed/05-seguros/` |
 | 07/12 Seg · programado 07:30 | Motivacional da semana | Tweet | `feed/07-seg-07/` |
 | 08/12 Ter · programado 17:00 | Organizar as dívidas | Carrossel · 6 slides | `feed/08-dividas/` |
-| 09/12 Qua · 17h | Tweet: presente de Natal | Tweet | `feed/09-tw-presente/` |
+| 09/12 Qua · 17h | Tweet: pedido de Natal (consórcio) | Tweet | `feed/09-tw-presente/` |
 | 10/12 Qui · 17h | Capitalização com o 13º | Carrossel · 6 slides | `feed/10-cap/` |
 | 11/12 Sex · 17h | Consórcio para 2027 | Carrossel · 5 slides | `feed/11-consorcio/` |
 | 12/12 Sáb · 17h | 13º: investir com segurança | Carrossel · 5 slides | `feed/12-invest13/` |

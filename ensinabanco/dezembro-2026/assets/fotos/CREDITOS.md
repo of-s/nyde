@@ -8,3 +8,4 @@ Fotos da Agência Brasil (licença Creative Commons, reprodução permitida com 
 - abr-dinheiro.jpg · Moeda, real, calculadora · Foto: Marcello Casal Jr/Agência Brasil
 
 Demais fotos: imagens ilustrativas geradas no Canva.
+- abr-transito.jpg · Movimento de automóveis · Foto: Rafa Neddermeyer/Agência Brasil

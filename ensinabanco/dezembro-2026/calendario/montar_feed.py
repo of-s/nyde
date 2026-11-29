@@ -26,8 +26,8 @@ META = {'consorcio': ('Consórcio para 2027', 'Venda', 'Carrossel'), 'vs': ('Hum
         'seg-21': ('Motivacional da semana', 'Motivacional', 'Tweet'), 'seg-28': ('Motivacional da semana', 'Motivacional', 'Tweet'),
         'tw-invest': ('Tweet: investimento sem risco', 'Humor', 'Tweet'), 'tw-amigo': ('Tweet: amigo secreto', 'Humor', 'Tweet'),
         'tw-ferias': ('Tweet: férias de janeiro', 'Humor', 'Tweet'), 'tw-meta': ('Motivacional da virada', 'Motivacional', 'Tweet'),
-        'tw-empresta': ('Tweet: me empresta um dinheiro?', 'Humor', 'Tweet'), 'tw-tiraram': ('Tweet: o banco tirou dinheiro', 'Humor', 'Tweet'),
-        'tw-presente': ('Tweet: presente de Natal', 'Humor', 'Tweet'), 'nubank': ('Nubank passou o Bradesco (post próprio)', 'Manchete', 'Carrossel'),
+        'tw-empresta': ('Tweet: a senha de sempre', 'Humor', 'Tweet'), 'tw-tiraram': ('Tweet: o banco tirou dinheiro', 'Humor', 'Tweet'),
+        'tw-presente': ('Tweet: pedido de Natal (consórcio)', 'Humor', 'Tweet'), 'nubank': ('Nubank passou o Bradesco (post próprio)', 'Manchete', 'Carrossel'),
         'vs-retro': ('Vs: retrospectiva', 'Humor', 'Estático'), 'vs-contagem': ('Vs: faltam 10 dias', 'Humor', 'Estático'), 'mot-14': ('Motivacional da semana', 'Motivacional', 'Tweet')}
 # ---- legendas existentes
 caps = {}
@@ -65,7 +65,7 @@ TAGS = {'vs-retro': ['#Humor', '#Retrospectiva2026'], 'vs-contagem': ['#Humor', 
         'seg-28': ['#Motivacao', '#Retrospectiva2026'], 'prepare': ['#Planejamento2027', '#Carreira'], 'tw-meta': ['#Motivacao', '#AnoNovo'],
         'reveillon': ['#FelizAnoNovo', '#Meta2027']}
 HUMOR_GEN = "Quem trabalha em banco ou cooperativa já viveu isso. 😂\nComenta \"eu\" se já passou por essa e marca o colega."
-FIX = [('"dezembro no banco"', '"dezembro na agência"'), ('2026 no universo bancário', '2026 em bancos e cooperativas'),
+FIX = [('e é ideal pra quem planeja.', 'e é ideal pra quem planeja.\n\nFoto da capa: Rafa Neddermeyer/Agência Brasil.'), ('"dezembro no banco"', '"dezembro na agência"'), ('2026 no universo bancário', '2026 em bancos e cooperativas'),
        ('Quando o bancário entra no amigo secreto', 'Quando quem trabalha em banco ou cooperativa entra no amigo secreto'),
        ('Sua rotina de gerente mais leve. 💚', 'Sua rotina de gerente, no banco ou na cooperativa, mais leve. 💚'),
        ('E a Central da Ensina Banco foi feita para isso:', 'E a Central da Ensina Banco foi feita para isso, pra quem atende em banco ou cooperativa:'),
