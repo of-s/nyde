@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Caveat:wght@500&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,wght@0,400;1,400&family=Playfair+Display:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Special+Elite&display=swap">
 <style>
 /* Layout: app de celular com 5 abas fixas embaixo; banners desenhados em canvas na paleta café, caramelo, areia, creme e branco */
 :root{
@@ -127,6 +127,10 @@ h2{font-size:30px}
 .estilos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .estilos::-webkit-scrollbar{display:none}
 .estilos .pill{padding:6px 12px;font-size:12px}
+.cores{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cores::-webkit-scrollbar{display:none}
+.sw{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--branco);box-shadow:0 0 0 1px var(--linha);padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--cafe)}
 .fotos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .fotos::-webkit-scrollbar{display:none}
 .fotos .ft{flex:none;width:44px;height:55px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:var(--areia)}
@@ -152,13 +156,13 @@ h2{font-size:30px}
   <div class="hero">
     <span class="rot">LinkedIn · marrom e branco</span>
     <h1 style="margin-top:10px">Seu <i>estúdio</i> de posts</h1>
-    <p class="lead">Frases com foto real de fundo, do jeito que a gente posta no dia a dia, mais motivação, humor e crescimento. Toque em qualquer banner para trocar o estilo, a foto e salvar.</p>
+    <p class="lead">Frases com foto real de fundo, do jeito que a gente posta no dia a dia, mais motivação, humor e crescimento. Toque em qualquer banner para trocar o estilo, a cor, a fonte e a foto, e salvar.</p>
   </div>
   <span class="rot">Post de hoje</span>
   <button class="hoje" id="hoje" type="button"></button>
   <div class="grade">
     <a class="btn" href="#agenda"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span><span class="tt">Agenda</span><span class="ds">Seg, qua e sex até janeiro, com legenda</span></a>
-    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">54 banners, 16 com foto real</span></a>
+    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">54 banners, 7 cores e 6 fontes</span></a>
     <a class="btn" href="#capas"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="7" cy="14.5" r="2.2"/></svg></span><span class="tt">Capas</span><span class="ds">Banner do topo do perfil</span></a>
     <a class="btn" href="#criar"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="tt">Criar</span><span class="ds">Escreva a sua frase e gere o banner</span></a>
   </div>
@@ -203,6 +207,10 @@ sem pressa, mas sem *parar*.</textarea></label>
       <label for="fCat">Tema<select id="fCat"><option value="organico">Com foto</option><option value="motivacao">Motivação</option><option value="humor">Humor</option><option value="crescimento">Crescimento</option></select></label>
       <label for="fEst">Estilo<select id="fEst"></select></label>
     </div>
+    <div class="row2">
+      <label for="fPal">Cor<select id="fPal"></select></label>
+      <label for="fFo">Fonte<select id="fFo"></select></label>
+    </div>
     <label for="fFoto">Foto de fundo (nos estilos Foto, Papel, À mão e Revista)<select id="fFoto"></select></label>
     <div class="row2">
       <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Guimarães"></label>
@@ -234,6 +242,8 @@ sem pressa, mas sem *parar*.</textarea></label>
   <div class="panel">
     <span class="ct" id="fsCat"></span>
     <div class="estilos" id="fsEst"></div>
+    <div class="cores" id="fsCor"></div>
+    <div class="estilos" id="fsFon"></div>
     <div class="fotos" id="fsFoto"></div>
     <div class="cap" id="fsCap"></div>
     <button class="mais" type="button" id="fsMais">+ Ver legenda completa</button>
@@ -249,7 +259,27 @@ sem pressa, mas sem *parar*.</textarea></label>
 <script>
 (function(){
 "use strict";
-const C={cafe:'#3A2A21',cafe2:'#4A3529',marrom:'#6E4B37',caramelo:'#B07D5B',ouro:'#C29A6B',areia:'#E6D6C6',creme:'#F6F0E8',branco:'#FFFFFF',mute:'#8C7B6E',linha:'#E3D6C8'};
+const BASE={cafe:'#3A2A21',cafe2:'#4A3529',marrom:'#6E4B37',caramelo:'#B07D5B',ouro:'#C29A6B',areia:'#E6D6C6',creme:'#F6F0E8',branco:'#FFFFFF',mute:'#8C7B6E',linha:'#E3D6C8'};
+let C=BASE;
+const PALS={
+  marrom:{nome:'Café'},
+  terracota:{nome:'Terracota',cafe:'#4A2318',marrom:'#A4492F',caramelo:'#C8623F',ouro:'#E7A27C',areia:'#EBC9B5',creme:'#F8EDE6',mute:'#93705F',linha:'#EBD5C8'},
+  salvia:{nome:'Sálvia',cafe:'#2F3A2E',marrom:'#5F7257',caramelo:'#6F8A60',ouro:'#C9D6AE',areia:'#D9DFCC',creme:'#F2F2EA',mute:'#77806F',linha:'#DCE0D2'},
+  oceano:{nome:'Oceano',cafe:'#1F3440',marrom:'#3E6375',caramelo:'#4F8299',ouro:'#A9CBD8',areia:'#D3E0E4',creme:'#F1F5F5',mute:'#6E8792',linha:'#D6E2E6'},
+  rose:{nome:'Rosé',cafe:'#4A2B30',marrom:'#9C5C63',caramelo:'#B5666E',ouro:'#EDB9B5',areia:'#EED5D2',creme:'#FAF1EF',mute:'#94767A',linha:'#EEDAD7'},
+  mostarda:{nome:'Mostarda',cafe:'#3B3220',marrom:'#8A6A20',caramelo:'#B88A1E',ouro:'#E6C36A',areia:'#EADDB8',creme:'#FAF5E6',mute:'#8D8263',linha:'#ECE2C6'},
+  grafite:{nome:'Grafite',cafe:'#232325',marrom:'#55555A',caramelo:'#8C7A66',ouro:'#CDBFAE',areia:'#DDDBD6',creme:'#F5F4F1',mute:'#7E7D7A',linha:'#E2E0DB'}
+};
+const FONTS={
+  classica:{nome:'Clássica',css:'"Cormorant Garamond"',reg:'500 {s}px "Cormorant Garamond", Georgia, serif',it:'italic 500 {s}px "Cormorant Garamond", Georgia, serif',k:1},
+  editorial:{nome:'Editorial',css:'"Playfair Display"',reg:'500 {s}px "Playfair Display", Georgia, serif',it:'italic 500 {s}px "Playfair Display", Georgia, serif',k:.84},
+  forte:{nome:'Forte',css:'"DM Serif Display"',reg:'400 {s}px "DM Serif Display", Georgia, serif',it:'italic 400 {s}px "DM Serif Display", Georgia, serif',k:.88},
+  moderna:{nome:'Moderna',css:'Fraunces',reg:'400 {s}px Fraunces, Georgia, serif',it:'italic 400 {s}px Fraunces, Georgia, serif',k:.84},
+  elegante:{nome:'Elegante',css:'"Bodoni Moda"',reg:'500 {s}px "Bodoni Moda", Georgia, serif',it:'italic 500 {s}px "Bodoni Moda", Georgia, serif',k:.84},
+  limpa:{nome:'Limpa',css:'Jost',reg:'400 {s}px Jost, "Helvetica Neue", Arial, sans-serif',it:'italic 500 {s}px "Cormorant Garamond", Georgia, serif',k:.88,itk:1.18}
+};
+let F=FONTS.classica;
+
 
 const CATS={
   organico:{nome:'Com foto',rot:'',tags:'#Carreira #DesenvolvimentoPessoal #Constancia #Motivacao #LinkedInBrasil'},
@@ -342,8 +372,14 @@ datas:[
 
 const STY={organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
 const POSTS=[];
+const DEF_PAL={organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
+  crescimento:['oceano','marrom','salvia','terracota','grafite','marrom'],datas:['marrom','terracota']};
+const DEF_FO={organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
+  humor:['limpa','moderna','forte'],crescimento:['editorial','limpa','elegante','forte','classica'],datas:['elegante','classica']};
 Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
-  POSTS.push({id:cat[0]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(POSTS.length*7)%FOTOS.length].k,n:i+1});
+  const k=POSTS.length;
+  POSTS.push({id:cat[0]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(k*7)%FOTOS.length].k,n:i+1,
+    pal:DEF_PAL[cat][i%DEF_PAL[cat].length],fo:DEF_FO[cat][i%DEF_FO[cat].length]});
 }));
 const byId=Object.fromEntries(POSTS.map(p=>[p.id,p]));
 const fullCap=p=>p.t.replace(/\*/g,'').replace(/\n/g,' ')+'\n\n'+p.cap+'\n\n'+CATS[p.cat].tags;
@@ -369,8 +405,9 @@ function tokens(text){
 function fontFor(fam,it,s){
   if(fam==='type') return `400 ${s}px "Special Elite", "Courier New", monospace`;
   if(fam==='hand') return `500 ${s}px Caveat, "Segoe Print", cursive`;
-  if(it) return `italic 500 ${Math.round(s*(fam==='sans'?1.16:1))}px "Cormorant Garamond", Georgia, serif`;
-  return fam==='sans'?`300 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`:`500 ${s}px "Cormorant Garamond", Georgia, serif`;
+  const sz=Math.round(s*F.k);
+  if(it) return F.it.replace('{s}',Math.round(sz*(F.itk||1)*(fam==='sans'?1.16/F.k:1)));
+  return fam==='sans'?`300 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`:F.reg.replace('{s}',sz);
 }
 function wordW(ctx,w,fam,s){let t=0;for(const r of w){ctx.font=fontFor(fam,r.it,s);t+=ctx.measureText(r.s).width;}return t;}
 function rich(ctx,text,box,o){
@@ -482,6 +519,7 @@ function drawFotoStyle(ctx,p,st,W,H){
   }
 }
 function drawPost(ctx,p,st,W,H){
+  C=Object.assign({},BASE,PALS[p.pal]||{});F=FONTS[p.fo]||FONTS.classica;
   if(FOTO_ST.includes(st))return drawFotoStyle(ctx,p,st,W,H);
   const m=Math.round(W*0.088), rot=CATS[p.cat].rot;
   const textBoxH=H-2*m;
@@ -554,6 +592,7 @@ const COVERS=[
  {id:'c4',nome:'Linhas',t:'Um passo de cada vez, *todo dia*.'}
 ];
 function drawCover(ctx,c,W,H){
+  C=BASE;F=FONTS.classica;
   const xr=W-110, xL=W*0.44;
   ctx.textAlign='left';
   const name=()=>cfg.nome, role=()=>cfg.cargo.toUpperCase();
@@ -593,7 +632,7 @@ function makeCanvas(kind,item,opt,scale){
   if(kind==='cover'){W=1584;H=396;}else{W=1080;H=opt.fmt==='11'?1080:1350;}
   const cv=document.createElement('canvas');cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
   const ctx=cv.getContext('2d');ctx.scale(scale,scale);
-  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,Object.assign({},item,{ph:opt.ph||item.ph}),opt.st||item.st,W,H);
+  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,Object.assign({},item,{ph:opt.ph||item.ph,pal:opt.pal||item.pal,fo:opt.fo||item.fo}),opt.st||item.st,W,H);
   return cv;
 }
 
@@ -626,14 +665,17 @@ const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(
 /* ---------- miniaturas ---------- */
 const thumbCache=new Map();
 function thumb(p,fmt,st){
-  const k=[p.id,fmt,st,phOf(p),ver].join('|');
-  if(!thumbCache.has(k))thumbCache.set(k,makeCanvas('post',p,{fmt,st,ph:phOf(p)},0.3));
+  const k=[p.id,fmt,st,phOf(p),palOf(p),foOf(p),ver].join('|');
+  if(!thumbCache.has(k))thumbCache.set(k,makeCanvas('post',p,Object.assign(optsOf(p,fmt),{st}),0.3));
   const src=thumbCache.get(k),cv=document.createElement('canvas');cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);return cv;
 }
 const styleOf={};
 const stOf=p=>styleOf[p.id]||p.st;
 const photoOf={};
 const phOf=p=>photoOf[p.id]||p.ph;
+const palOfM={},foOfM={};
+const palOf=p=>palOfM[p.id]||p.pal;const foOf=p=>foOfM[p.id]||p.fo;
+const optsOf=(p,fmt)=>({fmt,st:stOf(p),ph:phOf(p),pal:palOf(p),fo:foOf(p)});
 
 /* ---------- Posts ---------- */
 let filtro='tudo',fmt='45';
@@ -677,7 +719,7 @@ document.getElementById('salvarTodos').addEventListener('click',async()=>{
   const L=lista();
   for(let i=0;i<L.length;i++){
     toast(`Salvando ${i+1} de ${L.length}…`);
-    const ok=await saveCanvas(makeCanvas('post',L[i],{fmt,st:stOf(L[i]),ph:phOf(L[i])},1),fname(L[i],fmt,stOf(L[i])));
+    const ok=await saveCanvas(makeCanvas('post',L[i],optsOf(L[i],fmt),1),fname(L[i],fmt,stOf(L[i])));
     if(!ok){toast(`Parou no ${i+1} de ${L.length}`);return;}
   }
   toast('Todos salvos!');
@@ -754,7 +796,7 @@ function drawFs(){
   const it=fs.list[fs.i];$('fsCnt').textContent=(fs.i+1)+' de '+fs.list.length;
   $('stage').classList.remove('zoom');
   const isCover=fs.kind==='cover';
-  const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,{fmt:fs.fmt,st:stOf(it),ph:phOf(it)},1);
+  const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,optsOf(it,fs.fmt),1);
   $('fsImg').src=cv.toDataURL('image/jpeg',.9);$('fsImg').alt=isCover?'Capa '+it.nome:it.t.replace(/\*/g,'');
   fs.cv=cv;
   $('fsFmt').hidden=isCover;$('fsCopiar').hidden=isCover;$('fsMais').hidden=isCover;
@@ -766,6 +808,15 @@ function drawFs(){
     const b=document.createElement('button');b.type='button';b.className='pill'+(stOf(it)===k?' on':'');b.textContent=ESTILOS[k];
     b.addEventListener('click',()=>{styleOf[it.id]=k;drawFs();refreshLists();});est.appendChild(b);
   });
+  const co=$('fsCor');co.innerHTML='';co.hidden=isCover;
+  if(!isCover)Object.keys(PALS).forEach(k=>{const P=Object.assign({},BASE,PALS[k]);
+    const b=document.createElement('button');b.type='button';b.className='sw'+(palOf(it)===k?' on':'');b.title=PALS[k].nome;b.setAttribute('aria-label','Cor '+PALS[k].nome);
+    b.style.background=`linear-gradient(135deg,${P.cafe} 0 45%,${P.caramelo} 45% 70%,${P.creme} 70%)`;
+    b.addEventListener('click',()=>{palOfM[it.id]=k;drawFs();refreshLists();});co.appendChild(b);});
+  const fn=$('fsFon');fn.innerHTML='';fn.hidden=isCover||['nota','escrito'].includes(stOf(it));
+  if(!fn.hidden)Object.keys(FONTS).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='pill'+(foOf(it)===k?' on':'');b.textContent=FONTS[k].nome;b.style.fontFamily=FONTS[k].css+',serif';
+    b.addEventListener('click',()=>{foOfM[it.id]=k;drawFs();refreshLists();});fn.appendChild(b);});
   const fo=$('fsFoto');fo.innerHTML='';fo.hidden=isCover||!FOTO_ST.includes(stOf(it));
   if(!fo.hidden)FOTOS.forEach(f=>{
     const b=document.createElement('button');b.type='button';b.className='ft'+(phOf(it)===f.k?' on':'');b.setAttribute('aria-label','Foto '+f.k.slice(1));
@@ -799,13 +850,15 @@ document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Esc
 let fmtC='45';
 const fEst=$('fEst');Object.keys(ESTILOS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=ESTILOS[k];fEst.appendChild(o);});
 FOTOS.forEach((f,i)=>{const o=document.createElement('option');o.value=f.k;o.textContent='Foto '+(i+1)+(f.tone==='escuro'?' (escura)':' (clara)');$('fFoto').appendChild(o);});
+Object.keys(PALS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=PALS[k].nome;$('fPal').appendChild(o);});
+Object.keys(FONTS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=FONTS[k].nome;$('fFo').appendChild(o);});
 $('fNome').value=cfg.nome;$('fCargo').value=cfg.cargo;
-function custom(){return {id:'x',cat:$('fCat').value,t:$('fFrase').value.trim()||'Escreva a sua *frase*',n:1,st:fEst.value,ph:$('fFoto').value};}
+function custom(){return {id:'x',cat:$('fCat').value,t:$('fFrase').value.trim()||'Escreva a sua *frase*',n:1,st:fEst.value,ph:$('fFoto').value,pal:$('fPal').value,fo:$('fFo').value};}
 function drawPrev(){
   const p=custom(),cv=$('prev');const H=fmtC==='11'?1080:1350;cv.width=1080;cv.height=H;
   drawPost(cv.getContext('2d'),p,p.st,1080,H);
 }
-['fFrase','fCat','fEst','fFoto'].forEach(id=>$(id).addEventListener('input',drawPrev));
+['fFrase','fCat','fEst','fFoto','fPal','fFo'].forEach(id=>$(id).addEventListener('input',drawPrev));
 let cfgT;
 ['fNome','fCargo'].forEach(id=>$(id).addEventListener('input',()=>{
   cfg.nome=$('fNome').value.trim()||'Seu nome';cfg.cargo=$('fCargo').value.trim();store.set('nome',cfg.nome);store.set('cargo',cfg.cargo);
@@ -829,7 +882,7 @@ async function boot(){
   try{
     await Promise.race([Promise.all([
       document.fonts.load('500 40px "Cormorant Garamond"'),document.fonts.load('italic 500 40px "Cormorant Garamond"'),
-      document.fonts.load('300 40px Jost'),document.fonts.load('500 40px Caveat'),document.fonts.load('400 40px "Special Elite"'),loadFotos(),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]),
+      document.fonts.load('300 40px Jost'),document.fonts.load('500 40px Caveat'),document.fonts.load('500 40px "Playfair Display"'),document.fonts.load('italic 500 40px "Playfair Display"'),document.fonts.load('400 40px "DM Serif Display"'),document.fonts.load('italic 400 40px "DM Serif Display"'),document.fonts.load('400 40px Fraunces'),document.fonts.load('italic 400 40px Fraunces'),document.fonts.load('500 40px "Bodoni Moda"'),document.fonts.load('italic 500 40px "Bodoni Moda"'),document.fonts.load('400 40px "Special Elite"'),loadFotos(),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]),
       new Promise(r=>setTimeout(r,6000))]);
   }catch(e){}
   renderFiltros();refreshLists();renderCapas();drawPrev();route();
