@@ -90,8 +90,8 @@ for(const sc of scenes){if(only&&sc.name!==only)continue;const p=await b.newPage
  fs.writeFileSync('out/_a.html',`<html><head>${fontCss}<style>${BASE}body{width:${sc.w}px;height:${sc.h}px;position:relative;overflow:hidden}</style></head><body>${sc.html}${sc.noGrain?"":grain(.05)}<script>${LOGOJS}${sc.js};render(0)</script></body></html>`);
  await p.goto('file://'+path.resolve('out/_a.html'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
  const out=`${outDir}/nathalia-matos-${sc.name}.mp4`;
- const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','medium','-movflags','+faststart',out]);
- const N=sc.dur*FPS;for(let i=0;i<N;i++){await p.evaluate(t=>render(t),i/FPS);const buf=await p.screenshot({type:'jpeg',quality:94});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r))}
+ const HQ=process.env.HQ==='1';const ff=spawn('ffmpeg',HQ?['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','png','-i','-','-vf','noise=alls=3:allf=t,format=yuv420p','-c:v','libx264','-preset','slow','-crf','12','-profile:v','high','-level','4.2','-x264-params','aq-mode=3:deblock=-1,-1','-maxrate','16M','-bufsize','24M','-movflags','+faststart',out]:['-y','-loglevel','error','-f','image2pipe','-framerate',String(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-preset','medium','-movflags','+faststart',out]);
+ const N=sc.dur*FPS;for(let i=0;i<N;i++){await p.evaluate(t=>render(t),i/FPS);const buf=await p.screenshot(process.env.HQ==='1'?{type:'png'}:{type:'jpeg',quality:94});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r))}
  ff.stdin.end();await new Promise(r=>ff.on('close',r));
  await p.evaluate(t=>render(t),sc.dur-0.01);await p.screenshot({path:`${outDir}/_poster_${sc.name}.jpg`,type:'jpeg',quality:88});
  console.log(sc.name,'ok');await p.close()}
