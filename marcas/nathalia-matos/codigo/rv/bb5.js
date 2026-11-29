@@ -1,0 +1,9 @@
+const {F,L,OSSO,INK,SB,head,badge}=require('./bbcommon.js');
+const A=[['logo-principal-premium.svg','#fff'],['logo-principal-para-fundo-escuro.svg',INK],['monograma-premium.svg','#ECECEE'],['assinatura-dourado.svg',INK]];
+const B=[['logo-horizontal-premium.svg','#fff'],['monograma-grafite.svg',SB],['logo-redonda-grafite.svg',OSSO],['selo-dourado-no-grafite.svg','#2E2E31']];
+const cell=(i,[f,bg],s)=>`<div class="c${s}" data-i="${i}" style="position:absolute;inset:0;background:${bg};display:flex;align-items:center;justify-content:center;backface-visibility:hidden"><img src="${L(f)}" style="max-width:${f.includes('horizontal')?86:f.includes('assinatura')?82:70}%;max-height:70%"></div>`;
+module.exports={W:1080,H:1350,dur:6.5,outro:99,ev:[['tick',.3],['tick',.45],['tick',.6],['tick',.75],['whoosh',2.6],['tick',2.8],['tick',3],['tick',3.2],['tick',3.4],['chime',3.6]],
+html:`<div style="position:absolute;inset:0;background:${OSSO}"></div>${head(5)}<div style="position:absolute;left:64px;right:64px;top:140px;font:400 54px 'Cormorant Garamond';color:${INK}">Uma marca, <i style="color:#B39250">várias versões</i></div>
+${[0,1,2,3].map(i=>`<div id="g${i}" style="position:absolute;left:${64+(i%2)*482}px;top:${250+Math.floor(i/2)*482}px;width:470px;height:470px;perspective:1600px"><div id="f${i}" style="position:absolute;inset:0;transform-style:preserve-3d">${cell(i,A[i],'a')}<div style="position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden">${cell(i,B[i],'b')}</div></div></div>`).join('')}${badge(false)}`,
+js:`const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function R(t){for(let i=0;i<4;i++){const g=document.getElementById('g'+i);const a=cl((t-.3-i*.15)/.35);g.style.opacity=a;g.style.transform='translateY('+(30*(1-a))+'px)';const r=ease(cl((t-2.8-i*.2)/.6));document.getElementById('f'+i).style.transform='rotateY('+(r*180)+'deg)'}}`};

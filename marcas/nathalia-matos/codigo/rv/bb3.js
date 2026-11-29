@@ -1,0 +1,7 @@
+const {F,L,head,badge}=require('./bbcommon.js');
+module.exports={W:1080,H:1350,dur:6,outro:99,ev:[['whoosh',.3],['pop',1.5],['chime',1.7]],
+html:`<div id="pt" style="position:absolute;left:-400px;top:-400px;width:1880px;height:2150px;background:url('${L('padrao-monograma-escuro.svg')}');background-size:520px;background-color:#232325"></div><div style="position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,rgba(24,24,26,.0),rgba(24,24,26,.55))"></div><div style="position:absolute;left:0;right:0;top:0;height:160px;background:linear-gradient(180deg,rgba(24,24,26,.95),transparent)"></div>${head(3,true)}
+<div id="cd" style="position:absolute;left:290px;top:425px;width:500px;height:500px;border-radius:50%;box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden"><img src="${L('logo-redonda-osso.svg')}" style="width:100%;height:100%"></div>
+<div id="tx" class="lbl" style="position:absolute;left:0;right:0;top:990px;text-align:center;font-size:18px;color:#E4E4E7;z-index:5">Padrão de monogramas · logo redonda</div>${badge(true)}`,
+js:`const cl=x=>Math.max(0,Math.min(1,x)),back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},ease=x=>1-Math.pow(1-cl(x),3);
+function R(t){document.getElementById('pt').style.transform='translate('+(-t*26)+'px,'+(-t*18)+'px)';const b=back((t-1.3)/.6);const cd=document.getElementById('cd');cd.style.transform='scale('+b+') rotate('+((1-cl((t-1.3)/.6))*-25)+'deg)';cd.style.opacity=cl((t-1.3)/.15);document.getElementById('tx').style.opacity=ease((t-2.3)/.6)}`};
