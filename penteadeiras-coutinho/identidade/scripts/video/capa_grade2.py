@@ -2,8 +2,11 @@
 import os, glob, random, wave, numpy as np, subprocess
 from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(f"{H}/../../.."); FON = os.path.abspath(f"{H}/../fonts"); MAR = f"{R}/marca"
-OUT = f"{R}/videos/capa-grade"; FR = f"{OUT}/frames"; os.makedirs(FR, exist_ok=True)
-W, Hh, C, FPS = 1080, 1350, 270, 30; P = "penteadeiras-coutinho"
+OUT = f"{R}/videos/capa-grade"; FR = f"{OUT}/frames" + ("-story" if "story" in __import__("sys").argv else ""); os.makedirs(FR, exist_ok=True)
+import sys
+STORY = "story" in sys.argv
+W, Hh, C, FPS = (1080, 1920, 270, 30) if STORY else (1080, 1350, 270, 30); P = "penteadeiras-coutinho"
+ROWS = 7 if STORY else 5; OY = (Hh - ROWS * C) // 2
 CAFE, CHOC, CARA, BRONZE, BEGE, CREME, PAPEL = (43,33,24), (89,64,43), (137,97,58), (181,139,86), (216,185,138), (243,232,211), (251,246,238)
 random.seed(11)
 def sq(p, s=C, fy=.45):
@@ -32,7 +35,7 @@ for p in sorted(glob.glob(f"{MAR}/{P}-padrao-*.png")): tiles["marca"].append(sq(
 for c, t in [(CREME, CARA), (BEGE, CHOC), (BRONZE, CREME), (CARA, CREME), (CHOC, BEGE), (CAFE, BRONZE)]: tiles["cor"].append(swatch(c, t))
 allt = tiles["foto"] + tiles["marca"] + tiles["cor"]; kind = ["foto"]*len(tiles["foto"]) + ["marca"]*len(tiles["marca"]) + ["cor"]*len(tiles["cor"])
 print("peças:", {k: len(v) for k, v in tiles.items()})
-cells = [(x, y) for y in range(5) for x in range(4)]
+cells = [(x, y) for y in range(ROWS) for x in range(4)]
 def layout(prev=None):
     """um quadro por célula, sem repetir na tela e sem repetir o que estava na mesma célula"""
     for _ in range(200):
@@ -40,7 +43,7 @@ def layout(prev=None):
         if prev and any(a == b for a, b in zip(pick, prev)): continue
         # equilíbrio: cerca de metade fotos, resto marca e cor
         nf = sum(kind[i] == "foto" for i in pick)
-        if 7 <= nf <= 11 and sum(kind[i] == "cor" for i in pick) <= 3: return pick
+        if len(cells)*.35 <= nf <= len(cells)*.55 and sum(kind[i] == "cor" for i in pick) <= 4: return pick
     return pick
 beats = [0.0]; t = 0.0
 for g in [0.45]*3 + [0.32]*4 + [0.22]*8 + [0.15]*10 + [0.32] + [0.38]*4: t += g; beats.append(round(t, 3))
@@ -51,7 +54,7 @@ N = int(END * FPS)
 for f in range(N):
     tt = f / FPS; b = max(i for i, x in enumerate(beats) if x <= tt + 1e-6)
     im = Image.new("RGB", (W, Hh), PAPEL)
-    for ci, (cx, cy) in enumerate(cells): im.paste(allt[order[b][ci]], (cx*C, cy*C))
+    for ci, (cx, cy) in enumerate(cells): im.paste(allt[order[b][ci]], (cx*C, OY + cy*C))
     im.save(f"{FR}/{f:04d}.png")
 sr = 44100; audio = np.zeros(int(END * sr) + sr)
 def tchum(t0, amp):
@@ -69,5 +72,5 @@ fade = int(.4 * sr); audio[-fade:] *= np.linspace(1, 0, fade)
 with wave.open(f"{OUT}/som.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((audio * 32767).astype("<i2").tobytes())
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", f"{FR}/%04d.png", "-i", f"{OUT}/som.wav",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
-                f"{OUT}/penteadeiras-coutinho-capa-grade.mp4"], check=True)
+                f"{OUT}/penteadeiras-coutinho-capa-grade" + ("-story" if STORY else "") + ".mp4"], check=True)
 print("ok", N, "frames", END, "s,", len(beats), "trocas")
