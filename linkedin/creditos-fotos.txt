@@ -18,3 +18,6 @@ Foto 15 (fotos/p15.jpg): https://www.pexels.com/photo/15800092/
 Foto 16 (fotos/p16.jpg): https://www.pexels.com/photo/26647836/
 Foto 17 (fotos/p17.jpg): https://www.pexels.com/photo/4284574/
 Foto 18 (fotos/p18.jpg): https://www.pexels.com/photo/8641296/
+Muro de tijolos (fotos/muro.jpg e fotos/muro-sombra.jpg): https://www.pexels.com/photo/31161453/
+
+Fotos eu1, eu2 e eu3: fotos pessoais da Stephany (na eu2 a placa do banco foi apagada).
