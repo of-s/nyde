@@ -8,11 +8,11 @@ def L(n, w): im = Image.open(f"{MAR}/{P}-{n}.png").convert("RGBA"); return im.re
 def shade(photo, box, blur=2, lo=None):
     """mapa de luz da área (0..1), normalizado pelo ponto mais claro"""
     a = np.asarray(photo.crop(box).convert("L").filter(ImageFilter.GaussianBlur(blur)), dtype=np.float32)
-    m = np.percentile(a, 99.5); s = np.clip(a / m, 0, 1.08)
+    m = np.percentile(a, 99.5); s = np.clip(a / m, lo or 0, 1.08)
     return s[..., None]
-def apply(photo, box, design, blur=2, strength=1.0):
+def apply(photo, box, design, blur=2, strength=1.0, lo=None):
     """troca a área por 'design' (RGB do tamanho da caixa) mantendo luz/sombra da foto"""
-    s = shade(photo, box, blur); s = 1 - strength * (1 - s)
+    s = shade(photo, box, blur, lo); s = 1 - strength * (1 - s)
     d = np.asarray(design.convert("RGB"), dtype=np.float32) * s
     photo.paste(Image.fromarray(np.clip(d, 0, 255).astype("uint8")), box[:2])
 def save(im, name, size=(1080, 1350)):
@@ -59,9 +59,9 @@ def card(fn, box):
     w, h = box[2]-box[0], box[3]-box[1]; im = Image.open(f"{R}/papelaria/{P}-{fn}.jpg").convert("RGB")
     k = max(w/im.width, h/im.height); im = im.resize((int(im.width*k)+1, int(im.height*k)+1), Image.LANCZOS)
     x = (im.width-w)//2; y = (im.height-h)//2; return im.crop((x, y, x+w, y+h))
-b1 = (549, 296, 1006, 566); b2 = (653, 483, 1113, 748)
-apply(ph, b1, card("cartao-visita-verso", b1), blur=2)
-apply(ph, b2, card("cartao-visita-frente", b2), blur=2)
+b1 = (545, 292, 1010, 570); b2 = (646, 476, 1120, 755)
+apply(ph, b1, card("cartao-visita-verso", b1), blur=2, lo=.86)
+apply(ph, b2, card("cartao-visita-frente", b2), blur=2, lo=.86)
 save(ph.crop((300, 0, 1400, 1067)), "cartoes-pedra")
 
 # 5 · placa redonda na parede bege com sombra de planta

@@ -16,14 +16,18 @@ def slide(i, body, bg=CREME):
     jobs.append({"html": f"{OUT}/{n}.html", "out": f"{n}.jpg", "w": 1080, "h": 1350})
 def photo(p, pos="center"): return f'<div class="f" style="background:url({U(p)}) {pos}/cover no-repeat"></div>'
 def logo(n, w, bg): return f'<div class="f" style="background:{bg}"><img src="{M(n)}" style="width:{w}px"></div>'
+def cell(n, w, bg): return f'<div style="background:{bg};display:flex;align-items:center;justify-content:center"><img src="{M(n)}" style="width:{w}px"></div>'
+def vgrid(cells):
+    return '<div class="f" style="display:grid;align-items:stretch;justify-content:stretch;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)">' + "".join(cell(*c) for c in cells) + '</div>'
 def pair(a, b, bg=CREME):  # dois posts lado a lado, com bastante margem
     return f'<div class="f" style="gap:36px;background:{bg}"><img class="sh" src="{U(a)}" style="width:440px"><img class="sh" src="{U(b)}" style="width:440px"></div>'
-slide(1, photo(FM("placa-luz-janela")))
+slide(1, photo(FM("fachada-real")))
 VIDS[2] = f"{R}/movimento/{P}-movimento-selo-4x5.mp4"; slide(2, "")
 slide(3, logo("logo-metalica", 600, CREME))
 slide(4, photo(FM("cartao-mao-creme")))
 slide(5, photo(FM("madeira-dourado")))
-slide(6, logo("monograma-metalico-claro", 360, CAFE), CAFE)
+slide(6, vgrid([("logo-metalica", 330, CREME), ("logo-creme", 330, CAFE), ("logo-cafe", 330, BEGE),
+                 ("logo-metalica-clara", 330, CHOC), ("logo-bronze", 330, PAPEL), ("logo-creme", 330, BRONZE)]))
 slide(7, photo(FM("sacola-porta")))
 slide(8, photo(FM("caneca"), "45% 50%"))
 pal = "".join(f'<div style="flex:1;background:{c};display:flex;align-items:flex-end;justify-content:center;padding-bottom:56px;font:400 17px J;letter-spacing:.16em;color:{t}">{c}</div>' for c, t in [(CREME, CARA), (BEGE, CHOC), (BRONZE, CREME), (CHOC, BEGE), (CAFE, BRONZE)])
@@ -32,7 +36,8 @@ slide(10, photo(FM("cartao-mao")))
 slide(11, photo(FM("bloco")))
 slide(12, photo(FM("placa-sombra-planta")))
 slide(13, photo(FM("pote")))
-slide(14, logo("selo-circular-cafe", 560, PAPEL))
+slide(14, vgrid([("selo-circular-cafe", 330, PAPEL), ("monograma-metalico-claro", 240, CAFE), ("logo-redonda-creme", 300, CHOC),
+                  ("selo-circular-creme", 330, CARA), ("monograma-cafe", 220, BEGE), ("logo-redonda-bronze", 300, CREME)]))
 slide(15, photo(FM("ecobag"), "50% 45%"))
 slide(16, photo(FM("cartoes-pedra")))
 slide(17, photo(FM("papel-natal")))
