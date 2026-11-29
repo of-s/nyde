@@ -65,7 +65,7 @@ def cta(i, T, title):
 def tour():
     T = 6
     return [
-        one("Novidade", "Conheça a **Central do Gerente**", "O app do gerente de banco, com as ferramentas do dia a dia num lugar só.", "hub", 1, T),
+        one("Novidade", "Conheça a **Central do Gerente**", "O app de quem atende em banco e cooperativa, com as ferramentas do dia a dia num lugar só.", "hub", 1, T),
         one("Abordagens", "Mensagem pronta de **WhatsApp**", "Por produto e por banco, já com o nome do cliente. É só copiar e enviar.", "ab-msg", 2, T),
         two("Simuladores", "Simule na frente do **cliente**", ("consorcio", "Consórcio"), ("credito", "Crédito e amortização"), 3, T),
         one("Seguro de Vida", "A **proteção ideal** em minutos", "Estudo completo das necessidades da família, pronto para enviar.", "seguro", 4, T,

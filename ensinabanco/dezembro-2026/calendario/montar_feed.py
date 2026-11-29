@@ -45,6 +45,32 @@ CAP.update({'seg-07': caps['post-05-abertura-semana'], 'seg-14': caps['post-10-a
             'seg-28': "Última segunda-feira do ano. 💚\nOlha pra trás: cada cliente atendido, cada meta, cada conversa difícil. 2026 foi construído assim, atendimento por atendimento.\n\nManda pro colega que fez parte desse caminho com você.\n\n#EnsinaBanco #Bancarios #Motivacao #Retrospectiva2026 #GerenteDeRelacionamento",
             'tw-invest': caps['09-investimento-sem-risco'], 'tw-amigo': caps['16-amigo-secreto'], 'tw-ferias': caps['23-ferias-de-janeiro'], 'tw-meta': caps['30-meta-nova'],
             'tw-empresta': gen, 'tw-tiraram': gen, 'tw-presente': gen, 'reel': grab(ce)})
+# ---- posicionamento: bancos E cooperativas; sempre 5 hashtags
+BASE = ['#EnsinaBanco', '#Bancarios', '#Cooperativismo']
+TAGS = {'consorcio': ['#Consorcio', '#VendaConsultiva'], 'tw-invest': ['#Investimentos', '#Humor'], 'vs': ['#FechamentoDeMeta', '#Humor'],
+        'cap': ['#Capitalizacao', '#DecimoTerceiro'], 'seguros': ['#Seguros', '#VendaConsultiva'], 'seg-07': ['#Motivacao', '#FechamentoDeMeta'],
+        'dividas': ['#Renegociacao', '#EducacaoFinanceira'], 'tw-empresta': ['#Humor', '#Dezembro'], 'credito': ['#Credito', '#VendaConsultiva'],
+        'tw-tiraram': ['#Humor', '#Atendimento'], 'invest13': ['#Investimentos', '#DecimoTerceiro'], 'seg-14': ['#Motivacao', '#Atendimento'],
+        'script': ['#Relacionamento', '#Vendas'], 'tw-presente': ['#Humor', '#Natal'], 'comofoi': ['#Planejamento2027', '#Carreira'],
+        'tw-amigo': ['#AmigoSecreto', '#Humor'], 'comece': ['#Planejamento2027', '#VendaConsultiva'], 'seg-21': ['#Motivacao', '#FechamentoDeMeta'],
+        'negociacao': ['#Negociacao', '#Vendas'], 'tw-ferias': ['#FeriasDeJaneiro', '#Humor'], 'reel': ['#CentralDoGerente', '#Atendimento'],
+        'vespera': ['#Natal', '#VesperaDeNatal'], 'natal': ['#FelizNatal', '#Natal2026'], 'retro': ['#Retrospectiva2026', '#MercadoFinanceiro'],
+        'seg-28': ['#Motivacao', '#Retrospectiva2026'], 'prepare': ['#Planejamento2027', '#Carreira'], 'tw-meta': ['#Meta2027', '#AnoNovo'],
+        'reveillon': ['#FelizAnoNovo', '#Meta2027']}
+HUMOR_GEN = "Quem trabalha em banco ou cooperativa já viveu isso. 😂\nComenta \"eu\" se já passou por essa e marca o colega."
+FIX = [('"dezembro no banco"', '"dezembro na agência"'), ('2026 no universo bancário', '2026 em bancos e cooperativas'),
+       ('Quando o bancário entra no amigo secreto', 'Quando quem trabalha em banco ou cooperativa entra no amigo secreto'),
+       ('Sua rotina de gerente mais leve. 💚', 'Sua rotina de gerente, no banco ou na cooperativa, mais leve. 💚'),
+       ('E a Central da Ensina Banco foi feita para isso:', 'E a Central da Ensina Banco foi feita para isso, pra quem atende em banco ou cooperativa:'),
+       ('Todo dezembro ele aparece.', 'Todo dezembro ele aparece, no banco e na cooperativa.')]
+for k in list(CAP):
+    t = CAP[k]
+    if k in ('tw-empresta', 'tw-tiraram', 'tw-presente'): t = HUMOR_GEN
+    for a, b in FIX: t = t.replace(a, b)
+    lines = [l for l in t.rstrip().split('\n') if not l.strip().startswith('#')]
+    while lines and not lines[-1].strip(): lines.pop()
+    CAP[k] = '\n'.join(lines) + '\n\n' + ' '.join(BASE + TAGS[k])
+    assert len((BASE + TAGS[k])) == 5
 # ---- arquivos
 out = []; md = ['# Ensina Banco · Calendário de dezembro/2026', '', 'Segunda-feira = motivacional (fixo). Posts às 17h; segundas às 7h.', '',
                 '| Data | Post | Formato | Pasta |', '|---|---|---|---|']

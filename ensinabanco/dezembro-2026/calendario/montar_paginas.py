@@ -63,6 +63,22 @@ for root, mode in PAGES:
     central = re.sub(r'<section class="post" id="post-central-animado".*?</section>\n', '', central, flags=re.S)
     i_rv = s.index('<section class="post" id="post-reserva-versus"'); j_rv = s.index('</section>', i_rv) + len('</section>\n')
     versus = s[i_rv:j_rv]
+    # Central: artes e legendas atualizadas
+    C = B.parent / 'central'
+    for k in ('carrossel-tour', 'carrossel-abordagens'):
+        (R / 'img' / k).mkdir(exist_ok=True)
+        for f in (C / 'carrosseis' / k).glob('slide-*.png'): shutil.copy(f, R / 'img' / k / f.name)
+    for f in ('reels-tour.mp4', 'reels-abordagens.mp4', 'reels-tour-capa.png', 'reels-abordagens-capa.png'): shutil.copy(C / 'reels' / f, R / 'img/central' / f)
+    for k, f in (('reserva-versus', 'versus'), ('reserva-tweets', 'tweets')):
+        for x in (B / 'reserva' / f).glob('*.png'): shutil.copy(x, R / 'img' / k / x.name)
+    def grabc(b):
+        leg = re.search(r'\*\*Legenda\*\*\n(.*?)\n\n\*\*CTA:\*\*', b, re.S); cta = re.search(r'\*\*CTA:\*\*\s*(.*)', b); tg = re.search(r'\*\*Hashtags:\*\*\s*(.*)', b)
+        return f"{leg.group(1).strip()}\n\n{cta.group(1).strip()}\n\n{tg.group(1).strip()}"
+    cb = (C / 'LEGENDAS.md').read_text().split('\n## ')[1:]
+    central = re.sub(r'(<pre id="cap-central-tour">).*?(</pre>)', lambda m: m.group(1) + html.escape(grabc(cb[0])) + m.group(2), central, flags=re.S)
+    central = re.sub(r'(<pre id="cap-central-abordagens">).*?(</pre>)', lambda m: m.group(1) + html.escape(grabc(cb[1])) + m.group(2), central, flags=re.S)
+    rv = (B / 'reserva/LEGENDAS.md').read_text().split('\n## ')[1].split('\n', 1)[1].strip()
+    versus = re.sub(r'(<pre id="cap-reserva-versus">).*?(</pre>)', lambda m: m.group(1) + html.escape(rv) + m.group(2), versus, flags=re.S)
     rest = [('tw-horoscopo', 'Horóscopo'), ('tw-13-de-paciencia', '13º de paciência')]
     figs = ''.join(f'<figure class="slide"><img src="img/reserva-tweets/{f}.png" alt="{t}" loading="lazy" width="1080" height="1350"><figcaption><span>{t}</span>' + btn('btn ghost', f'img/reserva-tweets/{f}.png', f'{f}.png', 'Baixar') + '</figcaption></figure>' for f, t in rest)
     reserva = ('<h3 class="wk" id="reserva">⭐ Banco de reserva <small>para stories ou trocar algum post</small></h3>\n' + versus +

@@ -55,7 +55,7 @@ def cover():
     col = "".join(f'<div style="background-image:url(data:image/jpeg;base64,{b64(p)})"></div>' for p in pics)
     inner = (f'<div class="col">{col}</div><div class="colfade"></div><div class="topfade"></div>'
              '<div class="cv"><div class="tag">Retrospectiva 2026</div>'
-             f'<div class="hl"><span class="b">{kw_block("2026 no universo bancário: as **manchetes** do ano")}</span></div>'
+             f'<div class="hl"><span class="b">{kw_block("2026 em bancos e cooperativas: as **manchetes** do ano")}</span></div>'
              '<div class="go"><i>&rarr;</i> Arrasta e relembre</div></div>'
              '<div class="credit">Fotos: Rovena Rosa, Bruno Peres e Antonio Cruz/Agência Brasil</div>')
     return page("profundo", inner, 1, T, extra_css=css)

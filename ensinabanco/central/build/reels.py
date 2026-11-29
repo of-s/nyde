@@ -156,5 +156,5 @@ build("tour", [
     (t["seguro"], t["carreira"], "Seguro de Vida", "A **proteção ideal** da família"),
     (t["carreira"], t["fim"] + 0.3, "Carreira", "Currículo e **LinkedIn** em 8 passos"),
 ], t["inicio"], 1.3,
-    ("Central do Gerente", "O app do **gerente** de banco", "Abordagens, simuladores e carreira num lugar só.", 2.5, None),
-    ("Central do Gerente", "Atenda melhor com a **Central**", "Feita por quem entende de banco.", 3.5, True))
+    ("Central do Gerente", "O app de quem atende em **banco e cooperativa**", "Abordagens, simuladores e carreira num lugar só.", 2.5, None),
+    ("Central do Gerente", "Atenda melhor com a **Central**", "Feita por quem entende de banco e cooperativa.", 3.5, True))

@@ -33,8 +33,8 @@ SPLITS = [
 
 TWEETS = [
     ("tw-empresta-dinheiro", "branco",
-     ["Pessoa: “Você que trabalha em banco, me empresta um dinheiro?”",
-      "Eu: trabalho no banco, não sou o cofre."]),
+     ["Pessoa: “Você que trabalha em banco ou cooperativa, me empresta um dinheiro?”",
+      "Eu: trabalho lá, não sou o cofre."]),
     ("tw-horoscopo", "petroleo",
      ["Meu horóscopo de dezembro:",
       "muita fila, pouca paciência e uma meta em ascendente."]),
@@ -45,7 +45,7 @@ TWEETS = [
      ["Já sei o presente de Natal que eu quero:",
       "um cliente que lê o contrato antes de assinar."]),
     ("tw-13-de-paciencia", "profundo",
-     ["Fim de ano no banco:",
+     ["Fim de ano no atendimento:",
       "o cliente quer o 13º na conta e a gente quer o 13º de paciência."]),
 ]
 
@@ -75,7 +75,7 @@ def split(pair, ta, sa, tb, sb):
     """
     inner = f"""
     <div class="half a"><div class="lab">Dezembro pra todo mundo</div><div class="big">{kw(ta)}</div><div class="list">{sa}</div></div>
-    <div class="half b"><div class="lab">Dezembro no banco</div><div class="big">{kw(tb)}</div><div class="list">{sb}</div></div>
+    <div class="half b"><div class="lab">Dezembro na agência</div><div class="big">{kw(tb)}</div><div class="list">{sb}</div></div>
     <div class="vs">vs</div><div class="foot">Marca o colega que vive isso.</div>"""
     return page("offwhite", inner, 1, 1, extra_css=css)
 
@@ -85,7 +85,7 @@ def tweet(style, lines):
     body = "".join(f"<p>{l}</p>" for l in lines)
     inner = (f'<div class="tw"><div class="head"><div class="av"><div><img src="data:image/png;base64,{LOGO}"></div></div>'
              f'<div><div class="nm">Ensina Banco{VERIFIED}</div><div class="hd">@ensinabanco</div></div></div>'
-             f'<div class="tx">{body}</div><div class="sig">Bancário, dezembro de 2026</div></div>')
+             f'<div class="tx">{body}</div><div class="sig">Bancos e cooperativas · dezembro de 2026</div></div>')
     return page("offwhite", inner, top=False, extra_css=TW_CSS % st)
 
 

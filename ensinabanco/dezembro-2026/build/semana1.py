@@ -80,7 +80,7 @@ def post2():
     <div class="half a"><div class="lab">Dezembro pra todo mundo</div>
       <div class="big">Clima de festa</div>
       <div class="list">Amigo secreto, panetone e luzinha piscando.</div></div>
-    <div class="half b"><div class="lab">Dezembro no banco</div>
+    <div class="half b"><div class="lab">Dezembro na agência</div>
       <div class="big">Clima de <span class="kw-grad">fechamento</span></div>
       <div class="list">Meta pra bater, fila do 13º e “só uma dúvida rapidinha” às 17h55.</div></div>
     <div class="vs">vs</div>

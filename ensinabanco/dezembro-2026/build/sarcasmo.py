@@ -40,7 +40,7 @@ body{background:%(bg)s;color:%(text)s}
 .hd{font-weight:400;font-size:36px;color:%(sub)s;margin-top:4px}
 .tx p{font-weight:400;font-size:58px;line-height:1.32;letter-spacing:-.005em}
 .tx p + p{margin-top:44px}
-.sig{font-weight:400;font-size:42px;color:%(sub)s;margin-top:60px}
+.sig{font-weight:400;font-size:34px;white-space:nowrap;color:%(sub)s;margin-top:60px}
 """
 
 if __name__ == "__main__":
@@ -50,7 +50,7 @@ if __name__ == "__main__":
         body = "".join(f"<p>{l}</p>" for l in lines)
         inner = (f'<div class="tw"><div class="head"><div class="av"><div><img src="data:image/png;base64,{LOGO}"></div></div>'
                  f'<div><div class="nm">Ensina Banco{VERIFIED}</div><div class="hd">@ensinabanco</div></div></div>'
-                 f'<div class="tx">{body}</div><div class="sig">Bancário, dezembro de 2026</div></div>')
+                 f'<div class="tx">{body}</div><div class="sig">Bancos e cooperativas · dezembro de 2026</div></div>')
         html = page("offwhite", inner, top=False, extra_css=CSS % st)
         p = OUT / f"{slug}.png"
         shoot(html, p)
