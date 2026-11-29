@@ -81,7 +81,24 @@ for root, mode in PAGES:
     versus = re.sub(r'(<pre id="cap-reserva-versus">).*?(</pre>)', lambda m: m.group(1) + html.escape(rv) + m.group(2), versus, flags=re.S)
     rest = [('tw-horoscopo', 'Horóscopo'), ('tw-13-de-paciencia', '13º de paciência')]
     figs = ''.join(f'<figure class="slide"><img src="img/reserva-tweets/{f}.png" alt="{t}" loading="lazy" width="1080" height="1350"><figcaption><span>{t}</span>' + btn('btn ghost', f'img/reserva-tweets/{f}.png', f'{f}.png', 'Baixar') + '</figcaption></figure>' for f, t in rest)
-    reserva = ('<h3 class="wk" id="reserva">⭐ Banco de reserva <small>para stories ou trocar algum post</small></h3>\n' + versus +
+    # bancos novos: motivacionais e humor
+    secs = ''
+    leg = (B / 'reserva/LEGENDAS.md').read_text()
+    for key, title, cat, folder, hdr in (('reserva-motivacionais', 'Motivacionais: vida e carreira', 'Motivacional', 'motivacionais', '## Motivacionais'),
+                                         ('reserva-humor', 'Humor: novos tweets', 'Humor', 'humor', '## Humor (novos)')):
+        (R / 'img' / key).mkdir(exist_ok=True)
+        fs = sorted((B / 'reserva' / folder).glob('*.png'))
+        for f in fs: shutil.copy(f, R / 'img' / key / f.name)
+        cp = leg.split(hdr)[1].split('\n', 1)[1].strip().split('\n## ')[0].strip()
+        if mode == 'github':
+            with zipfile.ZipFile(R / f'dl/{key}.zip', 'w') as z:
+                for f in fs: z.write(f, f.name)
+        zb = (f'<button type="button" class="btn" data-zip="{key}" data-name="{key}.zip">Baixar os {len(fs)} (.zip)</button>' if mode == 'artifact'
+              else f'<a class="btn" href="dl/{key}.zip" download>Baixar os {len(fs)} (.zip)</a>')
+        figs = ''.join(f'<figure class="slide"><img src="img/{key}/{f.name}" alt="{title}" loading="lazy" width="1080" height="1350"><figcaption><span>{k}/{len(fs)}</span>' + btn('btn ghost', f'img/{key}/{f.name}', f.name, 'Baixar') + '</figcaption></figure>' for k, f in enumerate(fs, 1))
+        secs += (f'<section class="post" id="post-{key}" data-slug="{key}">\n <header class="phead"><div class="date"><b>{len(fs)}</b><span>opções</span></div><div class="pinfo"><h2>{title}</h2><div class="tags"><span class="tag cat">{cat}</span><span class="tag">Tweet · cores variadas</span></div></div><div class="pact">{zb}</div></header>\n'
+                 f' <div class="strip">{figs}</div>\n <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-{key}">{html.escape(cp)}</pre><button type="button" class="btn ghost copy" data-copy="cap-{key}">Copiar legenda</button></details>\n</section>\n')
+    reserva = ('<h3 class="wk" id="reserva">⭐ Banco de reserva <small>para stories ou trocar algum post</small></h3>\n' + secs + versus +
                '<section class="post" id="post-reserva-tweets" data-slug="reserva-tweets">\n <header class="phead"><div class="date"><b>2</b><span>tweets</span></div><div class="pinfo"><h2>Tweets de reserva</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">para stories</span></div></div></header>\n'
                f' <div class="strip">{figs}</div>\n</section>\n')
     i_mz = s.index('<h3 class="wk" id="mosaico">'); j_mz = s.index('<h3 class="wk" id="semana-1">')
