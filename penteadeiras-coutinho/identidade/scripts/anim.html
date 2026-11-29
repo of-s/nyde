@@ -66,6 +66,24 @@ selo:{T:5,setup(){st.style.background=C.CREME;const cx=VW/2,cy=VH/2,R=VW*.3,txt=
 cortina:{T:4.4,setup(){st.style.background=C.CREME;st.innerHTML=logo('f',{})+`<div class="abs" id="pn" style="left:0;top:0;width:${VW}px;height:${VH}px;background:${C.CAFE}"></div>`+logo('g',{m:'metal-claro',t1:C.CREME,t2:C.BEGE,w:VW*.4})+tag(C.CARA)},
  frame(t){const a=eo(seg(t,0,.7));$('g').style.opacity=a*(1-seg(t,1.1,1.4));const p=eio(seg(t,1.1,2));pn.style.transform=`translateY(${-p*VH}px)`;
   const s=eo(seg(t,1.4,2.6));$('f').style.transform=`scale(${1.08-.08*s})`;coutIn('f',t,2.0);shine('f',t,2.6,3.5);$('tag').style.opacity=eo(seg(t,2.6,3.4))}},
+// 7. padrão: os PCs giram, se alinham numa grade e o do meio cresce até virar a logo
+padrao:{T:5.2,setup(){st.style.background=C.CAFE;
+  const lw=VW*.76,s=lw/LW,lh=LH*s,L0=(VW-lw)/2,T0=(VH-lh)/2;window.PT={w:(MX1-MX0)*s,x:L0+(MX0+MX1)/2*s,y:T0+(MY0+MY1)/2*s};
+  const cols=5,cw=VW*.17,mw=cw*.6,rows=Math.floor((VH*.86)/(cw*.78)),rh=cw*.78,gx=(VW-cols*cw)/2+cw/2,gy=(VH-rows*rh)/2+rh/2;
+  let best=0,bd=1e9;window.PC=[];let r=1;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const px=gx+x*cw+(y%2?cw*.0:0),py=gy+y*rh;const d=Math.hypot(px-PT.x,py-PT.y);if(d<bd){bd=d;best=PC.length}
+    PC.push({x:px,y:py,sx:VW*.12+rnd()*VW*.76,sy:VH*.08+rnd()*VH*.84,a:(rnd()-.5)*540,dl:rnd()*.4})}
+  window.PB=best;const sc=mw/(MX1-MX0),mh=(MY1-MY0)*sc;
+  const one=i=>`<g id="pm${i}"><g transform="translate(${-mw/2-MX0*sc} ${-mh/2-MY0*sc}) scale(${sc})"><path d="${P.m}" fill="url(#pg)" fill-rule="evenodd"/></g></g>`;
+  st.innerHTML=logo('p',{m:'metal-claro',t1:C.CREME,t2:C.BEGE})+`<svg class="abs" style="left:0;top:0" width="${VW}" height="${VH}"><defs>${gdef('pg',GRADL)}</defs>${PC.map((_,i)=>one(i)).join('')}</svg>`+tag(C.BRONZE);
+  window.PMW=mw},
+ frame(t){$('pmg').style.opacity=t<2.45?0:1;
+  PC.forEach((c,i)=>{const u=eio(seg(t,.1+c.dl,1.5+c.dl*.5));let x=c.sx+(c.x-c.sx)*u,y=c.sy+(c.y-c.sy)*u,a=c.a*(1-u),k=1,o=seg(t,0,.4);
+   if(i===PB){const z=eio(seg(t,1.8,2.5));x+=(PT.x-x)*z;y+=(PT.y-y)*z;k=1+(PT.w/PMW-1)*z;if(t>=2.45)o=0}
+   else{const f=eio(seg(t,1.7,2.3));o*=1-f;k=1-.4*f}
+   $('pm'+i).setAttribute('transform',`translate(${x} ${y}) rotate(${a}) scale(${k})`);$('pm'+i).style.opacity=o});
+  P.t1.forEach((_,i)=>$('pl'+i).style.opacity=t<2.4?0:1);P.t2.forEach((_,i)=>$('pc'+i).style.opacity=t<2.4?0:1);
+  lettersIn('p',t,2.45,.06,.8,260);coutIn('p',t,3.0);shine('p',t,3.6,4.5);$('tag').style.opacity=eo(seg(t,3.8,4.6))}},
 };
 function shine2(t){const s=seg(t,2.4,3.4);const r=$('cshine');if(s>0){r.setAttribute('opacity',s<1?1:0);r.setAttribute('x',-LW+s*2*LW)}}
 window.setup=k=>{A[k].setup();A[k].frame(0);return A[k].T};window.frame=(k,t)=>A[k].frame(t);
