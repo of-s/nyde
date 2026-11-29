@@ -79,6 +79,10 @@ for k in list(CAP):
     while lines and not lines[-1].strip(): lines.pop()
     CAP[k] = '\n'.join(lines) + '\n\n' + ' '.join(BASE + TAGS[k])
     assert len((BASE + TAGS[k])) == 5
+# ---- CTA: versão padrão sem CTA; a legenda perde a linha 'Comenta ...'
+CTADIR = B / 'cta'; CTAS = {d.name for d in CTADIR.iterdir()} if CTADIR.exists() else set()
+for k in CTAS:
+    if k in CAP: CAP[k] = '\n'.join(l for l in CAP[k].split('\n') if not l.strip().startswith('Comenta')).replace('\n\n\n', '\n\n')
 # ---- arquivos
 out = []; md = ['# Ensina Banco · Calendário de dezembro/2026', '', 'Segunda-feira = motivacional (fixo). Posts às 17h; segundas às 7h.', '',
                 '| Data | Post | Formato | Pasta |', '|---|---|---|---|']
@@ -93,10 +97,16 @@ for p in plan:
         for f in ('reels-central-animado.mp4', 'reels-central-animado-capa.png'): shutil.copy(B.parent / 'central/reels' / f, folder / f)
     else:
         shutil.copy(CAL / f"{p['id']}.png", folder / 'slide-01.png')
+    cta = None
+    if p['id'] in CTAS:
+        last = sorted(folder.glob('slide-*.png'))[-1]
+        shutil.copy(CTADIR / p['id'] / 'sem-cta.png', last)
+        shutil.copy(CTADIR / p['id'] / 'cta-base.png', folder / 'cta-base.png')
+        cta = json.load(open(CTADIR / p['id'] / 'cta.json')); cta['slide'] = last.name
     (folder / 'LEGENDA.txt').write_text(CAP[p['id']] + '\n')
     hora = (' · programado ' + PROGH[p['id']]) if p['id'] in PROGH else '' if p['id'] in ('vespera', 'natal', 'reveillon') else (' · 7h' if p['id'].startswith('seg-') else ' · 17h')
     n = len(list(folder.glob('slide-*.png')))
-    out.append(dict(p, wd=wd, title=t, cat=cat, fmt=fmt, hora=hora, folder=folder.name, n=n, cap=CAP[p['id']]))
+    out.append(dict(p, wd=wd, title=t, cat=cat, fmt=fmt, hora=hora, folder=folder.name, n=n, cap=CAP[p['id']], cta=cta))
     md.append(f"| {d:02d}/12 {wd}{hora} | {t} | {fmt}{' · ' + str(n) + ' slides' if n > 1 else ''} | `feed/{folder.name}/` |")
 (B / 'CALENDARIO.md').write_text('\n'.join(md) + '\n')
 json.dump(out, open(B / 'calendario/feed.json', 'w'), ensure_ascii=False, indent=1)

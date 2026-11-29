@@ -19,12 +19,15 @@ for root, mode in PAGES:
         for z in list((R / 'dl').glob('post-*.zip')) + list((R / 'dl').glob('ensinabanco-dezembro-semana-*.zip')) + [R / 'dl/serie-sarcasmo.zip']: z.unlink(missing_ok=True)
         for p in F:
             with zipfile.ZipFile(R / f"dl/{p['folder']}.zip", 'w') as z:
-                for f in sorted((B / 'feed' / p['folder']).iterdir()): z.write(f, f.name)
+                for f in sorted((B / 'feed' / p['folder']).iterdir()):
+                    if f.name != 'cta-base.png': z.write(f, f.name)
         for n, a, b, _ in WEEKS:
             with zipfile.ZipFile(R / f'dl/ensinabanco-dezembro-semana-{n}.zip', 'w') as z:
                 for p in F:
                     if a <= p['d'] <= b:
-                        for f in sorted((B / 'feed' / p['folder']).iterdir()): z.write(f, f"{p['folder']}/{f.name}")
+                        for f in sorted((B / 'feed' / p['folder']).iterdir()):
+                            if f.name != 'cta-base.png': z.write(f, f"{p['folder']}/{f.name}")
+    (R / 'img/fonts').mkdir(exist_ok=True); shutil.copy(B / 'assets/fonts/Poppins-ExtraBold.ttf', R / 'img/fonts/Poppins-ExtraBold.ttf')
     MZ = []
     for p in F:
         src = B / 'feed' / p['folder'] / ('reels-central-animado-capa.png' if p['id'] == 'reel' else 'slide-01.png')
@@ -53,7 +56,9 @@ for root, mode in PAGES:
         act = f'<button type="button" class="btn ghost prog-btn" data-prog="{p["folder"]}" aria-pressed="false">Marcar como programado</button>' + act
         return (f'<section class="post feedpost" id="post-{p["folder"]}" data-slug="{p["folder"]}" data-prog-id="{p["folder"]}">\n <header class="phead"><div class="date"><b>{p["d"]}/12</b><span>{p["wd"]}{p["hora"]}</span></div>'
                 f'<div class="pinfo"><h2>{html.escape(p["title"])}</h2><div class="tags"><span class="tag cat">{p["cat"]}</span><span class="tag">{p["fmt"]}{" · " + str(p["n"]) + " slides" if p["n"] > 1 else ""}</span>{cor}</div></div>'
-                f'<div class="pact">{act}</div></header>\n <div class="strip">{strip}</div>\n'
+                f'<div class="pact">{act}</div></header>\n <div class="strip">{strip}</div>\n' +
+                (f'<div class="ctabox" data-folder="{p["folder"]}" data-cta=\'{html.escape(json.dumps(p["cta"], ensure_ascii=False), quote=True)}\' data-cap="cap-{i}"><div class="ctaseg"><button type="button" data-mode="off">Sem CTA</button><button type="button" data-mode="on">Com CTA</button></div>'
+                 f'<label>Palavra que a pessoa comenta <input list="cta-words" class="ctaword" maxlength="14"></label><button type="button" class="btn ghost ctadl">Baixar slide com CTA (PNG)</button></div>\n' if p.get('cta') else '') +
                 f' <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-{i}">{html.escape(p["cap"])}</pre><button type="button" class="btn ghost copy" data-copy="cap-{i}">Copiar legenda</button></details>\n</section>\n')
     weeks = ''
     for n, a, b, lab in WEEKS:
@@ -142,12 +147,67 @@ for root, mode in PAGES:
 })();
 </script>
 """ % json.dumps(PROG0)
+    ctacss = '''
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+'''
+    ctajs = '''<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\\n\\n#'); pre.textContent = t.slice(0, k) + '\\n\\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+'''
     page_html = head + mosaico + weeks + central + reserva + tail
-    page_html = page_html.replace('</style>', css + '</style>', 1)
+    page_html = page_html.replace('</style>', css + ctacss + '</style>', 1)
     page_html = page_html.replace("if (p.d === d) f.className = 'new';", "f.dataset.id = p.id; if (p.d === d) f.className = 'new';")
     page_html = page_html.replace("cnt.textContent = list.length + ' posts em dezembro';", "cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark();")
     if 'id="prog-count"' not in page_html:
         page_html = page_html.replace('<p class="lead">', '<p class="progbar" id="prog-count"></p><p class="lead">', 1)
-    k = page_html.rindex('</script>') + len('</script>'); page_html = page_html[:k] + '\n' + js + page_html[k:]
+    k = page_html.rindex('</script>') + len('</script>'); page_html = page_html[:k] + '\n' + js + ctajs + page_html[k:]
     (R / 'index.html').write_text(page_html)
     print(mode, 'ok')
