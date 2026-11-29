@@ -25,7 +25,7 @@ Pasta: `post-02-humor-dezembro/`
 
 **Legenda**
 Lá fora: amigo secreto, panetone e luzinha piscando.
-Aqui dentro: meta, fila do 13º e aquele cliente que chega às 17h55 com "só uma dúvida rapidinha". 😅
+Aqui dentro: meta, fila do 13º e aquele cliente que chega às 15h55 com "só uma dúvida rapidinha". 😅
 
 Qual é o seu momento mais "dezembro no banco"? Conta aqui embaixo.
 

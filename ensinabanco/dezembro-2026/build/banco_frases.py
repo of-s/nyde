@@ -34,7 +34,7 @@ HUM = [
  ('hum-07-contrato', 'branco', ["Cliente que lê o contrato inteiro antes de assinar: raro.", "Cliente que reclama da tarifa que estava escrita no contrato: todo dia."]),
  ('hum-08-salario-sumiu', 'profundo', ["Dia 5: “Caiu o salário!”", "Dia 10: “Banco, cadê o meu dinheiro?”", "O extrato: delivery, streaming e aquela blusinha."]),
  ('hum-09-pix-errado', 'menta', ["Cliente: “Mandei o Pix pra pessoa errada. Vocês não podiam ter percebido?”", "Nós: ainda não lemos pensamento."]),
- ('hum-10-17h59', 'petroleo', ["17h59: cliente entra correndo na agência.", "18h00: “Moço, é rapidinho, é só pra abrir uma conta, fazer um empréstimo e tirar umas dúvidas.”"]),
+ ('hum-10-15h59', 'petroleo', ["15h59: cliente entra correndo na agência.", "16h00: “Moço, é rapidinho, é só pra abrir uma conta, fazer um empréstimo e tirar umas dúvidas.”"]),
  ('hum-11-familia-acha', 'offwhite', ["O que a família acha que eu faço: conto dinheiro o dia inteiro.", "O que eu faço: explico, oriento, simulo, negocio e ainda bato meta."]),
  ('hum-12-quero-render-muito', 'intenso', ["Cliente: “Quero um investimento que renda bastante, sem risco nenhum e que eu possa sacar quando quiser.”", "Eu: “Também quero. Ainda não inventaram.”"])]
 def humor(style, lines):
