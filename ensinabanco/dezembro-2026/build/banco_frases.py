@@ -36,6 +36,10 @@ HUM = [
  ('hum-09-pix-errado', 'menta', ["Cliente: “Mandei o Pix pra pessoa errada. Vocês não podiam ter percebido?”", "Nós: ainda não lemos pensamento."]),
  ('hum-10-15h59', 'petroleo', ["15h59: cliente entra correndo na agência.", "16h00: “Moço, é rapidinho, é só pra abrir uma conta, fazer um empréstimo e tirar umas dúvidas.”"]),
  ('hum-11-familia-acha', 'offwhite', ["O que a família acha que eu faço: conto dinheiro o dia inteiro.", "O que eu faço: explico, oriento, simulo, negocio e ainda bato meta."]),
+ ('hum-13-so-vim-fechar-seguro', 'branco', ["Cliente: “Bom dia! Só vim fechar um seguro de vida.”", "Eu, por fora: “Claro, vamos ver a melhor opção pra você.”", "Eu, por dentro: GRITANDO DE ALEGRIA. 🎉"]),
+ ('hum-14-consorcio-decidido', 'intenso', ["Cliente: “Vim fechar um consórcio. Já pesquisei, já decidi e trouxe todos os documentos.”", "Eu, tentando manter a postura profissional enquanto meu coração faz festa. 🥳"]),
+ ('hum-15-cliente-perfeito', 'menta', ["O cliente perfeito existe:", "chega antes das 16h, já sabe o que quer, leu o contrato e ainda agradece no final. 💚"]),
+ ('hum-16-fim-de-mes', 'petroleo', ["Último dia do mês, faltando um seguro pra bater a meta.", "Cliente entra na agência: “Queria fazer um seguro.”", "Eu: “Você foi enviado por Deus?”"]),
  ('hum-12-quero-render-muito', 'intenso', ["Cliente: “Quero um investimento que renda bastante, sem risco nenhum e que eu possa sacar quando quiser.”", "Eu: “Também quero. Ainda não inventaram.”"])]
 def humor(style, lines):
     st = sarcasmo.STYLES[style]; body = "".join(f"<p>{l}</p>" for l in lines)
