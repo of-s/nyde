@@ -108,18 +108,26 @@ h2{font-size:30px}
 .tab.on::before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:2px;background:var(--caramelo);border-radius:2px}
 
 /* tela cheia */
-.fs{position:fixed;inset:0;z-index:20;background:#17110D;display:flex;flex-direction:column;color:#F6F0E8}
+.fs{position:fixed;inset:0;z-index:20;background:#17110D;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#F6F0E8}
 .fs[hidden]{display:none!important}
-.fs .top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));font-size:13px}
+.fs .top{position:sticky;top:0;z-index:4;background:#17110D;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:13px}
 .fs .x{border:0;background:rgba(255,255,255,.1);color:#F6F0E8;border-radius:999px;width:36px;height:36px;font-size:18px}
-.fs .stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:auto;padding:0 44px}
-.fs .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;touch-action:pinch-zoom pan-x pan-y;user-select:none;-webkit-user-select:none}
-.fs .stage.zoom{justify-content:flex-start;align-items:flex-start;padding:0}
-.fs .stage.zoom img{max-width:none;max-height:none;width:200%}
+.fs .stage{position:relative;display:flex;justify-content:center;padding:4px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.fs .stage img{display:block;width:100%;max-width:520px;height:auto;border-radius:8px;cursor:zoom-in;user-select:none;-webkit-user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.desce{display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(246,240,232,.6);font-size:11.5px;letter-spacing:.08em;padding:2px 0 14px}
+.desce span{font-size:16px;line-height:1}
+.lupa{position:fixed;inset:0;z-index:30;background:#000;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:flex-start}
+.lupa[hidden]{display:none!important}
+.lupa img{display:block;width:100%;height:auto;margin:auto;touch-action:pinch-zoom pan-x pan-y;cursor:zoom-in}
+.lupa.big img{width:220%;max-width:none;cursor:zoom-out}
+.lupa .x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:2;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;width:40px;height:40px;font-size:20px}
+.lupa .dica2{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none}
+.lupa .dica2 span{display:inline-block;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:6px 12px;border-radius:999px}
+.fs .nav{background:rgba(23,17,13,.55)!important}
 .fs .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.12);color:#F6F0E8;width:34px;height:34px;border-radius:50%;font-size:18px;z-index:2}
 .fs .nav.l{left:max(6px,env(safe-area-inset-left,0px))}.fs .nav.r{right:max(6px,env(safe-area-inset-right,0px))}
-.fs .stage.zoom ~ .nav{display:none}
-.panel{background:var(--creme);color:var(--cafe);border-radius:20px 20px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px;max-height:52vh;overflow:auto}
+.fs .nav{z-index:2}
+.panel{background:var(--creme);color:var(--cafe);border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;min-height:60vh}
 .panel .ct{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--caramelo);font-weight:400}
 .cap{font-size:13.5px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cap.open{display:block}
@@ -236,24 +244,28 @@ sempre *aprendendo*.</textarea></label>
 
 <div class="fs" id="fs" hidden>
   <div class="top"><span id="fsCnt"></span><button class="x" type="button" id="fsX" aria-label="Fechar">×</button></div>
-  <div class="stage" id="stage"><img id="fsImg" alt=""></div>
-  <button class="nav l" type="button" id="fsL" aria-label="Anterior">‹</button>
-  <button class="nav r" type="button" id="fsR" aria-label="Próximo">›</button>
+  <div class="stage" id="stage"><img id="fsImg" alt="" title="Toque para ampliar">
+    <button class="nav l" type="button" id="fsL" aria-label="Anterior">‹</button>
+    <button class="nav r" type="button" id="fsR" aria-label="Próximo">›</button></div>
+  <div class="desce" aria-hidden="true">toque na arte para ampliar · role para ver a legenda<span>⌄</span></div>
   <div class="panel">
     <span class="ct" id="fsCat"></span>
-    <div class="estilos" id="fsEst"></div>
-    <div class="cores" id="fsCor"></div>
-    <div class="estilos" id="fsFon"></div>
-    <div class="fotos" id="fsFoto"></div>
-    <div class="cap" id="fsCap"></div>
-    <button class="mais" type="button" id="fsMais">+ Ver legenda completa</button>
-    <div class="acts" style="justify-content:flex-start;margin-top:2px">
+    <div class="acts" style="justify-content:flex-start;margin-top:0">
       <button class="solid" type="button" id="fsSalvar">Salvar imagem</button>
       <button class="ghost" type="button" id="fsCopiar">Copiar legenda</button>
       <div class="seg" id="fsFmt"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
     </div>
+    <span class="rot" style="margin-top:6px">Legenda</span>
+    <div class="cap" id="fsCap"></div>
+    <button class="mais" type="button" id="fsMais">+ Ver legenda completa</button>
+    <span class="rot" style="margin-top:10px">Personalizar</span>
+    <div class="estilos" id="fsEst"></div>
+    <div class="cores" id="fsCor"></div>
+    <div class="estilos" id="fsFon"></div>
+    <div class="fotos" id="fsFoto"></div>
   </div>
 </div>
+<div class="lupa" id="lupa" hidden><button class="x" type="button" id="lupaX" aria-label="Fechar zoom">×</button><img id="lupaImg" alt=""><div class="dica2"><span>toque para aproximar · use dois dedos para dar zoom</span></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -920,10 +932,10 @@ function renderCapas(){
 const fs={list:[],i:0,kind:'post',fmt:'45'};
 const $=id=>document.getElementById(id);
 function openFs(list,i,kind){fs.list=list;fs.i=i;fs.kind=kind||'post';fs.fmt=fmt;$('fs').hidden=false;document.body.style.overflow='hidden';drawFs();}
-function closeFs(){$('fs').hidden=true;document.body.style.overflow='';$('stage').classList.remove('zoom');}
+function closeFs(){$('fs').hidden=true;$('lupa').hidden=true;document.body.style.overflow='';}
 function drawFs(){
   const it=fs.list[fs.i];$('fsCnt').textContent=(fs.i+1)+' de '+fs.list.length;
-  $('stage').classList.remove('zoom');
+  $('fs').scrollTop=0;
   const isCover=fs.kind==='cover';
   const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,optsOf(it,fs.fmt),1);
   $('fsImg').src=cv.toDataURL('image/jpeg',.9);$('fsImg').alt=isCover?'Capa '+it.nome:it.t.replace(/\*/g,'');
@@ -961,7 +973,7 @@ $('fsMais').addEventListener('click',()=>{const c=$('fsCap');const o=c.classList
 $('fsCopiar').addEventListener('click',()=>copy(fullCap(fs.list[fs.i])));
 $('fsSalvar').addEventListener('click',()=>{const it=fs.list[fs.i];saveCanvas(fs.cv,fs.kind==='cover'?`linkedin-capa-${it.nome.toLowerCase()}.png`:fname(it,fs.fmt,stOf(it)));});
 const paintFsFmt=segBind('fsFmt',()=>fs.fmt,v=>{fs.fmt=v;drawFs();});
-document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Escape')closeFs();if(e.key==='ArrowLeft')nav(-1);if(e.key==='ArrowRight')nav(1);});
+document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Escape'){if(!$('lupa').hidden){$('lupa').hidden=true;return;}closeFs();}if(e.key==='ArrowLeft')nav(-1);if(e.key==='ArrowRight')nav(1);});
 (function(){
   const st=$('stage');let sx=0,sy=0,multi=false,t0=0;
   st.addEventListener('touchstart',e=>{multi=e.touches.length>1;if(multi)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
@@ -969,10 +981,13 @@ document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Esc
   st.addEventListener('touchend',e=>{
     if(multi||e.changedTouches.length!==1)return;
     const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-    if(st.classList.contains('zoom')){if(Math.abs(dx)<10&&Math.abs(dy)<10&&Date.now()-t0<300)st.classList.remove('zoom');return;}
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){nav(dx<0?1:-1);}
   },{passive:true});
-  $('fsImg').addEventListener('click',()=>st.classList.toggle('zoom'));
+  $('fsImg').addEventListener('click',()=>{const l=$('lupa');$('lupaImg').src=$('fsImg').src;$('lupaImg').alt=$('fsImg').alt;l.classList.remove('big');l.hidden=false;l.scrollTop=0;l.scrollLeft=0;});
+  $('lupaImg').addEventListener('click',e=>{const l=$('lupa');const big=!l.classList.contains('big');
+    const rx=e.offsetX/e.target.clientWidth,ry=e.offsetY/e.target.clientHeight;l.classList.toggle('big',big);
+    if(big){requestAnimationFrame(()=>{const im=$('lupaImg');l.scrollLeft=im.clientWidth*rx-l.clientWidth/2;l.scrollTop=im.clientHeight*ry-l.clientHeight/2;});}});
+  $('lupaX').addEventListener('click',()=>{$('lupa').hidden=true;});
 })();
 
 /* ---------- Criar ---------- */
