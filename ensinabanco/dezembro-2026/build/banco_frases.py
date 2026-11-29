@@ -30,7 +30,7 @@ HUM = [
  ('hum-03-almoco-de-domingo', 'menta', ["Almoço de domingo. Tio: “Você que trabalha em banco ou cooperativa, qual o melhor investimento?”", "Eu: “Depende do seu objetivo.”", "Tio: “Nossa, nem isso você sabe?”"]),
  ('hum-04-limite-nao-e-dinheiro', 'petroleo', ["Cliente: “Dá pra transferir o limite do cartão pra minha conta?”", "Eu, pela quinta vez no dia, explicando que limite não é dinheiro guardado."]),
  ('hum-05-calma-com-cliente', 'offwhite', ["Eu: atendo 40 clientes no dia sem perder a calma.", "Também eu: perco a paciência na fila do mercado com 3 pessoas na frente."]),
- ('hum-06-so-vim-olhar', 'intenso', ["Cliente: “Não quero nada, só vim olhar.”", "Saiu com conta aberta, cartão, seguro e uma cota de consórcio."]),
+ ('hum-06-so-vim-sacar', 'intenso', ["Cliente: “Só vim sacar o meu salário.”", "Saiu com conta digital, cartão, seguro e uma cota de consórcio."]),
  ('hum-07-contrato', 'branco', ["Cliente que lê o contrato inteiro antes de assinar: raro.", "Cliente que reclama da tarifa que estava escrita no contrato: todo dia."]),
  ('hum-08-salario-sumiu', 'profundo', ["Dia 5: “Caiu o salário!”", "Dia 10: “Banco, cadê o meu dinheiro?”", "O extrato: delivery, streaming e aquela blusinha."]),
  ('hum-09-pix-errado', 'menta', ["Cliente: “Mandei o Pix pra pessoa errada. Vocês não podiam ter percebido?”", "Nós: ainda não lemos pensamento."]),
