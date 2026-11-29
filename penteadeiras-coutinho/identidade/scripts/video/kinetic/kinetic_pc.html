@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Jost;src:url(jost.ttf);font-weight:100 900}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas><script>
+const W=1080,H=1920,c=document.getElementById('c'),x=c.getContext('2d');
+const LOGO=null;
+
+const C={P:"#FBF6EE",BONE:"#F3E8D3",MIST:"#D8B98A",STONE:"#B58B56",GRAPH:"#89613A",INK:"#2B2118",DARK:"#1E1711"};
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),eo=v=>1-Math.pow(1-v,3),eio=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+let R=Math.random;function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+const BG={};const BGK=['fachada','madeira','caneca','cartao','sacola','padrao','pote','copo','placa','leque'];
+const EV=[]; // eventos de som: [tempo, tipo]
+// ---------- linha do tempo ----------
+const P1=["elegância","diante","do","espelho."]; const P1s=.6, P1d=.42;
+const P2=[["CADA","PENTEADEIRA",1],["FEITA PARA","SEU ESPAÇO.",1],["LUZ CERTA,","MAKE PERFEITA.",0],["TUDO NO","LUGAR.",1],["UM CANTO","SÓ SEU.",1]];
+const P2s=P1s+P1.length*P1d+.55, P2d=.9, PER=1.8;
+const T_DARK=P2s+P2.length*P2d;           // 9.7
+const T_LAMP=T_DARK+.45, T_CONE=T_LAMP+.7, T_CUTS=T_CONE+2.6;  // cortes começam ~13.45
+const CUTS=['fachada','madeira','caneca','cartao','sacola','padrao','pote','copo','placa','leque'],CUTd=.32;const CUTW=['estilo','madeira','luz','detalhe','presente','marca','beleza','cuidado','espelho','coutinho'];
+const T_PART=T_CUTS+CUTS.length*CUTd, T_SIGN=T_PART+2.6, T_END=T_SIGN+2.6;
+P1.forEach((w,i)=>EV.push([P1s+i*P1d,'bounce']));
+for(let t=P2s+PER/4;t<T_DARK;t+=PER/2)EV.push([t,'swish']);
+EV.push([T_DARK-.05,'whoosh']);EV.push([T_LAMP+.1,'click']);EV.push([T_CONE,'riser']);
+CUTS.forEach((k,i)=>EV.push([T_CUTS+i*CUTd,'cut']));EV.push([T_PART,'whoosh']);EV.push([T_PART+1.5,'impact']);EV.push([T_SIGN,'click']);EV.push([T_SIGN+.6,'chime']);
+window.EVENTS=EV;window.TOTAL=T_END;
+// ---------- desenho ----------
+function ball(px,py,r,dark,glow){
+  if(glow){const g=x.createRadialGradient(px,py,0,px,py,r*5);g.addColorStop(0,'rgba(247,247,245,'+.35*glow+')');g.addColorStop(1,'rgba(247,247,245,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,r*5,0,7);x.fill()}
+  const g=x.createRadialGradient(px-r*.35,py-r*.4,r*.1,px,py,r);
+  if(dark){g.addColorStop(0,'#8a898d');g.addColorStop(.55,'#2a2a2c');g.addColorStop(1,'#0e0e0f')}else{g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#d6d5d1');g.addColorStop(1,'#7d7c79')}
+  x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+function text(s,px,py,size,col,weight=700,align='center',ls=-.02){x.font=`${weight} ${size}px Jost`;x.fillStyle=col;x.textAlign=align;x.textBaseline='alphabetic';x.letterSpacing=(ls*size)+'px';x.fillText(s,px,py)}
+function handle(col){text('@nyde.creative',70,150,22,col,400,'left',.08)}
+const LI={};function drawLogo(cx,cy,w,kind){const im=LI[kind||'clara'];const h=w*im.height/im.width;x.drawImage(im,cx-w/2,cy-h/2,w,h)}
+// partículas: pontos do logo
+let PTS=null;function pts(){if(PTS)return PTS;const im=LI.clara;const oc=document.createElement('canvas');oc.width=900;oc.height=Math.round(900*im.height/im.width);const o=oc.getContext('2d');o.drawImage(im,0,0,oc.width,oc.height);
+  const d=o.getImageData(0,0,oc.width,oc.height).data;PTS=[];const r=rnd(7);for(let y=0;y<oc.height;y+=9)for(let xx=0;xx<oc.width;xx+=9){if(d[(y*oc.width+xx)*4+3]>128)PTS.push({tx:90+xx,ty:960-oc.height/2+y,sx:r()*W,sy:r()*H,sz:3+r()*5,d:r()*.5,c:r()<.25})}return PTS}
+function frame(t){
+  x.save();x.setTransform(1,0,0,1,0,0);x.letterSpacing='0px';
+  if(t<P1s){x.fillStyle=C.DARK;x.fillRect(0,0,W,H);const u=t/P1s;ball(540,200+eo(u)*1000,34,false);handle(C.GRAPH)}
+  else if(t<P2s){ // palavras com a bolinha quicando
+    const i=Math.min(P1.length-1,Math.floor((t-P1s)/P1d)),lt=(t-P1s-i*P1d)/P1d,dark=i%2==0;
+    if(t-P1s>=P1.length*P1d){ // transição para o pêndulo
+      const u=seg(t,P1s+P1.length*P1d,P2s);x.fillStyle=C.BONE;x.fillRect(0,0,W,H);const th=.42*Math.cos(0);ball(540+(1-eo(u))*-300+eo(u)*Math.sin(th)*1250,1500-eo(u)*(1500-( -300+Math.cos(th)*1250)),34,true);handle(C.STONE)}
+    else{x.fillStyle=dark?C.DARK:C.BONE;x.fillRect(0,0,W,H);
+    const w=P1[i];const big=w.length<=3?240:(w.length>8?150:210);const sc=1+.06*(1-eo(Math.min(1,lt*3)));
+    x.save();x.translate(540,1000);x.scale(sc,sc);text(w,0,0,big,dark?C.P:C.INK,800,'center',-.03);x.restore();
+    const r=rnd(100+i);const bx=200+r()*680,floor=1180;const by=floor-Math.abs(Math.sin(Math.PI*lt))*380;ball(bx,by,30,!dark);handle(dark?C.GRAPH:C.STONE)}}
+  else if(t<T_DARK){ // pêndulo
+    x.fillStyle=C.BONE;x.fillRect(0,0,W,H);handle(C.STONE);
+    const th=.42*Math.cos(2*Math.PI*(t-P2s)/PER),px=540+Math.sin(th)*1250,py=-300+Math.cos(th)*1250;
+    // a bolinha funciona como borracha: no rastro dela aparece a frase nova
+    const hs=Math.floor((t-P2s)/(PER/2)),k=Math.min(P2.length-1,hs),prev=k>0?P2[k-1]:null,goingLeft=hs%2==0;
+    const draw=ph=>{const fs=Math.max(ph[0].length,ph[1].length)>11?112:140;text(ph[0],540,930,fs,C.INK,800);text(ph[1],540,930+fs*1.07,fs,ph[2]?C.GRAPH:C.INK,800)};
+    const bx=px;
+    x.save();x.beginPath();if(goingLeft)x.rect(bx,0,W-bx,H);else x.rect(0,0,bx,H);x.clip();draw(P2[k]);x.restore();
+    if(prev&&hs<P2.length){x.save();x.beginPath();if(goingLeft)x.rect(0,0,bx,H);else x.rect(bx,0,W-bx,H);x.clip();draw(prev);x.restore()}
+    // rastro: bolinhas fantasmas que somem
+    for(let j=1;j<6;j++){const tt=t-j*.025,thh=.42*Math.cos(2*Math.PI*(tt-P2s)/PER);x.globalAlpha=.22/j;ball(540+Math.sin(thh)*1250,-300+Math.cos(thh)*1250,34-j*2,true)}x.globalAlpha=1;
+    x.strokeStyle=C.INK;x.lineWidth=4;x.beginPath();x.moveTo(540,-300);x.lineTo(px,py);x.stroke();
+    ball(px,py,34,true)}
+  else if(t<T_LAMP){ // cortina escura em leque
+    x.fillStyle=C.BONE;x.fillRect(0,0,W,H);const u=eio(seg(t,T_DARK,T_LAMP));x.fillStyle=C.DARK;x.beginPath();x.moveTo(540,-300);const a0=-1.2,a1=a0+u*2.6;
+    x.lineTo(540+Math.sin(a0)*4000,-300+Math.cos(a0)*4000);x.lineTo(540+Math.sin(a1)*4000,-300+Math.cos(a1)*4000);x.closePath();x.fill();ball(540+Math.sin(.42)*1250,-300+Math.cos(.42)*1250,34,true)}
+  else if(t<T_CUTS){ // lâmpada e cone de luz
+    x.fillStyle=C.DARK;x.fillRect(0,0,W,H);handle(C.GRAPH);
+    const m=eio(seg(t,T_LAMP,T_CONE));const bx=540+(1-m)*(Math.sin(.42)*1250),by=(-300+Math.cos(.42)*1250)*(1-m)+380*m;
+    const on=seg(t,T_LAMP+.1,T_LAMP+.3);
+    if(t>=T_CONE){const u=eio(seg(t,T_CONE,T_CONE+1.6));const dir=(-1.15)*(1-u),half=.28+u*.62;
+      x.save();x.beginPath();x.moveTo(bx,by);x.lineTo(bx+Math.sin(dir-half)*3000,by+Math.cos(dir-half)*3000);x.lineTo(bx+Math.sin(dir+half)*3000,by+Math.cos(dir+half)*3000);x.closePath();
+      x.fillStyle=C.BONE;x.fill();x.clip();
+      text('SEU MOMENTO',540,1010,124,C.INK,800);text('DIANTE DO',540,1150,104,C.INK,800);text('ESPELHO.',540,1290,104,C.GRAPH,800);
+      x.font='500 26px Jost';x.fillStyle=C.INK;x.textAlign='center';x.letterSpacing='1px';x.fillText('●  penteadeiras coutinho',540,1560);x.restore();
+      x.strokeStyle='rgba(87,86,90,.6)';x.lineWidth=10;[dir-half,dir+half].forEach(a=>{x.beginPath();x.moveTo(bx,by);x.lineTo(bx+Math.sin(a)*3000,by+Math.cos(a)*3000);x.stroke()})}
+    ball(bx,by,34,false,on)}
+  else if(t<T_PART){ // cortes rápidos com a palavra
+    const i=Math.min(CUTS.length-1,Math.floor((t-T_CUTS)/CUTd)),k=CUTS[i],lt=(t-T_CUTS-i*CUTd)/CUTd;const im=BG[k];
+    const z=1+.04*lt;x.drawImage(im,(W-W*z)/2,(H-H*z)/2,W*z,H*z);
+    const light=['caneca','sacola','pote','copo','cartao'].includes(k);
+    x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=light?0:30;{const w=CUTW[i];text(w,540,1660,w.length>7?120:150,light?C.INK:C.P,600,'center',-.03)};x.shadowBlur=0;handle(light?C.GRAPH:C.MIST)}
+  else if(t<T_SIGN){ // partículas formam o logo
+    x.fillStyle=C.INK;x.fillRect(0,0,W,H);handle(C.GRAPH);const u=seg(t,T_PART,T_PART+1.5);
+    pts().forEach(p=>{const v=eio(cl((u-p.d*.6)/(1-p.d*.6)));const px=p.sx+(p.tx-p.sx)*v,py=p.sy+(p.ty-p.sy)*v,s=p.sz*(1-v)+6*v;
+      x.fillStyle=p.c?C.STONE:C.MIST;x.fillRect(px-s/2,py-s/2,s,s)});
+    const f=seg(t,T_PART+1.5,T_PART+1.9);if(f>0){x.globalAlpha=f;drawLogo(540,960,900,'clara');x.globalAlpha=1}
+    if(t>T_PART+1.5&&t<T_PART+1.65){x.fillStyle='rgba(251,246,238,'+(1-seg(t,T_PART+1.5,T_PART+1.65))*.5+')';x.fillRect(0,0,W,H)}}
+  else { // assinatura
+    x.fillStyle=C.DARK;x.fillRect(0,0,W,H);const u=eo(seg(t,T_SIGN,T_SIGN+.5));
+    ball(540,700,36*(.6+.4*u),false,.6+.2*Math.sin(t*5));
+    x.globalAlpha=eo(seg(t,T_SIGN+.4,T_SIGN+1));drawLogo(540,960,560,'clara');
+    text('elegância diante do espelho',540,1230,30,C.MIST,400,'center',.12);text('@penteadeirascoutinho',540,1290,24,C.STONE,400,'center',.08);text('identidade visual por NYDE Creative',540,1680,22,C.GRAPH,400,'center',.1);x.globalAlpha=1}
+  x.restore()}
+window.frame=frame;
+window.init=async()=>{await document.fonts.load('800 100px Jost');await document.fonts.load('400 20px Jost');
+  await Promise.all(BGK.map(k=>new Promise(r=>{const i=new Image();i.onload=()=>{BG[k]=i;r()};i.src='bg/'+k+'.jpg'})));await Promise.all([['clara','logo.png']].map(([k,f])=>new Promise(r=>{const i=new Image();i.onload=()=>{LI[k]=i;r()};i.src=f})));pts();return [TOTAL,EVENTS]};
+</script></body></html>
