@@ -59,7 +59,7 @@ im.alpha_composite(lg, ((ph.width-lg.width)//2, (ph.height-lg.height)//2)); save
 ph = Image.open(f"{ST}/p30345423.jpg").convert("RGB")
 lg = L("logo-cafe", 300); lw, lh = lg.size; arr = np.asarray(lg); Rr = 240; out = np.zeros((lh, 2*Rr, 4), np.uint8)
 for X in range(2*Rr):
-    u = (X - Rr) / Rr; src = int(np.arcsin(np.clip(u, -.99, .99)) / (np.pi/2) * (lw/2) * 1.35 + lw/2)
+    u = (X - Rr) / Rr; src = int(np.arcsin(np.clip(u, -.99, .99)) * Rr + lw/2)
     if abs(u) < .95 and 0 <= src < lw: out[:, X] = arr[:, src]
 lay = Image.new("RGBA", ph.size); lay.alpha_composite(Image.fromarray(out, "RGBA"), (780 - Rr, 1490 - lh//2))
 s = np.asarray(ph.convert("L").filter(ImageFilter.GaussianBlur(3)), np.float32)[..., None] / 225

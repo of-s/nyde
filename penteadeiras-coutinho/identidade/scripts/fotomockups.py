@@ -28,13 +28,13 @@ save(ph.crop((60, 0, 1540, 1067)), "faixa-tijolo", (1080, 1350))
 # 2 · caneca: logo curvada no cilindro
 ph = Image.open(f"{ST}/q13360742.jpg").convert("RGB")
 cx, x0, x1, y0, y1 = 806, 532, 1098, 330, 820  # face frontal da caneca
-lg = L("logo-metalica", 270); lw, lh = lg.size
+lg = L("logo-metalica", 330); lw, lh = lg.size
 canvas = Image.new("RGBA", ph.size, (0,0,0,0)); R_ = (x1 - x0) / 2
 arr = np.asarray(lg); out = np.zeros((lh, int(2*R_), 4), np.uint8)
 for X in range(int(2*R_)):
     u = (X - R_) / R_
     if abs(u) >= .98: continue
-    src = int((np.arcsin(u) / (np.pi/2)) * (lw/2) * 1.35 + lw/2)
+    src = int(np.arcsin(u) * R_ + lw/2)  # 1 px de arco = 1 px da logo: sem esticar
     if 0 <= src < lw: out[:, X] = arr[:, src]
 lgc = Image.fromarray(out, "RGBA"); canvas.paste(lgc, (int(cx - R_), (y0 + y1)//2 - lh//2 - 40), lgc)
 s = np.asarray(ph.convert("L").filter(ImageFilter.GaussianBlur(3)), np.float32)[..., None] / 245
