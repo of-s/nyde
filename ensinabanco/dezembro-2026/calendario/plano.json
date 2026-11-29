@@ -1,0 +1,170 @@
+[
+ {
+  "id": "consorcio",
+  "d": 1,
+  "cat": "PP",
+  "cor": null
+ },
+ {
+  "id": "tw-invest",
+  "d": 2,
+  "cat": "TW",
+  "cor": "profundo"
+ },
+ {
+  "id": "vs",
+  "d": 3,
+  "cat": "LT",
+  "cor": null
+ },
+ {
+  "id": "cap",
+  "d": 4,
+  "cat": "DK",
+  "cor": null
+ },
+ {
+  "id": "seguros",
+  "d": 5,
+  "cat": "PP",
+  "cor": null
+ },
+ {
+  "id": "seg-07",
+  "d": 7,
+  "cat": "TW",
+  "cor": "petroleo"
+ },
+ {
+  "id": "dividas",
+  "d": 8,
+  "cat": "LT",
+  "cor": null
+ },
+ {
+  "id": "tw-empresta",
+  "d": 9,
+  "cat": "TW",
+  "cor": "branco"
+ },
+ {
+  "id": "credito",
+  "d": 10,
+  "cat": "DK",
+  "cor": null
+ },
+ {
+  "id": "tw-tiraram",
+  "d": 11,
+  "cat": "TW",
+  "cor": "intenso"
+ },
+ {
+  "id": "invest13",
+  "d": 12,
+  "cat": "LT",
+  "cor": null
+ },
+ {
+  "id": "seg-14",
+  "d": 14,
+  "cat": "TW",
+  "cor": "branco"
+ },
+ {
+  "id": "script",
+  "d": 15,
+  "cat": "PP",
+  "cor": null
+ },
+ {
+  "id": "tw-presente",
+  "d": 16,
+  "cat": "TW",
+  "cor": "profundo"
+ },
+ {
+  "id": "comofoi",
+  "d": 17,
+  "cat": "DK",
+  "cor": null
+ },
+ {
+  "id": "tw-amigo",
+  "d": 18,
+  "cat": "TW",
+  "cor": "branco"
+ },
+ {
+  "id": "comece",
+  "d": 19,
+  "cat": "PP",
+  "cor": null
+ },
+ {
+  "id": "seg-21",
+  "d": 21,
+  "cat": "TW",
+  "cor": "petroleo"
+ },
+ {
+  "id": "negociacao",
+  "d": 22,
+  "cat": "LT",
+  "cor": null
+ },
+ {
+  "id": "tw-ferias",
+  "d": 23,
+  "cat": "TW",
+  "cor": "branco"
+ },
+ {
+  "id": "reel",
+  "d": 23,
+  "cat": "DK",
+  "cor": null
+ },
+ {
+  "id": "vespera",
+  "d": 24,
+  "cat": "OB",
+  "cor": null
+ },
+ {
+  "id": "natal",
+  "d": 25,
+  "cat": "OB",
+  "cor": null
+ },
+ {
+  "id": "retro",
+  "d": 26,
+  "cat": "OB",
+  "cor": null
+ },
+ {
+  "id": "seg-28",
+  "d": 28,
+  "cat": "TW",
+  "cor": "intenso"
+ },
+ {
+  "id": "prepare",
+  "d": 29,
+  "cat": "DK",
+  "cor": null
+ },
+ {
+  "id": "tw-meta",
+  "d": 30,
+  "cat": "TW",
+  "cor": "branco"
+ },
+ {
+  "id": "reveillon",
+  "d": 31,
+  "cat": "OB",
+  "cor": null
+ }
+]

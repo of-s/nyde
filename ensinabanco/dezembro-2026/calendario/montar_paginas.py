@@ -1,0 +1,84 @@
+"""Remonta a página do GitHub e a do artefato a partir de feed.json."""
+import json, re, html, shutil, zipfile
+from pathlib import Path
+from PIL import Image
+B = Path(__file__).resolve().parents[1]; F = json.load(open(B / 'calendario/feed.json'))
+PAGES = [('/home/user/nydeprojetos/ensina-banco', 'github'), ('/tmp/claude-0/-home-user/4a54c211-538d-5ca8-a777-cb74593bf2f6/scratchpad/download-page', 'artifact')]
+WEEKS = [(1, 1, 5, '1 a 5 de dezembro'), (2, 7, 12, '7 a 12 de dezembro'), (3, 14, 19, '14 a 19 de dezembro'), (4, 21, 26, '21 a 26 de dezembro'), (5, 28, 31, '28 a 31 de dezembro')]
+SW = {'Venda': '#0A2E24', 'Humor': '#FFFFFF', 'Motivacional': '#35E08F'}
+def crop34(im):
+    W, H = im.size; th = int(W * 4 / 3)
+    return im.crop((0, (H - th) // 2, W, (H - th) // 2 + th)) if th <= H else im.crop(((W - int(H * .75)) // 2, 0, (W - int(H * .75)) // 2 + int(H * .75), H))
+for root, mode in PAGES:
+    R = Path(root); s = (R / 'index.html').read_text()
+    # arquivos
+    for old in list((R / 'img').glob('post-*')) + [R / 'img/serie-sarcasmo', R / 'img/feed', R / 'img/mosaico']: shutil.rmtree(old, ignore_errors=True)
+    shutil.copytree(B / 'feed', R / 'img/feed', ignore=shutil.ignore_patterns('LEGENDA.txt'))
+    (R / 'img/mosaico').mkdir()
+    if mode == 'github':
+        for z in list((R / 'dl').glob('post-*.zip')) + list((R / 'dl').glob('ensinabanco-dezembro-semana-*.zip')) + [R / 'dl/serie-sarcasmo.zip']: z.unlink(missing_ok=True)
+        for p in F:
+            with zipfile.ZipFile(R / f"dl/{p['folder']}.zip", 'w') as z:
+                for f in sorted((B / 'feed' / p['folder']).iterdir()): z.write(f, f.name)
+        for n, a, b, _ in WEEKS:
+            with zipfile.ZipFile(R / f'dl/ensinabanco-dezembro-semana-{n}.zip', 'w') as z:
+                for p in F:
+                    if a <= p['d'] <= b:
+                        for f in sorted((B / 'feed' / p['folder']).iterdir()): z.write(f, f"{p['folder']}/{f.name}")
+    MZ = []
+    for p in F:
+        src = B / 'feed' / p['folder'] / ('reels-central-animado-capa.png' if p['id'] == 'reel' else 'slide-01.png')
+        crop34(Image.open(src).convert('RGB')).resize((360, 480), Image.LANCZOS).save(R / f"img/mosaico/{p['folder']}.jpg", quality=84)
+        MZ.append(dict(d=p['d'], w=p['wd'], src=f"img/mosaico/{p['folder']}.jpg", t=p['title'], k='reel' if p['id'] == 'reel' else ('car' if p['n'] > 1 else 'img')))
+    def btn(cls, src, name, label):
+        return (f'<button type="button" class="{cls}" data-file="{src}" data-name="{name}">{label}</button>' if mode == 'artifact'
+                else f'<a class="{cls}" href="{src}" download="{name}">{label}</a>')
+    def post(p, i):
+        base = f"img/feed/{p['folder']}"
+        if p['id'] == 'reel':
+            vid = f'{base}/reels-central-animado.mp4'
+            strip = (f'<figure class="slide" style="flex:0 0 clamp(200px,40vw,300px)"><video src="{vid}" poster="{base}/reels-central-animado-capa.png" controls playsinline preload="none" '
+                     'style="width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block"></video><figcaption><span>Toque para assistir com som</span></figcaption></figure>')
+            act = btn('btn', vid, 'ensinabanco-central-animado.mp4', 'Baixar Reels (.mp4)')
+        else:
+            strip = ''.join(f'<figure class="slide"><img src="{base}/slide-{k:02d}.png" alt="{html.escape(p["title"])}, slide {k}" loading="lazy" width="1080" height="1350"><figcaption><span>{k}/{p["n"]}</span>'
+                            + btn('btn ghost', f'{base}/slide-{k:02d}.png', f"{p['folder']}-{k:02d}.png", 'Baixar') + '</figcaption></figure>' for k in range(1, p['n'] + 1))
+            if p['n'] > 1:
+                act = (f'<button type="button" class="btn" data-zip="{p["folder"]}" data-name="{p["folder"]}.zip">Baixar post ({p["n"]} PNG, .zip)</button>' if mode == 'artifact'
+                       else f'<a class="btn" href="dl/{p["folder"]}.zip" download>Baixar post ({p["n"]} PNG, .zip)</a>')
+            else:
+                act = btn('btn', f'{base}/slide-01.png', f"{p['folder']}.png", 'Baixar post (PNG)')
+        cor = f'<span class="tag">{p["cor"]}</span>' if p.get('cor') else ''
+        return (f'<section class="post" id="post-{p["folder"]}" data-slug="{p["folder"]}">\n <header class="phead"><div class="date"><b>{p["d"]}/12</b><span>{p["wd"]}{p["hora"]}</span></div>'
+                f'<div class="pinfo"><h2>{html.escape(p["title"])}</h2><div class="tags"><span class="tag cat">{p["cat"]}</span><span class="tag">{p["fmt"]}{" · " + str(p["n"]) + " slides" if p["n"] > 1 else ""}</span>{cor}</div></div>'
+                f'<div class="pact">{act}</div></header>\n <div class="strip">{strip}</div>\n'
+                f' <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-{i}">{html.escape(p["cap"])}</pre><button type="button" class="btn ghost copy" data-copy="cap-{i}">Copiar legenda</button></details>\n</section>\n')
+    weeks = ''
+    for n, a, b, lab in WEEKS:
+        dl = (f'<a class="wkdl" href="dl/ensinabanco-dezembro-semana-{n}.zip" download>⬇ Baixar semana {n} (.zip)</a>' if mode == 'github' else '')
+        weeks += f'<h3 class="wk" id="semana-{n}">Semana {n} <small>{lab}</small>{dl}</h3>\n' + ''.join(post(p, i) for i, p in enumerate(F) if a <= p['d'] <= b)
+    # pedaços que ficam
+    i_cen = s.index('<h3 class="wk" id="central">'); j_cen = s.index('<h3 class="wk"', i_cen + 10)
+    central = s[i_cen:j_cen]
+    central = re.sub(r'<section class="post" id="post-central-animado".*?</section>\n', '', central, flags=re.S)
+    i_rv = s.index('<section class="post" id="post-reserva-versus"'); j_rv = s.index('</section>', i_rv) + len('</section>\n')
+    versus = s[i_rv:j_rv]
+    rest = [('tw-horoscopo', 'Horóscopo'), ('tw-13-de-paciencia', '13º de paciência')]
+    figs = ''.join(f'<figure class="slide"><img src="img/reserva-tweets/{f}.png" alt="{t}" loading="lazy" width="1080" height="1350"><figcaption><span>{t}</span>' + btn('btn ghost', f'img/reserva-tweets/{f}.png', f'{f}.png', 'Baixar') + '</figcaption></figure>' for f, t in rest)
+    reserva = ('<h3 class="wk" id="reserva">⭐ Banco de reserva <small>para stories ou trocar algum post</small></h3>\n' + versus +
+               '<section class="post" id="post-reserva-tweets" data-slug="reserva-tweets">\n <header class="phead"><div class="date"><b>2</b><span>tweets</span></div><div class="pinfo"><h2>Tweets de reserva</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">para stories</span></div></div></header>\n'
+               f' <div class="strip">{figs}</div>\n</section>\n')
+    i_mz = s.index('<h3 class="wk" id="mosaico">'); j_mz = s.index('<h3 class="wk" id="semana-1">')
+    mosaico = s[i_mz:j_mz]
+    head = s[:i_mz]; tail = s[s.index('</div>\n<div class="lb"'):]
+    nav = ('<nav class="nav" aria-label="Seções"><div class="in">' + ''.join(f'<a href="#{i}" data-sec="{i}"><b>{a}</b><span>{b}</span></a>' for i, a, b in
+           [('mosaico', '🧩 Mosaico', 'prévia do feed'), ('semana-1', 'Semana 1', '1 a 5/12'), ('semana-2', 'Semana 2', '7 a 12/12'), ('semana-3', 'Semana 3', '14 a 19/12'),
+            ('semana-4', 'Semana 4', '21 a 26/12'), ('post-26-retro', '📰 Manchetes', 'retrospectiva 26/12'), ('semana-5', 'Semana 5', '28 a 31/12'),
+            ('central', '📱 Central', 'vídeos do app'), ('reserva', '⭐ Reserva', 'mais opções')]) + '</div></nav>')
+    head = re.sub(r'<nav class="nav".*?</nav>', nav, head, flags=re.S)
+    head = re.sub(r'(<p class="lead">).*?(</p>)', r'\1Os 28 posts de dezembro em PNG 1080x1350, na ordem do calendário. Segunda-feira é sempre motivacional. Use o menu para ir a cada semana; toque na imagem para ampliar.\2', head, count=1, flags=re.S)
+    tail = re.sub(r'const P = \[.*?\];', 'const P = ' + json.dumps(MZ, ensure_ascii=False).replace('<', '\\u003c') + ';', tail, count=1, flags=re.S)
+    tail = tail.replace("Incluir o Reels da Central (15/12)", "Incluir o Reels da Central (23/12)")
+    mosaico = mosaico.replace('Incluir o Reels da Central (15/12)', 'Incluir o Reels da Central (23/12)')
+    (R / 'index.html').write_text(head + mosaico + weeks + central + reserva + tail)
+    print(mode, 'ok')
