@@ -1,0 +1,212 @@
+[
+ {
+  "id": "seg-14",
+  "d": 1,
+  "cat": "TW",
+  "cor": "branco",
+  "prog": true
+ },
+ {
+  "id": "tw-tiraram",
+  "d": 1,
+  "cat": "TW",
+  "cor": "intenso",
+  "prog": true
+ },
+ {
+  "id": "nubank",
+  "d": 2,
+  "cat": "PP",
+  "cor": null,
+  "prog": true
+ },
+ {
+  "id": "vs-retro",
+  "d": 3,
+  "cat": "VS",
+  "cor": null,
+  "prog": true
+ },
+ {
+  "id": "vs",
+  "d": 3,
+  "cat": "VS",
+  "cor": null,
+  "prog": true
+ },
+ {
+  "id": "tw-empresta",
+  "d": 4,
+  "cat": "TW",
+  "cor": "profundo",
+  "prog": false
+ },
+ {
+  "id": "seguros",
+  "d": 5,
+  "cat": "PP",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "seg-07",
+  "d": 7,
+  "cat": "TW",
+  "cor": "petroleo",
+  "prog": true
+ },
+ {
+  "id": "dividas",
+  "d": 8,
+  "cat": "LT",
+  "cor": null,
+  "prog": true
+ },
+ {
+  "id": "tw-presente",
+  "d": 9,
+  "cat": "TW",
+  "cor": "petroleo",
+  "prog": false
+ },
+ {
+  "id": "cap",
+  "d": 10,
+  "cat": "DK",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "consorcio",
+  "d": 11,
+  "cat": "PP",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "invest13",
+  "d": 12,
+  "cat": "LT",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "mot-14",
+  "d": 14,
+  "cat": "TW",
+  "cor": "intenso",
+  "prog": false
+ },
+ {
+  "id": "vs-contagem",
+  "d": 15,
+  "cat": "VS",
+  "cor": null,
+  "prog": true
+ },
+ {
+  "id": "credito",
+  "d": 16,
+  "cat": "DK",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "script",
+  "d": 17,
+  "cat": "PP",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "tw-invest",
+  "d": 18,
+  "cat": "TW",
+  "cor": "profundo",
+  "prog": false
+ },
+ {
+  "id": "negociacao",
+  "d": 19,
+  "cat": "LT",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "seg-21",
+  "d": 21,
+  "cat": "TW",
+  "cor": "petroleo",
+  "prog": false
+ },
+ {
+  "id": "comece",
+  "d": 22,
+  "cat": "PP",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "tw-amigo",
+  "d": 23,
+  "cat": "TW",
+  "cor": "intenso",
+  "prog": false
+ },
+ {
+  "id": "reel",
+  "d": 23,
+  "cat": "DK",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "vespera",
+  "d": 24,
+  "cat": "OB",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "natal",
+  "d": 25,
+  "cat": "OB",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "retro",
+  "d": 26,
+  "cat": "OB",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "seg-28",
+  "d": 28,
+  "cat": "TW",
+  "cor": "intenso",
+  "prog": true
+ },
+ {
+  "id": "prepare",
+  "d": 29,
+  "cat": "DK",
+  "cor": null,
+  "prog": false
+ },
+ {
+  "id": "tw-meta",
+  "d": 30,
+  "cat": "TW",
+  "cor": "branco",
+  "prog": false
+ },
+ {
+  "id": "reveillon",
+  "d": 31,
+  "cat": "OB",
+  "cor": null,
+  "prog": false
+ }
+]

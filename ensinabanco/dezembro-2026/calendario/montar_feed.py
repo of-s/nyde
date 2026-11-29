@@ -3,7 +3,9 @@ import json, re, shutil, datetime
 from pathlib import Path
 B = Path(__file__).resolve().parents[1]; CAL = Path('/tmp/claude-0/-home-user/4a54c211-538d-5ca8-a777-cb74593bf2f6/scratchpad/cal')
 FEED = B / 'feed'; shutil.rmtree(FEED, ignore_errors=True); FEED.mkdir()
-plan = json.load(open(B / 'calendario/plano.json'))
+plan = json.load(open(B / 'calendario/plano2.json'))
+PROGH = {'seg-14': '07:30', 'tw-tiraram': '12:30', 'nubank': '07:30', 'vs-retro': '12:30', 'vs': '12:30', 'seg-07': '07:30', 'dividas': '17:00', 'vs-contagem': '18:00', 'seg-28': '07:30'}
+EXTRA = {'nubank': CAL / 'nubank-thumb.png', 'vs-retro': B / 'reserva/versus/vs-retrospectiva.png', 'vs-contagem': B / 'reserva/versus/vs-contagem-regressiva.png', 'mot-14': CAL / 'mot-14.png'}
 WD = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 SRC = {'consorcio': 'semana-1/post-03-consorcio', 'vs': 'semana-1/post-02-humor-dezembro', 'cap': 'semana-1/post-01-capitalizacao',
        'seguros': 'semana-2/post-08-seguros', 'dividas': 'semana-1/post-04-dividas', 'credito': 'semana-3/post-12-credito-janeiro',
@@ -25,7 +27,8 @@ META = {'consorcio': ('Consórcio para 2027', 'Venda', 'Carrossel'), 'vs': ('Hum
         'tw-invest': ('Tweet: investimento sem risco', 'Humor', 'Tweet'), 'tw-amigo': ('Tweet: amigo secreto', 'Humor', 'Tweet'),
         'tw-ferias': ('Tweet: férias de janeiro', 'Humor', 'Tweet'), 'tw-meta': ('Motivacional da virada', 'Motivacional', 'Tweet'),
         'tw-empresta': ('Tweet: me empresta um dinheiro?', 'Humor', 'Tweet'), 'tw-tiraram': ('Tweet: o banco tirou dinheiro', 'Humor', 'Tweet'),
-        'tw-presente': ('Tweet: presente de Natal', 'Humor', 'Tweet')}
+        'tw-presente': ('Tweet: presente de Natal', 'Humor', 'Tweet'), 'nubank': ('Nubank passou o Bradesco (post próprio)', 'Manchete', 'Carrossel'),
+        'vs-retro': ('Vs: retrospectiva', 'Humor', 'Estático'), 'vs-contagem': ('Vs: faltam 10 dias', 'Humor', 'Estático'), 'mot-14': ('Motivacional da semana', 'Motivacional', 'Tweet')}
 # ---- legendas existentes
 caps = {}
 def grab(b):
@@ -41,13 +44,17 @@ for b in (B / 'serie-sarcasmo/LEGENDAS.md').read_text().split('\n## ')[1:]:
 gen = (B / 'reserva/LEGENDAS.md').read_text().split('## Tweets')[1].split('\n', 1)[1].strip()
 ce = (B.parent / 'central/LEGENDAS.md').read_text().split('## Reels ANIMADO')[1]
 CAP = {k: caps[v.split('/')[1]] for k, v in SRC.items()}
+rvs = (B / 'reserva/LEGENDAS.md').read_text().split('\n## ')[1].split('\n', 1)[1].strip()
+CAP.update({'vs-retro': rvs, 'vs-contagem': rvs, 'nubank': 'Legenda já programada por você no Instagram.',
+            'mot-14': "Segunda-feira de lembrete. 💚\nO resultado que aparece é só a parte final de um caminho cheio de dias difíceis que ninguém viu. Continua.\n\nManda pro colega que está nessa fase."})
 CAP.update({'seg-07': caps['post-05-abertura-semana'], 'seg-14': caps['post-10-abertura-semana'], 'seg-21': caps['post-14-abertura-semana'],
             'seg-28': "Última segunda-feira do ano. 💚\nOlha pra trás: cada cliente atendido, cada meta, cada conversa difícil. 2026 foi construído assim, atendimento por atendimento.\n\nManda pro colega que fez parte desse caminho com você.\n\n#EnsinaBanco #Bancarios #Motivacao #Retrospectiva2026 #GerenteDeRelacionamento",
             'tw-invest': caps['09-investimento-sem-risco'], 'tw-amigo': caps['16-amigo-secreto'], 'tw-ferias': caps['23-ferias-de-janeiro'], 'tw-meta': "Penúltimo dia do ano. 💚\nSe 2027 tem um plano, hoje é um bom dia pra dar o primeiro passo: um curso, um hábito, uma conversa que você vem adiando.\n\nSalva e manda pra quem vai começar junto com você.",
             'tw-empresta': gen, 'tw-tiraram': gen, 'tw-presente': gen, 'reel': grab(ce)})
 # ---- posicionamento: bancos E cooperativas; sempre 5 hashtags
 BASE = ['#EnsinaBanco', '#Bancarios', '#Cooperativismo']
-TAGS = {'consorcio': ['#Consorcio', '#VendaConsultiva'], 'tw-invest': ['#Investimentos', '#Humor'], 'vs': ['#FechamentoDeMeta', '#Humor'],
+TAGS = {'vs-retro': ['#Humor', '#Retrospectiva2026'], 'vs-contagem': ['#Humor', '#FechamentoDeMeta'], 'mot-14': ['#Motivacao', '#Carreira'],
+        'consorcio': ['#Consorcio', '#VendaConsultiva'], 'tw-invest': ['#Investimentos', '#Humor'], 'vs': ['#FechamentoDeMeta', '#Humor'],
         'cap': ['#Capitalizacao', '#DecimoTerceiro'], 'seguros': ['#Seguros', '#VendaConsultiva'], 'seg-07': ['#Motivacao', '#FechamentoDeMeta'],
         'dividas': ['#Renegociacao', '#EducacaoFinanceira'], 'tw-empresta': ['#Humor', '#Dezembro'], 'credito': ['#Credito', '#VendaConsultiva'],
         'tw-tiraram': ['#Humor', '#Atendimento'], 'invest13': ['#Investimentos', '#DecimoTerceiro'], 'seg-14': ['#Motivacao', '#Atendimento'],
@@ -64,6 +71,7 @@ FIX = [('"dezembro no banco"', '"dezembro na agência"'), ('2026 no universo ban
        ('E a Central da Ensina Banco foi feita para isso:', 'E a Central da Ensina Banco foi feita para isso, pra quem atende em banco ou cooperativa:'),
        ('Todo dezembro ele aparece.', 'Todo dezembro ele aparece, no banco e na cooperativa.')]
 for k in list(CAP):
+    if k == 'nubank': continue
     t = CAP[k]
     if k in ('tw-empresta', 'tw-tiraram', 'tw-presente'): t = HUMOR_GEN
     for a, b in FIX: t = t.replace(a, b)
@@ -79,12 +87,14 @@ for p in plan:
     folder = FEED / f"{d:02d}-{p['id']}"; folder.mkdir()
     if p['id'] in SRC:
         for f in sorted((B / SRC[p['id']]).glob('slide-*.png')): shutil.copy(f, folder / f.name)
+    elif p['id'] in EXTRA:
+        shutil.copy(EXTRA[p['id']], folder / 'slide-01.png')
     elif p['id'] == 'reel':
         for f in ('reels-central-animado.mp4', 'reels-central-animado-capa.png'): shutil.copy(B.parent / 'central/reels' / f, folder / f)
     else:
         shutil.copy(CAL / f"{p['id']}.png", folder / 'slide-01.png')
     (folder / 'LEGENDA.txt').write_text(CAP[p['id']] + '\n')
-    hora = '' if p['id'] in ('vespera', 'natal', 'reveillon') else (' · 7h' if p['id'].startswith('seg-') else ' · 17h')
+    hora = (' · programado ' + PROGH[p['id']]) if p['id'] in PROGH else '' if p['id'] in ('vespera', 'natal', 'reveillon') else (' · 7h' if p['id'].startswith('seg-') else ' · 17h')
     n = len(list(folder.glob('slide-*.png')))
     out.append(dict(p, wd=wd, title=t, cat=cat, fmt=fmt, hora=hora, folder=folder.name, n=n, cap=CAP[p['id']]))
     md.append(f"| {d:02d}/12 {wd}{hora} | {t} | {fmt}{' · ' + str(n) + ' slides' if n > 1 else ''} | `feed/{folder.name}/` |")

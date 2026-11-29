@@ -29,7 +29,7 @@ for root, mode in PAGES:
     for p in F:
         src = B / 'feed' / p['folder'] / ('reels-central-animado-capa.png' if p['id'] == 'reel' else 'slide-01.png')
         crop34(Image.open(src).convert('RGB')).resize((360, 480), Image.LANCZOS).save(R / f"img/mosaico/{p['folder']}.jpg", quality=84)
-        MZ.append(dict(d=p['d'], w=p['wd'], src=f"img/mosaico/{p['folder']}.jpg", t=p['title'], k='reel' if p['id'] == 'reel' else ('car' if p['n'] > 1 else 'img')))
+        MZ.append(dict(id=p['folder'], d=p['d'], w=p['wd'], src=f"img/mosaico/{p['folder']}.jpg", t=p['title'], k='reel' if p['id'] == 'reel' else ('car' if p['n'] > 1 else 'img')))
     def btn(cls, src, name, label):
         return (f'<button type="button" class="{cls}" data-file="{src}" data-name="{name}">{label}</button>' if mode == 'artifact'
                 else f'<a class="{cls}" href="{src}" download="{name}">{label}</a>')
@@ -49,7 +49,9 @@ for root, mode in PAGES:
             else:
                 act = btn('btn', f'{base}/slide-01.png', f"{p['folder']}.png", 'Baixar post (PNG)')
         cor = f'<span class="tag">{p["cor"]}</span>' if p.get('cor') else ''
-        return (f'<section class="post" id="post-{p["folder"]}" data-slug="{p["folder"]}">\n <header class="phead"><div class="date"><b>{p["d"]}/12</b><span>{p["wd"]}{p["hora"]}</span></div>'
+        if p['id'] == 'nubank': act = ''
+        act = f'<button type="button" class="btn ghost prog-btn" data-prog="{p["folder"]}" aria-pressed="false">Marcar como programado</button>' + act
+        return (f'<section class="post feedpost" id="post-{p["folder"]}" data-slug="{p["folder"]}" data-prog-id="{p["folder"]}">\n <header class="phead"><div class="date"><b>{p["d"]}/12</b><span>{p["wd"]}{p["hora"]}</span></div>'
                 f'<div class="pinfo"><h2>{html.escape(p["title"])}</h2><div class="tags"><span class="tag cat">{p["cat"]}</span><span class="tag">{p["fmt"]}{" · " + str(p["n"]) + " slides" if p["n"] > 1 else ""}</span>{cor}</div></div>'
                 f'<div class="pact">{act}</div></header>\n <div class="strip">{strip}</div>\n'
                 f' <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-{i}">{html.escape(p["cap"])}</pre><button type="button" class="btn ghost copy" data-copy="cap-{i}">Copiar legenda</button></details>\n</section>\n')
@@ -113,5 +115,39 @@ for root, mode in PAGES:
     tail = re.sub(r'const P = \[.*?\];', 'const P = ' + json.dumps(MZ, ensure_ascii=False).replace('<', '\\u003c') + ';', tail, count=1, flags=re.S)
     tail = tail.replace("Incluir o Reels da Central (15/12)", "Incluir o Reels da Central (23/12)")
     mosaico = mosaico.replace('Incluir o Reels da Central (15/12)', 'Incluir o Reels da Central (23/12)')
-    (R / 'index.html').write_text(head + mosaico + weeks + central + reserva + tail)
+    PROG0 = [p['folder'] for p in F if p.get('prog')]
+    css = """
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+"""
+    js = """<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = %s;
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+""" % json.dumps(PROG0)
+    page_html = head + mosaico + weeks + central + reserva + tail
+    page_html = page_html.replace('</style>', css + '</style>', 1)
+    page_html = page_html.replace("if (p.d === d) f.className = 'new';", "f.dataset.id = p.id; if (p.d === d) f.className = 'new';")
+    page_html = page_html.replace("cnt.textContent = list.length + ' posts em dezembro';", "cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark();")
+    if 'id="prog-count"' not in page_html:
+        page_html = page_html.replace('<p class="lead">', '<p class="progbar" id="prog-count"></p><p class="lead">', 1)
+    k = page_html.rindex('</script>') + len('</script>'); page_html = page_html[:k] + '\n' + js + page_html[k:]
+    (R / 'index.html').write_text(page_html)
     print(mode, 'ok')
