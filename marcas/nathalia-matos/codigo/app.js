@@ -38,6 +38,8 @@ const vids=[];
 files['dl/nathalia-matos-reels-discagem.mp4']='out/rv/nathalia-matos-reels-discagem.mp4';files['img/poster-reels-discagem.jpg']='out/rv/_poster_reels-discagem.jpg';
 files['dl/nathalia-matos-reels-escolha.mp4']='out/rv/nathalia-matos-reels-escolha.mp4';files['img/poster-reels-escolha.jpg']='out/rv/_poster_reels-escolha.jpg';
 files['dl/nathalia-matos-reels-escolhendo.mp4']='out/rv/nathalia-matos-reels-escolhendo.mp4';files['img/poster-reels-escolhendo.jpg']='out/rv/_poster_reels-escolhendo.jpg';
+files['dl/nathalia-matos-reels-sorteio.mp4']='out/rv/nathalia-matos-reels-sorteio.mp4';files['img/poster-reels-sorteio.jpg']='out/rv/_poster_reels-sorteio.jpg';
+vids.push({f:P+'reels-sorteio.mp4',t:'vid',poster:'img/poster-reels-sorteio.jpg',r:'9/16',c:'revel',n:'Escolhendo até parar em um',tip:'A seleção pula entre as fotos, desacelera e para em um olhar · 14 s · com som próprio'});
 vids.push({f:P+'reels-escolhendo.mp4',t:'vid',poster:'img/poster-reels-escolhendo.jpg',r:'9/16',c:'revel',n:'Escolhendo os cílios',tip:'Grade em preto e branco que vai ganhando cor e depois cada resultado em tela cheia · 14 s · com som próprio'});
 vids.push({f:P+'reels-escolha.mp4',t:'vid',poster:'img/poster-reels-escolha.jpg',r:'9/16',c:'revel',n:'Escolha o seu procedimento',tip:'Os 5 procedimentos acendem um por vez com nome e descrição · 15 s · com som próprio'});
 vids.push({f:P+'reels-discagem.mp4',t:'vid',poster:'img/poster-reels-discagem.jpg',r:'9/16',c:'revel',n:'Teclado com os resultados',tip:'O WhatsApp é discado tecla por tecla, cada número mostra uma foto real e a ligação abre os resultados · 16 s · com som de discagem'});
