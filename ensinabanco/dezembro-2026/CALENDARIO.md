@@ -30,5 +30,5 @@ Segunda-feira = motivacional (fixo). Posts às 17h; segundas às 7h.
 | 26/12 Sáb · 17h | Retrospectiva 2026 (manchetes) | Carrossel · 9 slides | `feed/26-retro/` |
 | 28/12 Seg · 7h | Motivacional da semana | Tweet | `feed/28-seg-28/` |
 | 29/12 Ter · 17h | Prepare seu 2027 | Carrossel · 5 slides | `feed/29-prepare/` |
-| 30/12 Qua · 17h | Tweet: meta nova | Tweet | `feed/30-tw-meta/` |
+| 30/12 Qua · 17h | Motivacional da virada | Tweet | `feed/30-tw-meta/` |
 | 31/12 Qui | Feliz 2027 | Carrossel · 4 slides | `feed/31-reveillon/` |

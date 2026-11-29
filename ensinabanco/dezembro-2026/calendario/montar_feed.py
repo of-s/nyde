@@ -23,7 +23,7 @@ META = {'consorcio': ('Consórcio para 2027', 'Venda', 'Carrossel'), 'vs': ('Hum
         'seg-07': ('Motivacional da semana', 'Motivacional', 'Tweet'), 'seg-14': ('Motivacional da semana', 'Motivacional', 'Tweet'),
         'seg-21': ('Motivacional da semana', 'Motivacional', 'Tweet'), 'seg-28': ('Motivacional da semana', 'Motivacional', 'Tweet'),
         'tw-invest': ('Tweet: investimento sem risco', 'Humor', 'Tweet'), 'tw-amigo': ('Tweet: amigo secreto', 'Humor', 'Tweet'),
-        'tw-ferias': ('Tweet: férias de janeiro', 'Humor', 'Tweet'), 'tw-meta': ('Tweet: meta nova', 'Humor', 'Tweet'),
+        'tw-ferias': ('Tweet: férias de janeiro', 'Humor', 'Tweet'), 'tw-meta': ('Motivacional da virada', 'Motivacional', 'Tweet'),
         'tw-empresta': ('Tweet: me empresta um dinheiro?', 'Humor', 'Tweet'), 'tw-tiraram': ('Tweet: o banco tirou dinheiro', 'Humor', 'Tweet'),
         'tw-presente': ('Tweet: presente de Natal', 'Humor', 'Tweet')}
 # ---- legendas existentes
@@ -43,7 +43,7 @@ ce = (B.parent / 'central/LEGENDAS.md').read_text().split('## Reels ANIMADO')[1]
 CAP = {k: caps[v.split('/')[1]] for k, v in SRC.items()}
 CAP.update({'seg-07': caps['post-05-abertura-semana'], 'seg-14': caps['post-10-abertura-semana'], 'seg-21': caps['post-14-abertura-semana'],
             'seg-28': "Última segunda-feira do ano. 💚\nOlha pra trás: cada cliente atendido, cada meta, cada conversa difícil. 2026 foi construído assim, atendimento por atendimento.\n\nManda pro colega que fez parte desse caminho com você.\n\n#EnsinaBanco #Bancarios #Motivacao #Retrospectiva2026 #GerenteDeRelacionamento",
-            'tw-invest': caps['09-investimento-sem-risco'], 'tw-amigo': caps['16-amigo-secreto'], 'tw-ferias': caps['23-ferias-de-janeiro'], 'tw-meta': caps['30-meta-nova'],
+            'tw-invest': caps['09-investimento-sem-risco'], 'tw-amigo': caps['16-amigo-secreto'], 'tw-ferias': caps['23-ferias-de-janeiro'], 'tw-meta': "Penúltimo dia do ano. 💚\nSe 2027 tem um plano, hoje é um bom dia pra dar o primeiro passo: um curso, um hábito, uma conversa que você vem adiando.\n\nSalva e manda pra quem vai começar junto com você.",
             'tw-empresta': gen, 'tw-tiraram': gen, 'tw-presente': gen, 'reel': grab(ce)})
 # ---- posicionamento: bancos E cooperativas; sempre 5 hashtags
 BASE = ['#EnsinaBanco', '#Bancarios', '#Cooperativismo']
@@ -55,7 +55,7 @@ TAGS = {'consorcio': ['#Consorcio', '#VendaConsultiva'], 'tw-invest': ['#Investi
         'tw-amigo': ['#AmigoSecreto', '#Humor'], 'comece': ['#Planejamento2027', '#VendaConsultiva'], 'seg-21': ['#Motivacao', '#FechamentoDeMeta'],
         'negociacao': ['#Negociacao', '#Vendas'], 'tw-ferias': ['#FeriasDeJaneiro', '#Humor'], 'reel': ['#CentralDoGerente', '#Atendimento'],
         'vespera': ['#Natal', '#VesperaDeNatal'], 'natal': ['#FelizNatal', '#Natal2026'], 'retro': ['#Retrospectiva2026', '#MercadoFinanceiro'],
-        'seg-28': ['#Motivacao', '#Retrospectiva2026'], 'prepare': ['#Planejamento2027', '#Carreira'], 'tw-meta': ['#Meta2027', '#AnoNovo'],
+        'seg-28': ['#Motivacao', '#Retrospectiva2026'], 'prepare': ['#Planejamento2027', '#Carreira'], 'tw-meta': ['#Motivacao', '#AnoNovo'],
         'reveillon': ['#FelizAnoNovo', '#Meta2027']}
 HUMOR_GEN = "Quem trabalha em banco ou cooperativa já viveu isso. 😂\nComenta \"eu\" se já passou por essa e marca o colega."
 FIX = [('"dezembro no banco"', '"dezembro na agência"'), ('2026 no universo bancário', '2026 em bancos e cooperativas'),
