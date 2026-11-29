@@ -221,8 +221,8 @@ sempre *aprendendo*.</textarea></label>
     </div>
     <label for="fFoto">Foto de fundo (nos estilos Foto, Papel, À mão e Revista)<select id="fFoto"></select></label>
     <div class="row2">
-      <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Matos"></label>
-      <label for="fCargo">Cargo ou frase curta<input id="fCargo" type="text" value="Mercado financeiro · Pessoas · Negócios"></label>
+      <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Guimarães"></label>
+      <label for="fCargo">Cargo ou frase curta<input id="fCargo" type="text" value="Gerente de Relacionamento · C-Pro R"></label>
     </div>
     <label for="fLi">Seu LinkedIn (aparece no rodapé de todos os posts; deixe vazio para tirar)<input id="fLi" type="text" value="in/stephanyguimaraes"></label>
     <p class="hint">Nome, cargo e LinkedIn aparecem em todos os banners. Ficam salvos neste aparelho.</p>
@@ -445,7 +445,7 @@ const fullCap=p=>(p.au?'“'+p.t.replace(/\*/g,'').replace(/\n/g,' ')+'” ('+p.
 
 /* ---------- configurações ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('stl_'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('stl_'+k,v)}catch(e){}}};
-const cfg={nome:store.get('nome','Stephany Matos'),cargo:store.get('cargo','Mercado financeiro · Pessoas · Negócios'),li:store.get('li','in/stephanyguimaraes')};
+const cfg={nome:store.get('nome2','Stephany Guimarães'),cargo:store.get('cargo2','Gerente de Relacionamento · C-Pro R'),li:store.get('li','in/stephanyguimaraes')};
 let CUR_W=1080;
 let ver=0;
 
@@ -1032,7 +1032,7 @@ function drawPrev(){
 ['fFrase','fCat','fEst','fFoto','fPal','fFo'].forEach(id=>$(id).addEventListener('input',drawPrev));
 let cfgT;
 ['fNome','fCargo','fLi'].forEach(id=>$(id).addEventListener('input',()=>{
-  cfg.nome=$('fNome').value.trim()||'Seu nome';cfg.cargo=$('fCargo').value.trim();cfg.li=$('fLi').value.trim();store.set('nome',cfg.nome);store.set('cargo',cfg.cargo);store.set('li',cfg.li);
+  cfg.nome=$('fNome').value.trim()||'Seu nome';cfg.cargo=$('fCargo').value.trim();cfg.li=$('fLi').value.trim();store.set('nome2',cfg.nome);store.set('cargo2',cfg.cargo);store.set('li',cfg.li);
   drawPrev();clearTimeout(cfgT);cfgT=setTimeout(()=>{ver++;thumbCache.clear();refreshLists();renderCapas();},400);
 }));
 segBind('fmtCriar',()=>fmtC,v=>{fmtC=v;drawPrev();});
