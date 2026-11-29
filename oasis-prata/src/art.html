@@ -29,6 +29,11 @@ body{background:transparent}
 const SH=window.SH,[LX,LY,LW,LH]=SH.LB,[MX,MY,MW,MH]=SH.MB;
 const COL={preto:'#141414',osso:'#F4F2ED',branco:'#FFFFFF',musgo:'#565A3A',prata:'#BFC1C0',grafite:'#3A3A38',areia:'#B6966E',pc:'#DCDDDA'};
 const logo=(c,w)=>`<svg width="${w}" height="${w*LH/LW}" viewBox="${LX} ${LY} ${LW} ${LH}"><path fill="${c}" fill-rule="evenodd" d="${SH.LOGO}"/></svg>`;
+const [AX,AY,AW,AH]=SH.AB;
+// letra A da marca dentro do texto: {A} sem acento, {Á} com acento (altura da maiúscula da Cormorant)
+const GA=`<svg class="ga" viewBox="${AX} ${AY} ${AW} ${AH}" style="height:.67em;width:${(.67*AW/AH).toFixed(3)}em;vertical-align:0;margin:0 .02em;fill:currentColor;overflow:visible"><path fill-rule="evenodd" d="${SH.ANA}"/></svg>`;
+const GAA=`<svg class="ga" viewBox="${MX} ${MY} ${MW} ${MH}" style="height:${(.67*MH/AH).toFixed(3)}em;width:${(.67*MW/AH).toFixed(3)}em;vertical-align:0;margin:0 .02em;fill:currentColor;overflow:visible"><path fill-rule="evenodd" d="${SH.MONO}"/></svg>`;
+const glyphs=h=>h.replace(/\{[Aa]\}/g,GA).replace(/\{Á\}/g,GAA);
 const mono=(c,h)=>`<svg width="${h*MW/MH}" height="${h}" viewBox="${MX} ${MY} ${MW} ${MH}"><path fill="${c}" fill-rule="evenodd" d="${SH.MONO}"/></svg>`;
 const ink=bg=>bg==='preto'||bg==='musgo'?COL.osso:COL.preto;
 const foto=(f,pos)=>`<div class="ph" style="background-image:url(fotos/${f}.jpg);background-position:${pos||'50% 30%'}"></div>`;
@@ -49,8 +54,12 @@ const icon=(k,c,s,sw=2.2)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100
 const K={
 fotoLogo:p=>`${foto(p.foto,p.pos)}<div class="shade"></div>
  <div class="abs cen" style="bottom:76px;color:#fff;display:flex;flex-direction:column;align-items:center"><p class="ey" style="opacity:.9">${p.ey}</p><p class="ttl" style="font-size:62px;margin:20px 110px 0;max-width:860px">${p.t}</p><div class="lg" style="margin-top:44px">${logo('#fff',200)}</div></div>`,
+fraseA:p=>{const c=ink(p.bg);return `<div class="abs cen" style="top:150px;color:${c}"><p class="ey" style="font-size:22px;opacity:.7">${p.ey||''}</p><div class="rule" style="width:60px;margin-top:30px"></div></div>
+ <div class="abs" style="left:100px;right:100px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;color:${c}"><p class="ttl" style="font-size:${p.fs||120}px">${p.t}</p></div>
+ ${p.sub?`<div class="abs cen" style="bottom:230px;color:${c}"><p style="font:300 30px Jost;opacity:.75">${p.sub}</p></div>`:''}
+ <div class="abs cen lg" style="bottom:110px">${logo(c,200)}</div>`},
 frase:p=>{const c=ink(p.bg);return `${pattern(c,1080,1350,180,70,.07,[90,330,990,1040])}
- <div class="abs cen lg" style="top:120px">${mono(c,120)}</div>
+ ${/\{[AaÁ]\}/.test(p.t)?'':`<div class="abs cen lg" style="top:120px">${mono(c,120)}</div>`}
  <div class="abs cen" style="top:470px;color:${c}"><p class="ttl" style="font-size:118px;margin:0 90px">${p.t}</p>${p.sub?`<p class="ey" style="font-size:22px;margin-top:46px;opacity:.75">${p.sub}</p>`:''}</div>
  <div class="abs cen lg" style="bottom:110px">${logo(c,230)}</div>`},
 colecoes:p=>{const cs=[['alura','Alura'],['street','Street'],['glow','Glow'],['aura','Aura']];return `
@@ -137,7 +146,7 @@ sNatal:p=>`${foto(p.foto,p.pos)}<div class="abs" style="inset:0;background:linea
  <div class="abs cen" style="top:1000px;color:#fff"><p class="ey">Natal</p><p class="ttl" style="font-size:88px;margin-top:16px">Garanta o <i>presente</i></p><p style="font:300 32px Jost;margin-top:18px;opacity:.85">com antecedência, pra chegar a tempo</p></div>
  <div class="abs" style="left:240px;right:240px;top:1310px;height:130px;border:2px dashed rgba(255,255,255,.6);border-radius:70px;display:flex;align-items:center;justify-content:center"><p class="ey" style="font-size:20px;color:rgba(255,255,255,.8)">link ou contagem aqui</p></div>
  <div class="abs cen lg" style="bottom:300px">${logo('#fff',200)}</div>`,
-sFrase:p=>{const c=ink(p.bg);return `${pattern(c,1080,1920,180,70,.07,[60,560,1020,1360])}<div class="abs cen" style="top:640px;color:${c}"><div class="lg">${mono(c,130)}</div><p class="ttl" style="font-size:140px;margin-top:50px">${p.t}</p></div><div class="abs cen lg" style="bottom:340px">${logo(c,220)}</div>`},
+sFrase:p=>{const c=ink(p.bg);return `${pattern(c,1080,1920,180,70,.07,[60,560,1020,1360])}<div class="abs cen" style="top:640px;color:${c}"><div class="lg">${/\{[AaÁ]\}/.test(p.t)?'':mono(c,130)}</div><p class="ttl" style="font-size:140px;margin-top:50px">${p.t}</p></div><div class="abs cen lg" style="bottom:340px">${logo(c,220)}</div>`},
 sSemana:p=>`<div class="abs cen" style="top:300px"><p class="ey" style="color:var(--mute)">Segunda-feira</p><p class="ttl" style="font-size:100px;margin-top:16px">Novidades <i>da semana</i></p></div>
  <div class="abs" style="left:110px;right:110px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:22px">${['f05','f04','f11','f13'].map(f=>`<div style="position:relative;height:440px;border-radius:26px;overflow:hidden">${foto(f,'50% 25%')}</div>`).join('')}</div>
  <div class="abs cen" style="top:1600px"><p style="font:300 32px Jost;color:var(--grafite)">tudo no site · link na bio</p></div>
@@ -149,7 +158,7 @@ previaDestaques:p=>`<div class="abs cen" style="top:110px"><p class="ey" style="
 };
 const id=new URLSearchParams(location.search).get("id"),p=PIECES.find(x=>x.id===id);const st=document.getElementById('st');
 st.style.width=p.w+'px';st.style.height=p.h+'px';st.className='bg-'+(p.bg||'preto');
-st.innerHTML=K[p.k](p);
+st.innerHTML=glyphs(K[p.k](p));
 </script>
 <script src="html-to-image.js"></script>
 <script>
