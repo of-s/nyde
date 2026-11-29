@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Special+Elite&display=swap">
 <style>
 /* Layout: app de celular com 5 abas fixas embaixo; banners desenhados em canvas na paleta café, caramelo, areia, creme e branco */
 :root{
@@ -127,6 +127,13 @@ h2{font-size:30px}
 .estilos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .estilos::-webkit-scrollbar{display:none}
 .estilos .pill{padding:6px 12px;font-size:12px}
+.fotos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.fotos::-webkit-scrollbar{display:none}
+.fotos .ft{flex:none;width:44px;height:55px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:var(--areia)}
+.fotos .ft.on{border-color:var(--cafe)}
+.fotos .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.cred{font-size:11.5px;color:var(--mute);line-height:1.5;margin-top:16px;text-align:center}
+.cred a{color:var(--marrom)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cafe);color:var(--creme);padding:10px 16px;border-radius:999px;font-size:13px;z-index:40;max-width:90vw;text-align:center}
 .toast[hidden]{display:none!important}
 @media (min-width:560px){.posts{grid-template-columns:repeat(4,1fr)}}
@@ -145,13 +152,13 @@ h2{font-size:30px}
   <div class="hero">
     <span class="rot">LinkedIn · marrom e branco</span>
     <h1 style="margin-top:10px">Seu <i>estúdio</i> de posts</h1>
-    <p class="lead">Frases de motivação, humor e crescimento prontas para postar, com legenda e agenda. Toque em qualquer banner para ver, trocar o estilo e salvar.</p>
+    <p class="lead">Frases com foto real de fundo, do jeito que a gente posta no dia a dia, mais motivação, humor e crescimento. Toque em qualquer banner para trocar o estilo, a foto e salvar.</p>
   </div>
   <span class="rot">Post de hoje</span>
   <button class="hoje" id="hoje" type="button"></button>
   <div class="grade">
     <a class="btn" href="#agenda"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span><span class="tt">Agenda</span><span class="ds">Seg, qua e sex até janeiro, com legenda</span></a>
-    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">38 banners em 6 estilos</span></a>
+    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">54 banners, 16 com foto real</span></a>
     <a class="btn" href="#capas"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="7" cy="14.5" r="2.2"/></svg></span><span class="tt">Capas</span><span class="ds">Banner do topo do perfil</span></a>
     <a class="btn" href="#criar"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="tt">Criar</span><span class="ds">Escreva a sua frase e gere o banner</span></a>
   </div>
@@ -161,7 +168,7 @@ h2{font-size:30px}
 <section class="view" id="v-agenda" hidden>
   <div class="head"><span class="rot">Plano de postagem</span><h2>O que postar <i>cada dia</i></h2>
   <p class="lead">Três posts por semana, alternando claro e escuro para o perfil ficar harmônico.</p></div>
-  <div class="dica"><b>Ritmo:</b> segunda é motivação, quarta é crescimento, sexta é humor. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
+  <div class="dica"><b>Ritmo:</b> segunda é o post com foto, quarta é crescimento, sexta é humor. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
   <div id="agenda"></div>
 </section>
 
@@ -175,6 +182,7 @@ h2{font-size:30px}
   </div>
   <div class="posts" id="grid"></div>
   <div class="acts" style="margin-top:18px"><button class="ghost" type="button" id="salvarTodos">Salvar todos deste filtro</button></div>
+  <p class="cred">Fotos do <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, de uso gratuito. Créditos no arquivo creditos-fotos.txt.</p>
 </section>
 
 <!-- CAPAS -->
@@ -189,11 +197,13 @@ h2{font-size:30px}
   <div class="head"><span class="rot">Editor</span><h2>Crie o seu <i>banner</i></h2></div>
   <div class="form">
     <label for="fFrase">Frase (coloque *asteriscos* na palavra que vai ganhar destaque)
-      <textarea id="fFrase">Todo dia é uma chance de *recomeçar*.</textarea></label>
+      <textarea id="fFrase">um dia de cada vez.
+sem pressa, mas sem *parar*.</textarea></label>
     <div class="row2">
-      <label for="fCat">Tema<select id="fCat"><option value="motivacao">Motivação</option><option value="humor">Humor</option><option value="crescimento">Crescimento</option></select></label>
+      <label for="fCat">Tema<select id="fCat"><option value="organico">Com foto</option><option value="motivacao">Motivação</option><option value="humor">Humor</option><option value="crescimento">Crescimento</option></select></label>
       <label for="fEst">Estilo<select id="fEst"></select></label>
     </div>
+    <label for="fFoto">Foto de fundo (nos estilos Foto, Papel, À mão e Revista)<select id="fFoto"></select></label>
     <div class="row2">
       <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Guimarães"></label>
       <label for="fCargo">Cargo ou frase curta<input id="fCargo" type="text" value="Design · Marca · Crescimento"></label>
@@ -224,6 +234,7 @@ h2{font-size:30px}
   <div class="panel">
     <span class="ct" id="fsCat"></span>
     <div class="estilos" id="fsEst"></div>
+    <div class="fotos" id="fsFoto"></div>
     <div class="cap" id="fsCap"></div>
     <button class="mais" type="button" id="fsMais">+ Ver legenda completa</button>
     <div class="acts" style="justify-content:flex-start;margin-top:2px">
@@ -241,15 +252,47 @@ h2{font-size:30px}
 const C={cafe:'#3A2A21',cafe2:'#4A3529',marrom:'#6E4B37',caramelo:'#B07D5B',ouro:'#C29A6B',areia:'#E6D6C6',creme:'#F6F0E8',branco:'#FFFFFF',mute:'#8C7B6E',linha:'#E3D6C8'};
 
 const CATS={
+  organico:{nome:'Com foto',rot:'',tags:'#Carreira #DesenvolvimentoPessoal #Constancia #Motivacao #LinkedInBrasil'},
   motivacao:{nome:'Motivação',rot:'MOTIVAÇÃO',tags:'#Motivacao #Carreira #Mindset #Desenvolvimento #LinkedInBrasil'},
   humor:{nome:'Humor',rot:'HUMOR CORPORATIVO',tags:'#VidaCorporativa #HumorNoTrabalho #Trabalho #Carreira #LinkedInBrasil'},
   crescimento:{nome:'Crescimento',rot:'CRESCIMENTO',tags:'#CrescimentoProfissional #Carreira #Aprendizado #Lideranca #LinkedInBrasil'},
   datas:{nome:'Datas',rot:'DATA ESPECIAL',tags:'#FimDeAno #Gratidao #Carreira #NovoCiclo #LinkedInBrasil'}
 };
 
-const ESTILOS={creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
+const ESTILOS={foto:'Foto',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
+const FOTO_ST=['foto','nota','escrito','revista'];
+const FOTOS=[
+ {k:'p1',id:8516749,tone:'claro',zone:'top'},{k:'p2',id:25685899,tone:'claro',zone:'top'},{k:'p3',id:4226806,tone:'claro',zone:'top'},
+ {k:'p4',id:28584802,tone:'claro',zone:'top'},{k:'p5',id:7794364,tone:'claro',zone:'center'},{k:'p6',id:18358732,tone:'claro',zone:'center'},
+ {k:'p7',id:733852,tone:'claro',zone:'bottom'},{k:'p8',id:6423451,tone:'claro',zone:'top'},{k:'p9',id:28941794,tone:'escuro',zone:'top'},
+ {k:'p10',id:34621046,tone:'escuro',zone:'top'},{k:'p11',id:24285683,tone:'escuro',zone:'center',busy:1},{k:'p12',id:4901050,tone:'escuro',zone:'bottom',busy:1},
+ {k:'p13',id:5717444,tone:'escuro',zone:'center',busy:1},{k:'p14',id:29957856,tone:'escuro',zone:'center',busy:1},{k:'p15',id:15800092,tone:'claro',zone:'center',busy:1},
+ {k:'p16',id:26647836,tone:'claro',zone:'center',busy:1},{k:'p17',id:4284574,tone:'escuro',zone:'top'},{k:'p18',id:8641296,tone:'claro',zone:'bottom'}
+];
+const FK=Object.fromEntries(FOTOS.map(f=>[f.k,f]));
+const IMG={};
+function loadFotos(){return Promise.all(FOTOS.map(f=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[f.k]=im;r();};im.onerror=()=>r();im.src='fotos/'+f.k+'.jpg';})));}
+
 
 const RAW={
+organico:[
+['ainda tô aprendendo.\ne tá tudo *bem*.','Por muito tempo achei que precisava saber tudo antes de me posicionar. Hoje entendo que aprender em público também é crescer.\n\nO que você está aprendendo agora?','foto','p2'],
+['hoje eu escolhi fazer o simples *bem feito*.','Nem todo dia dá pra fazer algo grandioso. Mas dá pra fazer o básico com capricho, e isso já muda muita coisa.\n\nQual foi o simples bem feito do seu dia?','nota','p14'],
+['não foi rápido.\nmas foi *meu*.','Teve atalho que eu não peguei e etapa que demorou mais do que eu queria. Mesmo assim, cada parte do caminho tem a minha cara.\n\nO que você construiu devagar e hoje tem orgulho?','escrito','p6'],
+['devagar também *chega*.','Às vezes a gente olha pro lado e acha que tá atrasado. Mas cada um tem a sua estrada e o seu tempo.\n\nVocê também se cobra demais com prazo?','foto','p9'],
+['tem dia que a vitória é só ter *aparecido*.','Nem todo dia rende. Tem dia que o máximo possível é cumprir o combinado e seguir. E isso também conta.\n\nComo foi o seu dia hoje?','revista','p3'],
+['a gente cresce no que *ninguém tá vendo*.','Estudo, treino, conversa difícil, recomeço. Quase nada disso aparece no feed, mas é onde a mudança acontece de verdade.\n\nQual parte do seu processo ninguém vê?','foto','p17'],
+['menos pressa,\nmais *presença*.','Tô tentando fazer uma coisa de cada vez, com atenção de verdade. Tem me deixado mais leve e, curiosamente, mais produtiva.\n\nVocê consegue desligar o modo correria?','foto','p1'],
+['eu não sei tudo.\nmas sei por onde *começar*.','Não ter todas as respostas não me impede de dar o primeiro passo. A clareza vem com o movimento.\n\nQual é o primeiro passo que você vem adiando?','nota','p13'],
+['um café, uma meta,\num passo de *cada vez*.','Minha rotina de segunda: café, lista curta e uma prioridade só. Funciona melhor do que qualquer plano gigante.\n\nComo você começa a sua semana?','foto','p10'],
+['o que é seu tá sendo construído.\ncom *calma*.','Tem coisa que não aparece de um dia pro outro. Mas tá ali, tomando forma, um pouco a cada semana.\n\nO que você está construindo agora?','escrito','p5'],
+['fiz com medo *mesmo*.','Se eu fosse esperar o medo passar, ainda estaria no mesmo lugar. Fui com ele do lado e deu certo.\n\nQual foi a última coisa que você fez com medo?','foto','p8'],
+['descansar também faz parte do *trabalho*.','Aprendi que pausa não é preguiça. É o que me permite voltar com a cabeça boa e ideias melhores.\n\nVocê tem respeitado o seu descanso?','revista','p16'],
+['nem todo progresso é *visível*.','Às vezes parece que nada mudou. Aí você olha pra trás e percebe o quanto já andou.\n\nO que mudou em você esse ano?','foto','p4'],
+['começar de novo não é voltar pro *zero*.','Recomeçar com tudo o que eu já aprendi é bem diferente de começar do nada. A experiência vem junto.\n\nVocê já recomeçou alguma coisa?','nota','p11'],
+['o básico, todo dia,\nmuda *tudo*.','Responder com atenção, entregar no prazo, aprender um pouco por dia. Parece pouco, mas é isso que constrói confiança.\n\nQual hábito simples mais te ajuda no trabalho?','foto','p7'],
+['constância vale mais que *intensidade*.','Prefiro fazer um pouco todo dia do que muito de vez em quando. É o ritmo que se sustenta.\n\nVocê é mais de constância ou de arrancada?','nota','p15']
+],
 motivacao:[
 ['Ninguém vê os bastidores. Mas é lá que *tudo* acontece.','O resultado que aparece no feed é só a ponta. O que sustenta é o que ninguém aplaude: estudo, treino, recomeço.\n\nQual bastidor seu ninguém conhece?'],
 ['Começa com o que você tem. O resto a gente *aprende* no caminho.','Esperar o cenário perfeito é o jeito mais elegante de não sair do lugar. Começa pequeno, ajusta depois.\n\nO que você está adiando esperando estar pronto?'],
@@ -297,10 +340,10 @@ datas:[
 ['2027 chegou. Página em branco e caneta na *mão*.','Ano novo, mesma vontade de crescer e mais clareza sobre o caminho.\n\nQual é a sua palavra para 2027?']
 ]};
 
-const STY={motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
+const STY={organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
 const POSTS=[];
 Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
-  POSTS.push({id:cat[0]+(i+1),cat,t:r[0],cap:r[1],st:STY[cat][i%STY[cat].length],n:i+1});
+  POSTS.push({id:cat[0]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(POSTS.length*7)%FOTOS.length].k,n:i+1});
 }));
 const byId=Object.fromEntries(POSTS.map(p=>[p.id,p]));
 const fullCap=p=>p.t.replace(/\*/g,'').replace(/\n/g,' ')+'\n\n'+p.cap+'\n\n'+CATS[p.cat].tags;
@@ -324,6 +367,8 @@ function tokens(text){
   end();return words;
 }
 function fontFor(fam,it,s){
+  if(fam==='type') return `400 ${s}px "Special Elite", "Courier New", monospace`;
+  if(fam==='hand') return `500 ${s}px Caveat, "Segoe Print", cursive`;
   if(it) return `italic 500 ${Math.round(s*(fam==='sans'?1.16:1))}px "Cormorant Garamond", Georgia, serif`;
   return fam==='sans'?`300 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`:`500 ${s}px "Cormorant Garamond", Georgia, serif`;
 }
@@ -378,7 +423,66 @@ function grain(ctx,W,H,a){
 }
 function label(ctx,text,x,y,color,align){ctx.fillStyle=color;ctx.font='400 22px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';return spaced(ctx,text,x,y,6,align||'left');}
 
+function photo(ctx,k,x,y,w,h){
+  const im=IMG[k];if(!im){ctx.fillStyle=C.areia;ctx.fillRect(x,y,w,h);return;}
+  const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;
+  ctx.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);
+}
+function smallSig(ctx,x,y,align,color){
+  ctx.save();ctx.globalAlpha=.85;ctx.fillStyle=color;ctx.font='400 20px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';
+  spaced(ctx,cfg.nome.toUpperCase(),x,y,4,align);ctx.restore();
+}
+function torn(ctx,x,y,w,h,seed){
+  let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  ctx.beginPath();ctx.moveTo(x,y+rnd()*6);
+  for(let i=1;i<=40;i++)ctx.lineTo(x+w*i/40,y+(rnd()*14-4));
+  for(let i=1;i<=14;i++)ctx.lineTo(x+w+(rnd()*4-2),y+h*i/14);
+  for(let i=39;i>=0;i--)ctx.lineTo(x+w*i/40,y+h+(rnd()*16-6));
+  for(let i=13;i>=1;i--)ctx.lineTo(x+(rnd()*4-2),y+h*i/14);
+  ctx.closePath();
+}
+function drawFotoStyle(ctx,p,st,W,H){
+  const f=FK[p.ph]||FOTOS[0],dark=f.tone==='escuro',m=Math.round(W*0.088);
+  if(st==='revista'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const ph=Math.round(H*0.6);photo(ctx,f.k,m,m,W-2*m,ph);
+    rich(ctx,p.t,{x:m,y:m+ph+44,w:W-2*m,h:H-2*m-ph-120},{fam:'serif',max:76,min:40,lh:1.12,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    smallSig(ctx,m,H-m+6,'left',C.mute);
+    return;
+  }
+  photo(ctx,f.k,0,0,W,H);
+  if(st==='foto'){
+    const a=f.busy?.78:.62;const top=f.zone!=='bottom';
+    const g=top?ctx.createLinearGradient(0,0,0,H*0.62):ctx.createLinearGradient(0,H,0,H*0.38);
+    const c=dark?'30,20,14':'246,240,232';
+    g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    if(f.zone==='center'){ctx.fillStyle=`rgba(${c},${f.busy?.45:.25})`;ctx.fillRect(0,0,W,H);}
+    const bh=H*0.36;
+    const box=f.zone==='top'?{x:m,y:m+10,w:W-2*m-60,h:bh}:f.zone==='bottom'?{x:m,y:H-m-60-bh,w:W-2*m-60,h:bh}:{x:m,y:(H-bh)/2,w:W-2*m,h:bh};
+    rich(ctx,p.t,box,{fam:'serif',max:H>1100?92:80,min:44,lh:1.1,color:dark?C.creme:C.cafe,accent:dark?C.ouro:C.marrom,align:f.zone==='center'?'center':'left',valign:f.zone==='bottom'?'bottom':f.zone==='top'?'top':'center'});
+    smallSig(ctx,f.zone==='center'?W/2:m,f.zone==='bottom'?m+10:H-m+6,f.zone==='center'?'center':'left',dark?C.creme:C.cafe);
+  }else if(st==='nota'){
+    ctx.fillStyle='rgba(20,14,10,.12)';ctx.fillRect(0,0,W,H);
+    const pw=W*0.78,phh=H*(H>1100?0.38:0.44),px=(W-pw)/2,py=(H-phh)/2;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.026);ctx.translate(-W/2,-H/2);
+    ctx.save();ctx.shadowColor='rgba(20,14,10,.35)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;
+    torn(ctx,px,py,pw,phh,p.n*97+11);ctx.fillStyle='#FBF8F2';ctx.fill();ctx.restore();
+    ctx.save();torn(ctx,px,py,pw,phh,p.n*97+11);ctx.clip();grain(ctx,W,H,.05);ctx.restore();
+    rich(ctx,p.t,{x:px+60,y:py+56,w:pw-120,h:phh-150},{fam:'type',max:54,min:30,lh:1.3,color:'#2E241E',accent:C.caramelo,align:'left',valign:'center'});
+    ctx.fillStyle=C.marrom;ctx.font='500 40px Caveat, cursive';ctx.textAlign='right';ctx.fillText(cfg.nome.split(' ')[0].toLowerCase(),px+pw-60,py+phh-42);ctx.textAlign='left';
+    ctx.restore();
+  }else if(st==='escrito'){
+    const c=dark?'30,20,14':'246,240,232';
+    if(f.busy){ctx.fillStyle=`rgba(${c},.4)`;ctx.fillRect(0,0,W,H);}
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.04);ctx.translate(-W/2,-H/2);
+    const bh=H*0.42,y=f.zone==='top'?m+20:f.zone==='bottom'?H-m-bh-60:(H-bh)/2;
+    rich(ctx,p.t,{x:m+10,y,w:W-2*m-20,h:bh},{fam:'hand',max:H>1100?120:104,min:56,lh:1.02,color:dark?C.creme:'#3A2A21',accent:dark?C.ouro:'#8A5A3C',align:'center',valign:'center'});
+    ctx.restore();
+    ctx.fillStyle=dark?C.creme:C.marrom;ctx.font='500 38px Caveat, cursive';ctx.textAlign='right';ctx.fillText('~ '+cfg.nome.split(' ')[0].toLowerCase(),W-m,H-m+4);ctx.textAlign='left';
+  }
+}
 function drawPost(ctx,p,st,W,H){
+  if(FOTO_ST.includes(st))return drawFotoStyle(ctx,p,st,W,H);
   const m=Math.round(W*0.088), rot=CATS[p.cat].rot;
   const textBoxH=H-2*m;
   ctx.textAlign='left';
@@ -489,7 +593,7 @@ function makeCanvas(kind,item,opt,scale){
   if(kind==='cover'){W=1584;H=396;}else{W=1080;H=opt.fmt==='11'?1080:1350;}
   const cv=document.createElement('canvas');cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
   const ctx=cv.getContext('2d');ctx.scale(scale,scale);
-  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,item,opt.st||item.st,W,H);
+  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,Object.assign({},item,{ph:opt.ph||item.ph}),opt.st||item.st,W,H);
   return cv;
 }
 
@@ -516,22 +620,25 @@ async function copy(text){
   catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'Legenda copiada':'Não deu para copiar. Segure o dedo no texto');}
 }
-const fname=(p,fmt,st)=>`linkedin-${CATS[p.cat].nome.toLowerCase().replace('çã','ca').normalize('NFD').replace(/[̀-ͯ]/g,'')}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
+const SLUG={organico:'com-foto',motivacao:'motivacao',humor:'humor',crescimento:'crescimento',datas:'datas'};
+const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
 
 /* ---------- miniaturas ---------- */
 const thumbCache=new Map();
 function thumb(p,fmt,st){
-  const k=[p.id,fmt,st,ver].join('|');
-  if(!thumbCache.has(k))thumbCache.set(k,makeCanvas('post',p,{fmt,st},0.3));
+  const k=[p.id,fmt,st,phOf(p),ver].join('|');
+  if(!thumbCache.has(k))thumbCache.set(k,makeCanvas('post',p,{fmt,st,ph:phOf(p)},0.3));
   const src=thumbCache.get(k),cv=document.createElement('canvas');cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);return cv;
 }
 const styleOf={};
 const stOf=p=>styleOf[p.id]||p.st;
+const photoOf={};
+const phOf=p=>photoOf[p.id]||p.ph;
 
 /* ---------- Posts ---------- */
 let filtro='tudo',fmt='45';
-const filtros=[['tudo','Tudo'],['motivacao','Motivação'],['humor','Humor'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro']];
-const isDark=p=>['cafe','arco'].includes(stOf(p));
+const filtros=[['tudo','Tudo'],['organico','Com foto'],['motivacao','Motivação'],['humor','Humor'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro']];
+const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
 function lista(){
   if(filtro==='tudo')return POSTS;
   if(filtro==='claros')return POSTS.filter(p=>!isDark(p));
@@ -570,7 +677,7 @@ document.getElementById('salvarTodos').addEventListener('click',async()=>{
   const L=lista();
   for(let i=0;i<L.length;i++){
     toast(`Salvando ${i+1} de ${L.length}…`);
-    const ok=await saveCanvas(makeCanvas('post',L[i],{fmt,st:stOf(L[i])},1),fname(L[i],fmt,stOf(L[i])));
+    const ok=await saveCanvas(makeCanvas('post',L[i],{fmt,st:stOf(L[i]),ph:phOf(L[i])},1),fname(L[i],fmt,stOf(L[i])));
     if(!ok){toast(`Parou no ${i+1} de ${L.length}`);return;}
   }
   toast('Todos salvos!');
@@ -587,7 +694,7 @@ const PLANO=[];
     const wd=d.getDay();if(![1,3,5].includes(wd))continue;
     const k=iso(d);let id;
     if(k==='2026-12-25')id='d1';else if(k==='2027-01-01')id='d2';
-    else id=(wd===1?'m':wd===3?'c':'h')+((w%12)+1);
+    else id=wd===1?'o'+((w%16)+1):(wd===3?'c':'h')+((w%12)+1);
     PLANO.push({date:new Date(d),key:k,id,esp:id[0]==='d'});
     if(wd===5)w++;
   }
@@ -647,7 +754,7 @@ function drawFs(){
   const it=fs.list[fs.i];$('fsCnt').textContent=(fs.i+1)+' de '+fs.list.length;
   $('stage').classList.remove('zoom');
   const isCover=fs.kind==='cover';
-  const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,{fmt:fs.fmt,st:stOf(it)},1);
+  const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,{fmt:fs.fmt,st:stOf(it),ph:phOf(it)},1);
   $('fsImg').src=cv.toDataURL('image/jpeg',.9);$('fsImg').alt=isCover?'Capa '+it.nome:it.t.replace(/\*/g,'');
   fs.cv=cv;
   $('fsFmt').hidden=isCover;$('fsCopiar').hidden=isCover;$('fsMais').hidden=isCover;
@@ -658,6 +765,12 @@ function drawFs(){
   if(!isCover)Object.keys(ESTILOS).forEach(k=>{
     const b=document.createElement('button');b.type='button';b.className='pill'+(stOf(it)===k?' on':'');b.textContent=ESTILOS[k];
     b.addEventListener('click',()=>{styleOf[it.id]=k;drawFs();refreshLists();});est.appendChild(b);
+  });
+  const fo=$('fsFoto');fo.innerHTML='';fo.hidden=isCover||!FOTO_ST.includes(stOf(it));
+  if(!fo.hidden)FOTOS.forEach(f=>{
+    const b=document.createElement('button');b.type='button';b.className='ft'+(phOf(it)===f.k?' on':'');b.setAttribute('aria-label','Foto '+f.k.slice(1));
+    const im=document.createElement('img');im.src='fotos/'+f.k+'.jpg';im.alt='';im.loading='lazy';b.appendChild(im);
+    b.addEventListener('click',()=>{photoOf[it.id]=f.k;drawFs();refreshLists();});fo.appendChild(b);
   });
   paintFsFmt();
 }
@@ -685,13 +798,14 @@ document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Esc
 /* ---------- Criar ---------- */
 let fmtC='45';
 const fEst=$('fEst');Object.keys(ESTILOS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=ESTILOS[k];fEst.appendChild(o);});
+FOTOS.forEach((f,i)=>{const o=document.createElement('option');o.value=f.k;o.textContent='Foto '+(i+1)+(f.tone==='escuro'?' (escura)':' (clara)');$('fFoto').appendChild(o);});
 $('fNome').value=cfg.nome;$('fCargo').value=cfg.cargo;
-function custom(){return {id:'x',cat:$('fCat').value,t:$('fFrase').value.trim()||'Escreva a sua *frase*',n:1,st:fEst.value};}
+function custom(){return {id:'x',cat:$('fCat').value,t:$('fFrase').value.trim()||'Escreva a sua *frase*',n:1,st:fEst.value,ph:$('fFoto').value};}
 function drawPrev(){
   const p=custom(),cv=$('prev');const H=fmtC==='11'?1080:1350;cv.width=1080;cv.height=H;
   drawPost(cv.getContext('2d'),p,p.st,1080,H);
 }
-['fFrase','fCat','fEst'].forEach(id=>$(id).addEventListener('input',drawPrev));
+['fFrase','fCat','fEst','fFoto'].forEach(id=>$(id).addEventListener('input',drawPrev));
 let cfgT;
 ['fNome','fCargo'].forEach(id=>$(id).addEventListener('input',()=>{
   cfg.nome=$('fNome').value.trim()||'Seu nome';cfg.cargo=$('fCargo').value.trim();store.set('nome',cfg.nome);store.set('cargo',cfg.cargo);
@@ -715,8 +829,8 @@ async function boot(){
   try{
     await Promise.race([Promise.all([
       document.fonts.load('500 40px "Cormorant Garamond"'),document.fonts.load('italic 500 40px "Cormorant Garamond"'),
-      document.fonts.load('300 40px Jost'),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]),
-      new Promise(r=>setTimeout(r,2500))]);
+      document.fonts.load('300 40px Jost'),document.fonts.load('500 40px Caveat'),document.fonts.load('400 40px "Special Elite"'),loadFotos(),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]),
+      new Promise(r=>setTimeout(r,6000))]);
   }catch(e){}
   renderFiltros();refreshLists();renderCapas();drawPrev();route();
 }
