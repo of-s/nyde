@@ -156,13 +156,13 @@ h2{font-size:30px}
   <div class="hero">
     <span class="rot">LinkedIn · marrom e branco</span>
     <h1 style="margin-top:10px">Seu <i>estúdio</i> de posts</h1>
-    <p class="lead">Frases com foto real de fundo, do jeito que a gente posta no dia a dia, mais motivação, humor e crescimento. Toque em qualquer banner para trocar o estilo, a cor, a fonte e a foto, e salvar.</p>
+    <p class="lead">Frases com a sua foto e com fotos reais de fundo, do jeito que a gente posta no dia a dia, mais motivação, humor e crescimento. Toque em qualquer banner para trocar o estilo, a cor, a fonte e a foto, e salvar.</p>
   </div>
   <span class="rot">Post de hoje</span>
   <button class="hoje" id="hoje" type="button"></button>
   <div class="grade">
     <a class="btn" href="#agenda"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span><span class="tt">Agenda</span><span class="ds">Seg, qua e sex até janeiro, com legenda</span></a>
-    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">54 banners, 7 cores e 6 fontes</span></a>
+    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">63 banners, 9 com a sua foto</span></a>
     <a class="btn" href="#capas"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="7" cy="14.5" r="2.2"/></svg></span><span class="tt">Capas</span><span class="ds">Banner do topo do perfil</span></a>
     <a class="btn" href="#criar"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="tt">Criar</span><span class="ds">Escreva a sua frase e gere o banner</span></a>
   </div>
@@ -172,7 +172,7 @@ h2{font-size:30px}
 <section class="view" id="v-agenda" hidden>
   <div class="head"><span class="rot">Plano de postagem</span><h2>O que postar <i>cada dia</i></h2>
   <p class="lead">Três posts por semana, alternando claro e escuro para o perfil ficar harmônico.</p></div>
-  <div class="dica"><b>Ritmo:</b> segunda é o post com foto, quarta é crescimento, sexta é humor. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
+  <div class="dica"><b>Ritmo:</b> segunda é o post com foto, quarta alterna entre um post com a sua foto e um de crescimento, e sexta é humor. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
   <div id="agenda"></div>
 </section>
 
@@ -213,8 +213,8 @@ sem pressa, mas sem *parar*.</textarea></label>
     </div>
     <label for="fFoto">Foto de fundo (nos estilos Foto, Papel, À mão e Revista)<select id="fFoto"></select></label>
     <div class="row2">
-      <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Guimarães"></label>
-      <label for="fCargo">Cargo ou frase curta<input id="fCargo" type="text" value="Design · Marca · Crescimento"></label>
+      <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Matos"></label>
+      <label for="fCargo">Cargo ou frase curta<input id="fCargo" type="text" value="Mercado financeiro · Pessoas · Negócios"></label>
     </div>
     <p class="hint">Nome e cargo aparecem em todos os banners e nas capas. Ficam salvos neste aparelho.</p>
   </div>
@@ -282,6 +282,7 @@ let F=FONTS.classica;
 
 
 const CATS={
+  eu:{nome:'Com você',rot:'',tags:'#MercadoFinanceiro #Pessoas #Negocios #Carreira #LinkedInBrasil'},
   organico:{nome:'Com foto',rot:'',tags:'#Carreira #DesenvolvimentoPessoal #Constancia #Motivacao #LinkedInBrasil'},
   motivacao:{nome:'Motivação',rot:'MOTIVAÇÃO',tags:'#Motivacao #Carreira #Mindset #Desenvolvimento #LinkedInBrasil'},
   humor:{nome:'Humor',rot:'HUMOR CORPORATIVO',tags:'#VidaCorporativa #HumorNoTrabalho #Trabalho #Carreira #LinkedInBrasil'},
@@ -289,9 +290,10 @@ const CATS={
   datas:{nome:'Datas',rot:'DATA ESPECIAL',tags:'#FimDeAno #Gratidao #Carreira #NovoCiclo #LinkedInBrasil'}
 };
 
-const ESTILOS={foto:'Foto',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
-const FOTO_ST=['foto','nota','escrito','revista'];
+const ESTILOS={foto:'Foto',lado:'Lado a lado',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
+const FOTO_ST=['foto','lado','nota','escrito','revista'];
 const FOTOS=[
+ {k:'eu1',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu2',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu3',tone:'escuro',zone:'bottom',busy:1,eu:1},
  {k:'p1',id:8516749,tone:'claro',zone:'top'},{k:'p2',id:25685899,tone:'claro',zone:'top'},{k:'p3',id:4226806,tone:'claro',zone:'top'},
  {k:'p4',id:28584802,tone:'claro',zone:'top'},{k:'p5',id:7794364,tone:'claro',zone:'center'},{k:'p6',id:18358732,tone:'claro',zone:'center'},
  {k:'p7',id:733852,tone:'claro',zone:'bottom'},{k:'p8',id:6423451,tone:'claro',zone:'top'},{k:'p9',id:28941794,tone:'escuro',zone:'top'},
@@ -305,6 +307,17 @@ function loadFotos(){return Promise.all(FOTOS.map(f=>new Promise(r=>{const im=ne
 
 
 const RAW={
+eu:[
+['por trás de cada número,\ntem uma *pessoa*.','No mercado financeiro, é fácil olhar só pra meta e pra planilha. Mas quem está do outro lado tem uma história, um plano, uma preocupação.\n\nPra você, o que faz um atendimento ser inesquecível?','foto','eu3'],
+['confiança não se pede.\nse *constrói*.','Ela vem de um atendimento por vez: de cumprir o que foi combinado, de explicar com clareza, de dar retorno mesmo quando a notícia não é a que a pessoa queria.\n\nO que te faz confiar em um profissional?','lado','eu1'],
+['mercado financeiro\ntambém é sobre *gente*.','Produto, taxa e prazo importam. Mas o que fica na memória é como a pessoa foi tratada.\n\nVocê concorda?','foto','eu2'],
+['ouvir bem é metade\nda *solução*.','Muitas vezes a pessoa chega com uma dúvida e, ouvindo com calma, a gente descobre que a necessidade é outra.\n\nVocê se considera uma pessoa que escuta bem?','revista','eu1'],
+['cada cliente me ensina\nalguma coisa *nova*.','Sobre paciência, sobre negociação, sobre a vida. Atender gente é uma escola diária.\n\nQual foi a maior lição que alguém já te ensinou no trabalho?','lado','eu3'],
+['resultado vem de relação,\nnão de *pressa*.','Dá vontade de acelerar tudo, principalmente em fim de mês. Mas negócio que se sustenta nasce de relação bem cuidada.\n\nComo você equilibra meta e relacionamento?','foto','eu1'],
+['aprendo todo dia:\ncom números, com pessoas\ne com os meus *erros*.','Ninguém chega pronto. Cada semana traz uma situação nova, e é isso que me faz crescer.\n\nO que você aprendeu essa semana?','lado','eu2'],
+['negócio bom é aquele em que\nos dois lados *saem bem*.','Pra mim, uma negociação só deu certo quando o cliente sai satisfeito e a relação continua.\n\nVocê pensa assim também?','revista','eu3'],
+['escolhi crescer aqui.\ne todo dia escolho *de novo*.','Carreira é feita de escolhas repetidas: estudar mais um pouco, atender melhor, aprender com quem está do lado.\n\nO que te motiva a continuar crescendo?','foto','eu2']
+],
 organico:[
 ['ainda tô aprendendo.\ne tá tudo *bem*.','Por muito tempo achei que precisava saber tudo antes de me posicionar. Hoje entendo que aprender em público também é crescer.\n\nO que você está aprendendo agora?','foto','p2'],
 ['hoje eu escolhi fazer o simples *bem feito*.','Nem todo dia dá pra fazer algo grandioso. Mas dá pra fazer o básico com capricho, e isso já muda muita coisa.\n\nQual foi o simples bem feito do seu dia?','nota','p14'],
@@ -370,11 +383,11 @@ datas:[
 ['2027 chegou. Página em branco e caneta na *mão*.','Ano novo, mesma vontade de crescer e mais clareza sobre o caminho.\n\nQual é a sua palavra para 2027?']
 ]};
 
-const STY={organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
+const STY={eu:['foto'],organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
 const POSTS=[];
-const DEF_PAL={organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
+const DEF_PAL={eu:['marrom','terracota','marrom','salvia'],organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
   crescimento:['oceano','marrom','salvia','terracota','grafite','marrom'],datas:['marrom','terracota']};
-const DEF_FO={organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
+const DEF_FO={eu:['classica','editorial','moderna','classica','elegante'],organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
   humor:['limpa','moderna','forte'],crescimento:['editorial','limpa','elegante','forte','classica'],datas:['elegante','classica']};
 Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
   const k=POSTS.length;
@@ -386,7 +399,7 @@ const fullCap=p=>p.t.replace(/\*/g,'').replace(/\n/g,' ')+'\n\n'+p.cap+'\n\n'+CA
 
 /* ---------- configurações ---------- */
 const store={get(k,d){try{const v=localStorage.getItem('stl_'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('stl_'+k,v)}catch(e){}}};
-const cfg={nome:store.get('nome','Stephany Guimarães'),cargo:store.get('cargo','Design · Marca · Crescimento')};
+const cfg={nome:store.get('nome','Stephany Matos'),cargo:store.get('cargo','Mercado financeiro · Pessoas · Negócios')};
 let ver=0;
 
 /* ---------- desenho ---------- */
@@ -480,6 +493,21 @@ function torn(ctx,x,y,w,h,seed){
 }
 function drawFotoStyle(ctx,p,st,W,H){
   const f=FK[p.ph]||FOTOS[0],dark=f.tone==='escuro',m=Math.round(W*0.088);
+  if(st==='lado'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const pw=Math.round(W*0.46);photo(ctx,f.k,0,0,pw,H);
+    ctx.fillStyle=C.caramelo;ctx.fillRect(pw,0,6,H);
+    const x0=pw+66;
+    ctx.fillStyle=C.caramelo;ctx.fillRect(x0,m+14,56,2);
+    rich(ctx,p.t,{x:x0,y:m+70,w:W-x0-m+10,h:H-2*m-220},{fam:'serif',max:H>1100?72:62,min:34,lh:1.14,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    ctx.fillStyle=C.cafe;ctx.font='500 26px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';ctx.fillText(cfg.nome,x0,H-m-22-(ctx.measureText(cfg.cargo).width>300?26:0));
+    ctx.fillStyle=C.mute;ctx.font='400 17px Jost, Arial, sans-serif';
+    const maxW=W-x0-m+20,lines=[''];
+    cfg.cargo.toUpperCase().split(/\s*·\s*/).filter(Boolean).forEach(t=>{const L=lines[lines.length-1],c=L?L+' · '+t:t;
+      if(L&&ctx.measureText(c).width+c.length*3>maxW)lines.push(t);else lines[lines.length-1]=c;});
+    lines.forEach((t,i)=>spaced(ctx,t,x0,H-m+12+i*26,3,'left'));
+    return;
+  }
   if(st==='revista'){
     ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
     const ph=Math.round(H*0.6);photo(ctx,f.k,m,m,W-2*m,ph);
@@ -489,8 +517,8 @@ function drawFotoStyle(ctx,p,st,W,H){
   }
   photo(ctx,f.k,0,0,W,H);
   if(st==='foto'){
-    const a=f.busy?.78:.62;const top=f.zone!=='bottom';
-    const g=top?ctx.createLinearGradient(0,0,0,H*0.62):ctx.createLinearGradient(0,H,0,H*0.38);
+    const a=f.eu?.9:f.busy?.78:.62;const top=f.zone!=='bottom';
+    const g=top?ctx.createLinearGradient(0,0,0,H*0.62):ctx.createLinearGradient(0,H,0,H*(f.eu?0.3:0.38));
     const c=dark?'30,20,14':'246,240,232';
     g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     if(f.zone==='center'){ctx.fillStyle=`rgba(${c},${f.busy?.45:.25})`;ctx.fillRect(0,0,W,H);}
@@ -571,8 +599,10 @@ function drawPost(ctx,p,st,W,H){
     ctx.save();ctx.shadowColor='rgba(58,42,33,.18)';ctx.shadowBlur=40;ctx.shadowOffsetY=14;
     ctx.fillStyle=C.branco;ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,34);ctx.fill();ctx.restore();
     const pad=54;
-    ctx.fillStyle=C.cafe;ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle=C.creme;ctx.font='500 34px "Cormorant Garamond", Georgia, serif';ctx.textAlign='center';ctx.fillText(initials(cfg.nome),cx+pad+38,cy+pad+50);ctx.textAlign='left';
+    if(IMG.eu1){ctx.save();ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.clip();
+      const im=IMG.eu1,sz=im.width*0.44;ctx.drawImage(im,im.width*0.53-sz/2,im.height*0.33-sz/2,sz,sz,cx+pad,cy+pad,76,76);ctx.restore();}
+    else{ctx.fillStyle=C.cafe;ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=C.creme;ctx.font='500 34px "Cormorant Garamond", Georgia, serif';ctx.textAlign='center';ctx.fillText(initials(cfg.nome),cx+pad+38,cy+pad+50);ctx.textAlign='left';}
     ctx.fillStyle=C.cafe;ctx.font='500 30px Jost, Arial, sans-serif';ctx.fillText(cfg.nome,cx+pad+96,cy+pad+30);
     ctx.fillStyle=C.mute;ctx.font='300 22px Jost, Arial, sans-serif';ctx.fillText(cfg.cargo+'  ·  agora',cx+pad+96,cy+pad+64);
     const fy=cy+ch-pad-30;
@@ -659,7 +689,7 @@ async function copy(text){
   catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'Legenda copiada':'Não deu para copiar. Segure o dedo no texto');}
 }
-const SLUG={organico:'com-foto',motivacao:'motivacao',humor:'humor',crescimento:'crescimento',datas:'datas'};
+const SLUG={eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'humor',crescimento:'crescimento',datas:'datas'};
 const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
 
 /* ---------- miniaturas ---------- */
@@ -679,7 +709,7 @@ const optsOf=(p,fmt)=>({fmt,st:stOf(p),ph:phOf(p),pal:palOf(p),fo:foOf(p)});
 
 /* ---------- Posts ---------- */
 let filtro='tudo',fmt='45';
-const filtros=[['tudo','Tudo'],['organico','Com foto'],['motivacao','Motivação'],['humor','Humor'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro']];
+const filtros=[['tudo','Tudo'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Humor'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro']];
 const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
 function lista(){
   if(filtro==='tudo')return POSTS;
@@ -736,7 +766,7 @@ const PLANO=[];
     const wd=d.getDay();if(![1,3,5].includes(wd))continue;
     const k=iso(d);let id;
     if(k==='2026-12-25')id='d1';else if(k==='2027-01-01')id='d2';
-    else id=wd===1?'o'+((w%16)+1):(wd===3?'c':'h')+((w%12)+1);
+    else id=wd===1?'o'+((w%16)+1):wd===3?(w%2===0?'e'+((w/2|0)%9+1):'c'+((w%12)+1)):'h'+((w%12)+1);
     PLANO.push({date:new Date(d),key:k,id,esp:id[0]==='d'});
     if(wd===5)w++;
   }
@@ -849,7 +879,7 @@ document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Esc
 /* ---------- Criar ---------- */
 let fmtC='45';
 const fEst=$('fEst');Object.keys(ESTILOS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=ESTILOS[k];fEst.appendChild(o);});
-FOTOS.forEach((f,i)=>{const o=document.createElement('option');o.value=f.k;o.textContent='Foto '+(i+1)+(f.tone==='escuro'?' (escura)':' (clara)');$('fFoto').appendChild(o);});
+FOTOS.forEach((f,i)=>{const o=document.createElement('option');o.value=f.k;o.textContent=f.eu?'Sua foto '+f.k.slice(2):'Foto '+(i-2)+(f.tone==='escuro'?' (escura)':' (clara)');$('fFoto').appendChild(o);});
 Object.keys(PALS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=PALS[k].nome;$('fPal').appendChild(o);});
 Object.keys(FONTS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=FONTS[k].nome;$('fFo').appendChild(o);});
 $('fNome').value=cfg.nome;$('fCargo').value=cfg.cargo;
