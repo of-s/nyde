@@ -35,7 +35,19 @@ for p in sorted(glob.glob(f"{MAR}/{P}-padrao-*.png")): tiles["marca"].append(sq(
 for c, t in [(CREME, CARA), (BEGE, CHOC), (BRONZE, CREME), (CARA, CREME), (CHOC, BEGE), (CAFE, BRONZE)]: tiles["cor"].append(swatch(c, t))
 allt = tiles["foto"] + tiles["marca"] + tiles["cor"]; kind = ["foto"]*len(tiles["foto"]) + ["marca"]*len(tiles["marca"]) + ["cor"]*len(tiles["cor"])
 print("peças:", {k: len(v) for k, v in tiles.items()})
-cells = [(x, y) for y in range(ROWS) for x in range(4)]
+F2 = ImageFont.truetype(f"{FON}/Jost.ttf", 14); F3 = ImageFont.truetype(f"{FON}/Jost.ttf", 30)
+def texto(lines, font, col=CAFE, bg=PAPEL, spaced=False):
+    t = Image.new("RGB", (C, C), bg); d = ImageDraw.Draw(t)
+    if spaced:
+        s_ = " ".join(lines); bw = d.textlength(s_, font=font); d.text(((C-bw)/2, C/2 - 9), s_, font=font, fill=col)
+    else: d.multiline_text((34, C/2 - 38), lines, font=font, fill=col, spacing=6)
+    return t
+FIX = {(1, 0): texto("Penteadeiras\nCoutinho", F3), (2, 1): mark("logo-metalica", CREME, 200), (0, 2): mark("monograma-metalico-claro", CAFE, 150),
+       (3, 2): texto("IDENTIDADE VISUAL", F2, spaced=True), (1, 3): mark("selo-circular-cafe", PAPEL, 200), (2, 4): texto("NYDE CREATIVE", F2, (150, 140, 128), spaced=True)}
+if ROWS == 7: FIX.update({(3, 5): mark("logo-creme", CAFE, 200), (0, 6): mark("monograma-cafe", BEGE, 140)})
+cells = [(x, y) for y in range(ROWS) for x in range(4) if (x, y) not in FIX]
+_fx = {t.tobytes() for t in FIX.values()}  # o que está fixo não aparece de novo nos quadros que trocam
+_keep = [i for i, t in enumerate(allt) if t.tobytes() not in _fx]; allt = [allt[i] for i in _keep]; kind = [kind[i] for i in _keep]
 def layout(prev=None):
     """um quadro por célula, sem repetir na tela e sem repetir o que estava na mesma célula"""
     for _ in range(200):
@@ -43,18 +55,25 @@ def layout(prev=None):
         if prev and any(a == b for a, b in zip(pick, prev)): continue
         # equilíbrio: cerca de metade fotos, resto marca e cor
         nf = sum(kind[i] == "foto" for i in pick)
-        if len(cells)*.35 <= nf <= len(cells)*.55 and sum(kind[i] == "cor" for i in pick) <= 4: return pick
+        if len(cells)*.4 <= nf <= len(cells)*.65 and sum(kind[i] == "cor" for i in pick) <= 4: return pick
     return pick
 beats = [0.0]; t = 0.0
 for g in [0.45]*3 + [0.32]*4 + [0.22]*8 + [0.15]*10 + [0.32] + [0.38]*4: t += g; beats.append(round(t, 3))
 END = beats[-1] + 1.7; strong = set(beats[-4:])
 order = [layout()]
-for _ in beats[1:]: order.append(layout(order[-1]))
+for k in range(1, len(beats)):
+    new = layout(order[-1])
+    if beats[k] not in strong:
+        keep = set(random.sample(range(len(cells)), len(cells) // 2))
+        new = [order[-1][i] if i in keep else new[i] for i in range(len(cells))]
+        if len(set(new)) < len(new): new = layout(order[-1])
+    order.append(new)
 N = int(END * FPS)
 for f in range(N):
     tt = f / FPS; b = max(i for i, x in enumerate(beats) if x <= tt + 1e-6)
     im = Image.new("RGB", (W, Hh), PAPEL)
     for ci, (cx, cy) in enumerate(cells): im.paste(allt[order[b][ci]], (cx*C, OY + cy*C))
+    for (cx, cy), tile in FIX.items(): im.paste(tile, (cx*C, OY + cy*C))
     im.save(f"{FR}/{f:04d}.png")
 sr = 44100; audio = np.zeros(int(END * sr) + sr)
 def tchum(t0, amp):
