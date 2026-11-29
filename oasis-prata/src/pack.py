@@ -340,6 +340,9 @@ def grade(W, H, name, fotos):
 def roleta(W, H, name, fotos, pick, rotulo):
     cols, rows = 3, 4; m = 40; top = 300; cw = (W - 2 * m) // cols; ch = int(cw * 1.15)
     cells = [(m + (i % cols) * cw, top + (i // cols) * ch) for i in range(cols * rows)]
+    pool = fotos + ['f21', 'f24', 'f25', 'f28', 'f36', 'f38', 'f40', 'f50', 'f02', 'f09', 'f10', 'f14']
+    fotos = [f for i, f in enumerate(pool) if f not in pool[:i] and fits(f, cw - 12, ch - 12, ch - 30, (1.02,))][:12]
+    assert pick in fotos
     thumbs = {}
     def th(f, bw):
         key = (f, bw)
