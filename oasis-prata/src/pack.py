@@ -317,20 +317,23 @@ def grade(W, H, name, fotos):
                     if u < .25: im = im.filter(ImageFilter.GaussianBlur(10 * (1 - u / .25)))
                     return logo_on(im, W, H)
                 acc += dd
+        if t < .8:
+            im = shade(framed(fotos[4], W, H, t, 1.0, band, bw=True)); logo_on(im, W, H, 'w')
+            if t > .5: im = Image.blend(im, Image.new('RGB', (W, H), OSSO), ease((t - .5) / .3))
+            return im
         im = Image.new('RGB', (W, H), OSSO)
         for j, idx in enumerate(order):
-            if t < .25 * j * (T_in / 2.2): continue
+            if t < .8 + .2 * j: continue
             col = t > T_in + (T_col - T_in) * j / 9
             c = cell(fotos[idx], t, not col); x, y = (idx % 3) * cw, (idx // 3) * ch
-            e = ease((t - .25 * j) / .35); c2 = rs(c.convert('RGBA'), cw * (.85 + .15 * e)); im.paste(c2.convert('RGB'), (int(x + (cw - c2.width) / 2), int(y + (ch - c2.height) / 2)))
-        if t < .6: logo_on(im, W, H, 'w', 1 - ease(t / .6))
+            e = ease((t - .8 - .2 * j) / .35); c2 = rs(c.convert('RGBA'), cw * (.85 + .15 * e)); im.paste(c2.convert('RGB'), (int(x + (cw - c2.width) / 2), int(y + (ch - c2.height) / 2)))
         d = ImageDraw.Draw(im)
         for i in (1, 2): d.line([(i * cw, 0), (i * cw, H)], fill=OSSO, width=6); d.line([(0, i * ch), (W, i * ch)], fill=OSSO, width=6)
         if t > T_col:
             z = 1 + 2 * ease2((t - T_col) / (T_zoom - T_col)); cx, cy = W / 2, H / 2
             im = im.resize((int(W * z), int(H * z)), Image.BILINEAR); im = im.crop((int((im.width - W) / 2), int((im.height - H) / 2), int((im.width - W) / 2) + W, int((im.height - H) / 2) + H))
         return im
-    ev = [(.25 * j, pop(), .5) for j in range(9)] + [(T_in + (T_col - T_in) * j / 9, click(), .4) for j in range(9)] + [(T_col, riser(1), .5)]
+    ev = [(.8 + .2 * j, pop(), .5) for j in range(9)] + [(T_in + (T_col - T_in) * j / 9, click(), .4) for j in range(9)] + [(T_col, riser(1), .5)]
     acc = cut_t
     for dd in cut_d: ev += [(acc, swoosh(.2), .5), (acc, click(), .5)]; acc += dd
     ev += [(end_t, impact(), .9), (end_t, bell(), .45), (0, wind(n / FPS), .2)]
@@ -338,7 +341,7 @@ def grade(W, H, name, fotos):
 
 # ======================= 5. ROLETA =======================
 def roleta(W, H, name, fotos, pick, rotulo):
-    cols, rows = 3, 4; m = 40; top = 300; cw = (W - 2 * m) // cols; ch = int(cw * 1.15)
+    cols, rows = 3, 4; m = 40; top = 270; cw = (W - 2 * m) // cols; ch = int(cw * 1.04)
     cells = [(m + (i % cols) * cw, top + (i // cols) * ch) for i in range(cols * rows)]
     pool = fotos + ['f21', 'f24', 'f25', 'f28', 'f36', 'f38', 'f40', 'f50', 'f02', 'f09', 'f10', 'f14']
     fotos = [f for i, f in enumerate(pool) if f not in pool[:i] and fits(f, cw - 12, ch - 12, ch - 30, (1.02,))][:12]
@@ -372,7 +375,7 @@ def roleta(W, H, name, fotos, pick, rotulo):
             if i == cur and not allc: d.rectangle([x + 2, y + 2, x + cw - 2, y + ch - 2], outline=PRETO, width=6)
         f1 = corm(int(W * .085)); txt = 'Qual é a sua?' if not allc else 'Ou leva todas?'
         d.text((W / 2, 170), txt, font=f1, fill=PRETO, anchor='mm')
-        lg = rs(LB, W * .3); paste_c(im, lg, W / 2, top + rows * ch + 110)
+        lg = rs(LB, W * .3); paste_c(im, lg, W / 2, top + rows * ch + 100)
         return im
     ev = [(s, click(), .5) for s, _ in steps] + [(t_sel, impact(), .7), (t_full, swoosh(.4), .5), (t_all, chime(), .5), (t_end, bell(), .45), (0, pad(n / FPS), .4)]
     encode(frame, n, W, H, ev, f'{OUT}/{P}{name}.mp4')
@@ -398,7 +401,7 @@ def teclado(W, H, name, itens):
             i = int((t - t_show) // per); _, f, nm = itens[i]; u = (t - t_show - i * per) / per
             im = shade(framed(f, W, H, t, 1.02 + .04 * u, band)); logo_on(im, W, H)
             lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
-            dl.text((W / 2, H * .74 + W * .13), nm, font=corm(int(W * .07), True), fill=(255, 255, 255, int(255 * ease(u / .2))), anchor='mm'); im.paste(lay, (0, 0), lay)
+            dl.text((W / 2, H * .74 + W * .18), nm, font=corm(int(W * .07), True), fill=(255, 255, 255, int(255 * ease(u / .2))), anchor='mm'); im.paste(lay, (0, 0), lay)
             return im
         im = Image.new('RGB', (W, H), (16, 16, 15)); d = ImageDraw.Draw(im)
         d.text((W / 2, H * .17), 'Oásis', font=corm(int(W * .1)), fill=(236, 234, 228), anchor='mm')
@@ -444,11 +447,11 @@ def vitrine(W, H, name, itens):
             dlt = i - pos
             if abs(dlt) > 2.2: continue
             sc = 1 - .3 * min(abs(dlt), 1.5); p = person(f); hh = H * .6 * sc; pi = rs(p, p.width * hh / p.height)
-            cx = W / 2 + dlt * W * .52; cy = H * .62 - (H * .6 * sc) / 2 - abs(dlt) * 60
+            cx = W / 2 + dlt * W * .52; cy = H * .79 - hh / 2 - abs(dlt) * 60
             if abs(dlt) > .01:
                 wh = Image.new('RGBA', pi.size, OSSO + (0,)); a = pi.getchannel('A').point(lambda v: int(v * .45)); pi = Image.composite(pi, Image.new('RGBA', pi.size, OSSO + (255,)), a)
                 pi.putalpha(a)
-            paste_c(im, pi, cx, cy + hh / 2 - pi.height / 2 + (H * .6 * sc - hh) / 2)
+            paste_c(im, pi, cx, cy)
         d = ImageDraw.Draw(im)
         d.rectangle([0, H * .78, W, H], fill=PRETO)
         ci = int(round(pos)); nm = itens[min(ci, n_it - 1)][1]
