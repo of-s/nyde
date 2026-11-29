@@ -522,9 +522,9 @@ JOBS = {
  'acelera-claro': lambda: acelera_vivo(1080, 1920, 'reels-acelera-claro', ['f27', 'f02', 'f20', 'f36', 'f09', 'f40', 'f13', 'f38', 'f52', 'f42'], ('osso', 'padrao', 'osso', 'musgo')),
  'grade': lambda: grade(1080, 1920, 'reels-grade', ['f13', 'f20', 'f43', 'f37', 'f04', 'f52', 'f38', 'f27', 'f15']),
  'roleta': lambda: roleta(1080, 1920, 'reels-roleta', ['f37', 'f43', 'f23', 'f33', 'f15', 'f52', 'f18', 'f27', 'f26', 'f28', 'f44', 'f20'], 'f23', 'Bracelete duo'),
- 'teclado': lambda: teclado(1080, 1920, 'reels-teclado', [('f23', 'Bracelete duo'), ('f37', 'Choker ondulada'), ('f43', 'Colar veneziano'), ('f52', 'Coleção Glow'), ('f20', 'Coleção Alura'), ('f32', 'Coleção Aura'), ('f27', 'Dourados')]),
+ 'teclado': lambda: teclado(1080, 1920, 'reels-teclado', [('f23', 'Bracelete duo'), ('f35', 'Choker ondulada'), ('f43', 'Colar veneziano'), ('f52', 'Coleção Glow'), ('f20', 'Coleção Alura'), ('f32', 'Coleção Aura'), ('f27', 'Dourados')]),
  'vitrine': lambda: vitrine(1080, 1920, 'reels-vitrine', [('f41', 'Colar veneziano'), ('f36', 'Choker ondulada'), ('f08', 'Coleção Alura'), ('f50', 'Coleção Glow'), ('f42', 'Mix de prata'), ('f10', 'Look branco')]),
- 'manifesto': lambda: manifesto(1080, 1920, 'reels-manifesto', ['f20', 'f37', 'f52', 'f32', 'f48']),
+ 'manifesto': lambda: manifesto(1080, 1920, 'reels-manifesto', ['f20', 'f35', 'f52', 'f32', 'f48']),
  'encerramento': lambda: encerramento(1080, 1920, 'reels-encerramento', 'f27'),
 }
 for kd in ('desenho', 'padrao', 'cores', 'selo', 'cortina'):
