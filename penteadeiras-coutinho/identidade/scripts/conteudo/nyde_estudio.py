@@ -21,7 +21,7 @@ cards = "".join(f'<div class="a" style="left:0;top:0;width:620px;height:380px;ba
 top = f'<div class="a" style="left:0;top:0;width:620px;height:380px;background:{PAPEL};border-radius:4px;transform-origin:4% 96%;transform:rotate(0deg);box-shadow:-10px 18px 34px rgba(0,0,0,.4);border-bottom:3px solid {BRONZE};display:flex;align-items:center;justify-content:center"><img src="{M("logo-metalica")}" style="width:300px"></div>'
 slide("e2-cartoes-leque", f'<div class="a" style="left:330px;top:650px;transform:perspective(1600px) rotateX(38deg) rotateZ(-16deg) scale(.86)">{cards}{top}</div><div class="grain"></div>', CAFE)
 # 3 ecobag no café (foto)
-slide("e3-ecobag", f'<div class="f" style="background:url({ES("ecobag")}) center/cover"></div>', CAFE)
+slide("e3-ecobag", f'<div class="f" style="background:url({U(f"mockups-foto/{P}-foto-ecobag.jpg")}) center/cover"></div>', CAFE)
 # 4 navegador no creme
 dots = "".join(f'<span style="width:26px;height:26px;border-radius:50%;background:{c};display:inline-block;margin-right:14px"></span>' for c in ("#E8695C", "#F2B544", "#5FBF5A"))
 slide("e4-navegador", f'''<div class="a" style="left:-20px;right:-20px;top:470px;box-shadow:0 30px 60px -30px rgba(43,33,24,.35)">
@@ -64,6 +64,7 @@ def corner(n):
     im = _I.open(f"{R}/mockups-estudio/slides/{n}.jpg").convert("RGB"); w, h = im.size
     px = [im.getpixel(p) for p in [(4, 4), (w-5, 4), (4, h//2), (w-5, h//2)]]; c = [sum(v[k] for v in px)//4 for k in range(3)]
     return "#%02x%02x%02x" % tuple(c)
-cells = "".join(f'<div style="overflow:hidden;position:relative;background:{corner(n)}"><img src="{S(n)}" style="position:absolute;{"-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);" if n in ("e3-ecobag","e8-celular") else ""}width:{z}%;left:{100-float(pos.split()[0][:-1]):.0f}%;top:50%;transform:translate(-50%,-{float(pos.split()[1][:-1]):.0f}%)"></div>' for i, (n, pos, z) in enumerate(order))
+FOTO = ("e3-ecobag", "e8-celular")
+cells = "".join((f'<div style="background:url({S(n)}) center {pos.split()[1]}/cover"></div>' if n in FOTO else f'<div style="overflow:hidden;position:relative;background:{corner(n)}"><img src="{S(n)}" style="position:absolute;{"-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);" if n in ("e3-ecobag","e8-celular") else ""}width:{z}%;left:{100-float(pos.split()[0][:-1]):.0f}%;top:50%;transform:translate(-50%,-{float(pos.split()[1][:-1]):.0f}%)"></div>') for i, (n, pos, z) in enumerate(order))
 open(f"{OUT}/capa.html", "w").write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body><div class="f" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);align-items:stretch;justify-content:stretch">{cells}</div></body>')
 json.dump([{"html": f"{OUT}/capa.html", "out": "capa.jpg", "w": 1080, "h": 1350}], open(f"{H}/jobs_est_capa.json", "w"))
