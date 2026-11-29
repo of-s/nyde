@@ -37,7 +37,14 @@ def bed(T):
         if int(b/bp)%2==0:
             L=int(.25*SR);tt=np.arange(min(L,n-k))/SR;beat[k:k+len(tt)]+=np.sin(2*np.pi*(70*np.exp(-tt*12)+40)*tt)*np.exp(-tt*14)*.35
     return .16*y+beat
+DT={'1':(697,1209),'2':(697,1336),'3':(697,1477),'4':(770,1209),'5':(770,1336),'6':(770,1477),'7':(852,1209),'8':(852,1336),'9':(852,1477),'*':(941,1209),'0':(941,1336),'#':(941,1477)}
+def dtmf(k):
+    if k=='call':
+        n=int(.09*SR);t=np.arange(n)/SR;return .3*np.sin(2*np.pi*1200*t)*np.exp(-t*40)
+    f1,f2=DT[k];n=int(.16*SR);t=np.arange(n)/SR;e=np.minimum(1,t/.005)*np.minimum(1,(.16-t)/.02);return .32*(np.sin(2*np.pi*f1*t)+np.sin(2*np.pi*f2*t))*e
+def ring():
+    n=int(1.25*SR);t=np.arange(n)/SR;e=np.minimum(1,t/.02)*np.minimum(1,(1.25-t)/.05);return .28*np.sin(2*np.pi*425*t)*e
 name=sys.argv[1];m=json.load(open(f'out/rv/{name}.json'));T=m['dur']
-F={'rip':lambda a:rip(a[0] if a else .6),'slap':lambda a:slap(),'tap':lambda a:tap(),'peel':lambda a:peel(a[0]),'chime':lambda a:chime(),'pop':lambda a:pop(),'whoosh':lambda a:S.swoosh(.5,amp=.45),'type':lambda a:typing(a[0])}
-ev=[(0,bed(T))]+[(e[1],F[e[0]](e[2:])) for e in m['ev']]
+F={'dtmf':lambda a:dtmf(a[0]),'ring':lambda a:ring(),'tick':lambda a:S.click(.4),'rip':lambda a:rip(a[0] if a else .6),'slap':lambda a:slap(),'tap':lambda a:tap(),'peel':lambda a:peel(a[0]),'chime':lambda a:chime(),'pop':lambda a:pop(),'whoosh':lambda a:S.swoosh(.5,amp=.45),'type':lambda a:typing(a[0])}
+ev=([(0,bed(T)*.35)] if name=='discagem' else [(0,bed(T))])+[(e[1],F[e[0]](e[2:])) for e in m['ev']]
 y=S.mix(T,ev);y*=np.minimum(1,(T-np.arange(len(y))/SR)/.8);S.write(f'out/rv/{name}.wav',y)

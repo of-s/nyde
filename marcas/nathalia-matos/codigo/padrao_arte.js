@@ -6,9 +6,9 @@ const kit=[['padrao-cilio-escuro',pattern({el:'cilio',W:2400,H:2400,size:250,cel
  ['padrao-cilio-dourado',pattern({el:'cilio',W:2400,H:2400,size:250,cell:230,rowH:200,seed:5,fade:false,fill:'#FFFFFF',bg:'#C6A867'})],
  ['padrao-monograma-escuro',monogram({W:2400,H:2400,fade:false})],
  ['padrao-monograma-claro',monogram({W:2400,H:2400,fade:false,fill:'#3A3A3D',star:'#B39250',bg:'#F7F6F3'})]];
-for(const [n,s] of kit)fs.writeFileSync(`out/kit/nathalia-matos-${n}.svg`,s);
-fs.writeFileSync('out/jobs_pad.json',JSON.stringify(kit.map(([n])=>({svg:`out/kit/nathalia-matos-${n}.svg`,png:`out/kit/nathalia-matos-${n}.png`,w:2400,h:2400}))));
-fs.writeFileSync(D+'/car.svg',pattern({el:'cilio',size:250,cell:230,rowH:200,seed:5}));fs.writeFileSync(D+'/feed.svg',monogram({}));
+// kit já gerado e limpo por padrao_seguro.js (regra v5)
+
+fs.writeFileSync(D+'/car.svg',pattern({el:'cilio',size:250,cell:230,rowH:200,seed:5}));fs.writeFileSync(D+'/feed.svg',monogram({}));require('child_process').execSync('node padrao_limpa.js '+D+'/car.svg && node padrao_limpa.js '+D+'/feed.svg',{stdio:'inherit'});
 const head=(c,l)=>`<div class="lbl" style="position:absolute;top:64px;left:72px;right:72px;display:flex;justify-content:space-between;font-size:15px;color:${c}"><span>Nathalia Matos</span><span>${l}</span></div>`;
 const arts=[['out/carrossel/nathalia-matos-carrossel-12-padrao.jpg',`<img src="${F('car.svg')}" style="position:absolute;inset:0"><div style="position:absolute;left:0;right:0;top:0;height:190px;background:linear-gradient(180deg,#232325 35%,rgba(35,35,37,0))"></div>${head('#9A9994','Lash design')}<div style="position:absolute;left:80px;bottom:110px;color:#F7F6F3"><div style="font:500 40px Jost">Padrão</div><div class="lbl" style="font-size:17px;color:#BDBDC1;margin-top:14px;letter-spacing:.42em">O cílio do NM em movimento</div></div>`],
  ['out/feed/nathalia-matos-post-01.jpg',`<img src="${F('feed.svg')}" style="position:absolute;inset:0"><div style="position:absolute;left:0;right:0;top:0;height:190px;background:linear-gradient(180deg,#232325 35%,rgba(35,35,37,0))"></div>${head('#9A9994','Lash design')}<div style="position:absolute;left:80px;bottom:110px;color:#F7F6F3"><div style="font:500 40px Jost">Padrão</div><div class="lbl" style="font-size:17px;color:#BDBDC1;margin-top:14px;letter-spacing:.42em">O monograma da marca</div></div>`]];

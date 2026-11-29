@@ -25,7 +25,7 @@ const P=[
 ];
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});fs.mkdirSync('out/humor',{recursive:true});const meta={feed:[]};
  for(const [n,txt,dark,cap] of P){const f=`nathalia-matos-humor-${n}.jpg`;
-  fs.writeFileSync('out/_h.html',`<html><head>${fontCss}<style>${BASE}</style></head><body><div style="width:1080px;height:1350px;position:relative;overflow:hidden;background:${SB}"><img src="${K('padrao-cilio-claro.png')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.07;mix-blend-mode:multiply">${card(txt,dark,P.findIndex(x=>x[0]===n))}<div class="lbl" style="position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:15px;color:${GR}">Humor de lash · @lash_matos</div>${grain(.05)}</div></body></html>`);
+  fs.writeFileSync('out/_h.html',`<html><head>${fontCss}<style>${BASE}</style></head><body><div style="width:1080px;height:1350px;position:relative;overflow:hidden;background:${SB}"><img src="${K('padrao-cilio-claro-4x5.png')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.07;mix-blend-mode:multiply">${card(txt,dark,P.findIndex(x=>x[0]===n))}<div class="lbl" style="position:absolute;bottom:56px;left:0;right:0;text-align:center;font-size:15px;color:${GR}">Humor de lash · @lash_matos</div>${grain(.05)}</div></body></html>`);
   await p.goto('file://'+path.resolve('out/_h.html'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:'out/humor/'+f,type:'jpeg',quality:92});
   meta.feed.push({f,cap:txt.replace(/\n+/g,' ')+'\n\n'+cap+'\n\n'+WA+'\n\n'+H})}
  fs.writeFileSync('out/humor/meta.json',JSON.stringify(meta));await b.close()})();

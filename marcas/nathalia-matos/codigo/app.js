@@ -63,8 +63,27 @@ const M=[
  {id:'padroes',n:'Padrões',d:'Para papel de seda, sacolinha, caixa de cílios e fundo de stories.',it:D.padroes.map(([n,b])=>kt(n,b,'#fff',{full:1}))},
  {id:'site',n:'Site e link',d:'Ícones para site e celular (só o símbolo) e a prévia que aparece no WhatsApp.',it:[kt('Favicon 32 px','favicon-32','#fff'),kt('Ícone iPhone 180 px','apple-touch-icon-180','#fff'),kt('Ícone 512 px','icone-512','#fff'),{f:P+'previa-link-1200x630.jpg',pv:P+'previa-link-1200x630.jpg',t:'img',r:'1/1',n:'Prévia de link 1200 × 630',full:1}]},
 ];
+
+// ---------- novidades v5 ----------
+const DS=JSON.parse(fs.readFileSync('out/destaques/meta.json','utf8'));for(const x of DS)files['dl/'+x.f]='out/destaques/'+x.f;
+const MKF=['tag','ecobag','cartoes','cuidados','quadro'].map(k=>'nathalia-matos-mockup-foto-'+k+'.jpg');for(const f of MKF)files['dl/'+f]='out/mk/'+f;files['dl/creditos-fotos.txt']='out/mk/creditos-fotos.txt';
+const MDA=fs.readdirSync('out/marcadagua').filter(f=>f.endsWith('.png'));for(const f of MDA)files['dl/'+f]='out/marcadagua/'+f;
+const VET=fs.readdirSync('out/vetores').filter(f=>/\.(pdf|eps)$/.test(f)).sort();for(const f of VET)if(!f.endsWith('.eps'))files['dl/'+f]='out/vetores/'+f;
+const TRA=fs.readdirSync('out/transparente').filter(f=>f.endsWith('.webm'));for(const f of TRA){files['dl/'+f]='out/transparente/'+f;const pv=f.replace('.webm','.png').replace('nathalia-matos-','_poster_');files['dl/'+pv]='out/transparente/'+pv}
+const PADF=fs.readdirSync('out/kit').filter(f=>/^nathalia-matos-padrao-.*-(4x5|9x16|1x1|faixa)\.(png|svg)$/.test(f));for(const f of PADF)files['dl/'+f]='out/kit/'+f;
+const VN={'logo-principal-premium':'Logo prata','logo-principal-grafite':'Logo grafite','logo-principal-preto':'Logo preto','logo-principal-branco':'Logo branco','logo-principal-para-fundo-escuro':'Logo fundo escuro','logo-horizontal-premium':'Horizontal prata','logo-horizontal-grafite':'Horizontal grafite','monograma-premium':'Monograma prata','monograma-grafite':'Monograma grafite','logo-redonda-grafite':'Logo redonda','selo-dourado-no-grafite':'Selo dourado','assinatura-grafite':'Assinatura grafite','assinatura-dourado':'Assinatura dourada'};
+const NEWM=[
+ {id:'mockfoto',n:'Mockups com foto real',d:'Fotos reais (Pexels, uso gratuito) com a marca aplicada: tag, ecobag, cartões, cuidados e quadro.',it:MKF.map(f=>({f,pv:f,t:'img',r:'1/1',n:{tag:'Tag',ecobag:'Ecobag',cartoes:'Cartões',cuidados:'Cuidados entre pedras',quadro:'Quadro na parede'}[f.match(/foto-(\w+)/)[1]],full:1}))},
+ {id:'destaques',n:'Capas de destaque',d:'Ícones de traço fino. O desenho fica no círculo central, que é o que o Instagram mostra. Use todas claras ou todas escuras.',it:DS.map(x=>({f:x.f,pv:x.f,t:'img',r:'1/1',n:x.perfil?'Foto de perfil · '+x.v:x.prev?'Prévia no perfil · '+x.v:x.n+' · '+x.v,full:1}))},
+ {id:'marcadagua',n:"Marca d'água",d:'PNG transparente com opacidade baixa, para proteger as fotos de resultado.',it:MDA.map(f=>({f,pv:f,t:'img',r:'1/1',n:f.replace('nathalia-matos-marca-dagua-','').replace('.png','').replace('-',' '),bg:f.includes('branca')?'#3A3A3D':'chk'}))},
+ {id:'vetores',n:'Vetores para gráfica e Canva',d:'PDF e EPS vetoriais: abrem no Illustrator, no Corel e na gráfica sem perder qualidade. No Canva, use o SVG ou o PDF.',it:VET.slice().sort((a,b)=>{const ka=Object.keys(VN).indexOf(a.replace('nathalia-matos-','').replace(/\.(pdf|eps)$/,'')),kb=Object.keys(VN).indexOf(b.replace('nathalia-matos-','').replace(/\.(pdf|eps)$/,''));return ka-kb||a.localeCompare(b)}).map(f=>{const k=f.replace('nathalia-matos-','').replace(/\.(pdf|eps)$/,'');return {f,pv:P+k+'.svg',t:'img',r:'1/1',n:(VN[k]||k),fmt:f.endsWith('.pdf')?'PDF':'EPS',kitfile:1,bg:k.includes('branco')||k.includes('fundo-escuro')?'#3A3A3D':'#fff'}})},
+ {id:'transparente',n:'Logo animada transparente',d:'Vídeo WEBM com fundo transparente, para colocar por cima dos seus vídeos no CapCut ou em outro editor.',it:TRA.map(f=>({f,pv:f.replace('.webm','.png').replace('nathalia-matos-','_poster_'),t:'img',r:'1/1',n:f.includes('claro')?'Para fundo claro':'Para fundo escuro',fmt:'WEBM',kitfile:1,bg:f.includes('escuro')?'#3A3A3D':'chk'}))},
+];
 const papel=D.papel.map(([n,k,s,d])=>({n,s,d,pdf:P+'cartao-'+k+'-grafica.pdf',fr:P+'cartao-'+k+'-frente.jpg',vs:P+'cartao-'+k+'-verso.jpg'}));
 const ALL=Object.keys(files).filter(k=>k.startsWith('dl/')).map(k=>k.slice(3));
+files['dl/nyde-logo-preto.svg']='out/kit/nyde-logo-preto.svg';files['img/padrao-tile.png']='out/site/img/padrao-tile.png';
+DS.filter(x=>x.f.includes('-destaque-')).forEach(x=>posts.push({f:x.f,t:'img',r:'9/16',c:'destaques',n:'Destaque · '+x.n+' · '+x.v,tip:'Capa de destaque. No Instagram: Novo destaque › Editar capa › escolha esta imagem.'}));
+{const i=M.findIndex(x=>x.id==='aplicacoes');M.splice(i+1,0,NEWM[0],NEWM[1]);const j=M.findIndex(x=>x.id==='padroes');M.splice(j+1,0,NEWM[2]);M.push(NEWM[3],NEWM[4])}
 const DATA={posts,vids,M,papel,cores:D.cores,PLAN,ALL,V:Date.now().toString(36)};
 // extra posters
 files['img/poster-reels-transicao.jpg']='out/reels/_poster_reels-transicao-chroma.jpg';files['img/poster-reels-encerramento.jpg']='out/reels/_poster_reels-encerramento.jpg';
@@ -79,6 +98,7 @@ const html=`<title>Nathalia Matos Lash Design</title>
 <header class="top"><div class="tin"><img src="dl/${P}monograma-premium.svg" alt="" class="tlogo"><div class="tname"><b>Nathalia Matos</b><span>Lash Design · manual</span></div><button class="tall" id="tall" aria-label="Baixar tudo">Baixar tudo</button></div></header>
 <main id="app"></main>
 <nav class="tabs" aria-label="Seções"><div class="tabin">
+<a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg><span>Início</span></a>
 <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></a>
 <a href="#posts" data-v="posts"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Posts</span></a>
 <a href="#videos" data-v="videos"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Vídeos</span></a>

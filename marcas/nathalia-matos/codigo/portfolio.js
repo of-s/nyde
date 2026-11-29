@@ -50,7 +50,7 @@ add(false,OSSO,`${head('Cores e letras',5)}${T('Do grafite ao <i style="color:'+
 <div style="position:absolute;left:80px;right:80px;top:930px;display:flex;justify-content:space-between;align-items:flex-end;color:${INK}"><div><div style="font:400 120px/1 'Cormorant Garamond'">Aa</div><div class="lbl" style="font-size:13px;color:${MU};margin-top:12px">Cormorant · títulos</div></div><div><div style="font:400 120px/1 'Mrs Saint Delafield'">Aa</div><div class="lbl" style="font-size:13px;color:${MU};margin-top:12px">Assinatura</div></div><div><div style="font:300 110px/1 Jost">Aa</div><div class="lbl" style="font-size:13px;color:${MU};margin-top:12px">Jost · textos</div></div></div>`);
 // 06 padrões
 k('padrao');
-add(true,INK,`<img src="${L('padrao-cilio-escuro.svg')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${head('Padrões',6,true)}<div style="position:absolute;left:220px;right:220px;top:520px;background:${OSSO};padding:60px 40px;text-align:center;z-index:9"><div style="font:400 58px/1.05 'Cormorant Garamond';color:${INK}">O cílio do NM <i style="color:${GOLD}">em movimento</i></div><div style="font:300 22px/1.5 Jost;color:${MU};margin-top:16px">Para papel de seda, sacolinha,<br>caixa de cílios e fundo de stories.</div></div>`);
+add(true,INK,`<img src="${L('padrao-cilio-escuro-4x5.svg')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">${head('Padrões',6,true)}<div style="position:absolute;left:220px;right:220px;top:520px;background:${OSSO};padding:60px 40px;text-align:center;z-index:9"><div style="font:400 58px/1.05 'Cormorant Garamond';color:${INK}">O cílio do NM <i style="color:${GOLD}">em movimento</i></div><div style="font:300 22px/1.5 Jost;color:${MU};margin-top:16px">Para papel de seda, sacolinha,<br>caixa de cílios e fundo de stories.</div></div>`);
 // 07 ecobag
 k('ecobag');
 add(false,'#DCDCDE',`<div style="position:absolute;inset:0;background:radial-gradient(80% 60% at 45% 35%,#E8E8EA,#CFCFD2)"></div>${ecobag(540,640,1.05)}${head('Aplicações',7)}<div style="position:absolute;left:80px;right:80px;bottom:120px;font:400 52px 'Cormorant Garamond';color:${INK}">A marca na <i style="color:${GOLD}">ecobag</i></div>`);
@@ -81,7 +81,7 @@ const crop=(src,pos='50% 50%')=>`<img src="${src}" style="position:absolute;inse
 const Q=[
  ['logo',OSSO,`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><img src="${L('logo-principal-premium.svg')}" style="width:640px"></div>`],
  ['ecobag','#DCDCDE',`<div style="position:absolute;inset:0;background:radial-gradient(80% 60% at 45% 35%,#E8E8EA,#CFCFD2)"></div>${ecobag(540,560,1)}`],
- ['padrao',INK,crop(L('padrao-monograma-escuro.svg'))],
+ ['padrao',INK,crop(L('padrao-monograma-escuro-1x1.svg'))],
  ['cartoes','#ECEBE8',`${marble}${card(F('out/papelaria/nathalia-matos-cartao-visita-frente.jpg'),110,230,560,-8,2)}${card(F('out/papelaria/nathalia-matos-cartao-visita-verso.jpg'),420,500,560,6,3)}`],
  ['foto',INK,crop(F('out/foto/car-sobre-foto.jpg'),'50% 80%')],
  ['app',OSSO,`${phone(PF('app-agenda.png'),360,90,360,0)}`],

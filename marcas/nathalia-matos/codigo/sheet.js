@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs');
+(async()=>{const [dir,out,cols=5,w=1400]=process.argv.slice(2);const fl=fs.readdirSync(dir).filter(f=>/\.(png|jpg)$/.test(f)).sort();
+const html=`<body style="margin:0;background:repeating-conic-gradient(#ccc 0 25%,#eee 0 50%) 0 0/20px 20px;display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;padding:8px;font:11px monospace">`+fl.map(f=>`<div><img src="file://${path.resolve(dir,f)}" style="width:100%;display:block"><div style="background:#fff">${f.replace('nathalia-matos-','')}</div></div>`).join('')+'</body>';
+fs.writeFileSync('_s.html',html);const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:400}});await p.goto('file://'+path.resolve('_s.html'));await p.waitForTimeout(1500);await p.screenshot({path:out,fullPage:true});await b.close()})()

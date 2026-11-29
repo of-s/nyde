@@ -1,0 +1,5 @@
+const pw=require('playwright');(async()=>{for(const bt of ['chromium','webkit']){let b;try{b=await pw[bt].launch()}catch(e){console.log(bt,'n/a');continue}
+const ctx=await b.newContext({...pw.devices['iPhone 13']});const p=await ctx.newPage();await p.goto('file://'+process.cwd()+'/out/site/index.html');await p.waitForTimeout(1500);
+await p.evaluate(()=>{const e=document.querySelectorAll('#natal .cp')[2];window.scrollTo(0,e.getBoundingClientRect().top+scrollY-150)});await p.waitForTimeout(600);await p.screenshot({path:'ios_'+bt+'.png'});
+await p.locator('#natal img[data-g="nf"]').nth(2).click();await p.waitForTimeout(400);await p.locator('#lbx').click();await p.waitForTimeout(400);await p.screenshot({path:'ios2_'+bt+'.png'});
+const r=await p.evaluate(()=>{const els=[...document.querySelectorAll('body *')].filter(e=>{const s=getComputedStyle(e);return s.position==='fixed'||s.position==='sticky'});return els.map(e=>e.tagName+'.'+e.className+' '+JSON.stringify(e.getBoundingClientRect())+' '+getComputedStyle(e).backgroundColor+' hidden='+e.hidden)});console.log(bt,r);await b.close()}})()

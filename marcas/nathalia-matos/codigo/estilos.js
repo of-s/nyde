@@ -1,6 +1,6 @@
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');const {fontCss,K,grain,BASE,STAR}=require('./common.js');
 const G='#232325',INK='#1A1A1B',MIST='#ECEBE8',BONE='#F7F6F3',SIL='#C2C2C6',GR='#3A3A3D',GOLD='#C6A867';
-const FB={'cilios-close':'out/acelera/escuro/bg_02.png','olhar-fox':'out/foto/retrato-src.jpg','ferramentas':'out/kit/nathalia-matos-padrao-cilio-claro.png','estudio':'out/kit/nathalia-matos-padrao-monograma-escuro.png'};
+const FB={'cilios-close':'out/acelera/escuro/bg_02.png','olhar-fox':'out/foto/retrato-src.jpg','ferramentas':'out/kit/nathalia-matos-padrao-cilio-claro-4x5.png','estudio':'out/kit/nathalia-matos-padrao-monograma-escuro-4x5.png'};
 const R=n=>'file://'+path.resolve('out/real/'+n+'.jpg');const I=n=>{const f='out/canva/'+n+'.jpg';return 'file://'+path.resolve(fs.existsSync(f)?f:FB[n])};const PB='file://'+path.resolve('out/foto/retrato-src.jpg'),PA='file://'+path.resolve('out/foto/retrato-circulo-src.jpg');
 const SB=`linear-gradient(135deg,#9A9AA0 0%,#E9E9EC 35%,#C4C4C8 55%,#F4F4F6 72%,#A3A3A8 100%)`;
 const handle=(c,b=56)=>`<div class="lbl" style="position:absolute;bottom:${b}px;left:0;right:0;text-align:center;font-size:15px;color:${c};z-index:6">@lash_matos</div>`;

@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:430,height:932},deviceScaleFactor:1});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+process.cwd()+'/out/site/index.html');await p.waitForTimeout(2500);
+const r=await p.evaluate(()=>{const W=document.documentElement.clientWidth;const bad=[];document.querySelectorAll('body *').forEach(e=>{const b=e.getBoundingClientRect();if(b.width>0&&(b.right>W+1||b.left<-1)&&!e.closest('.links')&&getComputedStyle(e).position!=='fixed')bad.push(e.tagName+'.'+e.className+' '+Math.round(b.left)+'-'+Math.round(b.right))});return {sw:document.documentElement.scrollWidth,W,bad:bad.slice(0,10)}});
+console.log(JSON.stringify(r),errs);const y=await p.evaluate(()=>document.getElementById('aplicacoes').offsetTop);await p.screenshot({path:'mob.png',fullPage:true,clip:{x:0,y,width:430,height:3200}});await b.close()})()
