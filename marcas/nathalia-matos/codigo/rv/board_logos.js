@@ -1,0 +1,1 @@
+module.exports=require('./gridvid.js')({W:1080,H:1920,tw:300,th:300,y0:500,tiles:[1,2,3,4,5,6,7,8,9].map(i=>'out/portfolio/logos/l'+i+'.jpg'),title:"Nathalia Matos <i style='color:#B39250'>Lash Design</i>",sub:'Identidade visual',foot:'NYDE Creative',handle:'@nyde.creative'});
