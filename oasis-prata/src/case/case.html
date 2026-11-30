@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Corm;src:url(../fonts/corm500.ttf)}@font-face{font-family:CormR;src:url(../fonts/corm400.ttf)}@font-face{font-family:CormI;src:url(../fonts/corm-it.ttf)}
+@font-face{font-family:Jost;src:url(../fonts/jost300.ttf)}@font-face{font-family:JostM;src:url(../fonts/jost400.ttf)}
+:root{--m:#565A3A;--o:#F4F2ED;--p:#BFC1C0;--k:#141414}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;background:var(--m)}
+.s{position:absolute;inset:0}.t{position:absolute;overflow:hidden;background:#ddd}.t img{width:100%;height:100%;object-fit:cover;display:block}
+.cen{display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="r"></div><script>
+const K='../out/kit/oasis-prata-',M='mk/';const q=new URLSearchParams(location.search);const n=+q.get('s');
+const img=(s,pos='50% 50%')=>`<img src="${s}" style="object-position:${pos}">`;
+const grade=(w,h,cor,op,step=58,hole=0)=>{const mono=cor=='b'?K+'monograma-branco.png':K+'monograma-musgo.png';const cols=Math.floor((w-24)/step),rows=Math.floor((h-24)/(step*1.15));const ox=(w-(cols-1)*step)/2,oy=(h-(rows-1)*step*1.15)/2;let o='';
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=ox+c*step,y=oy+r*step*1.15;if(hole&&Math.hypot(x-w/2,y-h/2)<hole)continue;o+=`<img src="${mono}" style="position:absolute;left:${x-16}px;top:${y-25}px;height:50px;width:auto;opacity:${op};${(r+c)%2?'transform:scaleX(-1)':''}">`}return o};
+const tile=(x,y,w,h,inner,bg='')=>`<div class="t" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${bg}">${inner}</div>`;
+const S={
+1:()=>{ // mosaico (capa)
+ const g=26,x0=60,y0=110,W=1080-120,H=1350-220,cw=(W-2*g)/3;const c1=x0,c2=x0+cw+g,c3=x0+2*(cw+g);
+ const hA=H*.5-g/2;
+ return tile(c1,y0,cw,hA,img(M+'caixa.jpg','40% 70%'))+
+  tile(c1,y0+hA+g,cw,H-hA-g,`<div class="s" style="background:var(--o)">${grade(cw,H-hA-g,'m',.4,74,125)}</div><div class="s cen"><div style="width:150px;height:150px;border-radius:50%;background:var(--m);display:flex;align-items:center;justify-content:center"><img src="${K}monograma-branco.png" style="height:96px;width:auto"></div></div>`)+
+  tile(c2,y0,cw,H*.3,`<div class="s cen" style="background:var(--o)"><img src="${K}logo-musgo.png" style="width:78%;height:auto"></div>`)+
+  tile(c2,y0+H*.3+g,cw/2-g/4,H*.34-g,img(M+'livro.jpg','62% 40%'))+
+  tile(c2+cw/2+g/4,y0+H*.3+g,cw/2-g/4,H*.34-g,img(M+'parede.jpg','30% 45%'))+
+  tile(c2,y0+H*.64+g,cw,H*.36-g,img(M+'sacola.jpg','70% 40%'))+
+  tile(c3,y0,cw,H,`<div class="s" style="background:var(--o)"><svg viewBox="0 0 300 1130" width="100%" height="100%" preserveAspectRatio="none"><path d="M330 60 C150 120 40 300 60 520 C80 700 260 760 330 930" stroke="#565A3A" stroke-width="88" fill="none"/><path d="M330 300 C200 340 130 460 150 600 C170 740 300 770 330 800" stroke="#BFC1C0" stroke-width="62" fill="none"/><path d="M-10 980 C80 930 200 950 330 1060" stroke="#565A3A" stroke-width="3" fill="none" opacity=".6"/><circle cx="110" cy="1040" r="62" fill="#BFC1C0"/></svg></div>`);
+},
+2:()=>tile(0,0,1080,1350,img(M+'vela.jpg','50% 55%')),
+3:()=>tile(0,0,1080,1350,img(M+'livro.jpg','62% 50%')),
+4:()=>tile(0,0,1080,1350,img(M+'parede.jpg','40% 50%')),
+5:()=>tile(0,0,540,560,`<div class="s" style="background:var(--m)">${grade(540,560,'b',.3,84)}</div>`)+
+  tile(0,560,540,790,`<div class="s cen" style="background:var(--m)"><img src="${K}logo-branco.png" style="width:70%;height:auto"></div>`)+
+  tile(540,0,540,1350,img(M+'sacola.jpg','88% 50%')),
+6:()=>tile(0,0,1080,1350,img(M+'caixa.jpg','45% 60%')),
+7:()=>tile(0,0,1080,1350,img(M+'ecobag.jpg','50% 50%')),
+8:()=>`<div class="s" style="background:linear-gradient(160deg,#5E6241 0%,#4E5234 100%)"></div>
+ <img src="${K}letra-a-branco.png" style="position:absolute;right:-10px;top:170px;height:1000px;opacity:.06">
+ <div style="position:absolute;left:110px;right:150px;top:330px;color:var(--o)">
+ <p style="font:400 40px/1.3 JostM">A Oásis revela uma estética leve e atemporal, guiada pela natureza e pelo brilho da prata.</p>
+ <p style="font:300 31px/1.45 Jost;margin-top:44px;opacity:.92">O verde mata traz a calma de um refúgio em pleno deserto, enquanto a tipografia de traços finos e contrastados, com o A desenhado à mão, traduz uma feminilidade delicada e segura.</p>
+ <p style="font:300 31px/1.45 Jost;margin-top:36px;opacity:.92">O resultado é uma marca que brilha sem excessos, como uma joia que você usa todo dia.</p></div>`,
+9:()=>`<div class="s" style="background:linear-gradient(160deg,#5E6241 0%,#4E5234 100%)"></div>
+ <img src="${K}letra-a-branco.png" style="position:absolute;right:40px;top:300px;height:980px;opacity:.07">
+ <div style="position:absolute;left:100px;top:470px;color:var(--o)">
+ <p style="font:500 92px/1.02 Corm">Gostou desse<br>projeto?</p>
+ <p style="font:400 42px/1.3 CormI;margin-top:40px;opacity:.9">Vamos criar algo único<br>para a sua marca também.</p>
+ <p style="font:400 42px/1.3 CormI;margin-top:40px;opacity:.9">Clique no link da bio<br>e saiba mais.</p></div>`,
+};
+document.getElementById('r').innerHTML=S[n]();
+</script></body></html>
