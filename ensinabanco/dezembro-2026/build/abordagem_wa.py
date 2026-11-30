@@ -45,7 +45,7 @@ def post(slug, theme, prod, oi, msg, rep):
             f'<div class="b out"><p>{oi}</p><div class="tm">09:10 {CK}</div></div>'
             f'<div class="b out">{fmt(msg)}<div class="tm">09:10 {CK}</div></div>'
             f'<div class="b in"><p>{rep}</p><div class="tm">09:14</div></div>')
-    inner = (f'<div class="ttl"><div class="ey">Abordagem pronta · {prod}</div><h2>{kw("Copia, adapta e **manda** 👇", theme)}</h2></div>'
+    inner = (f'<div class="ttl"><div class="ey">Abordagem pronta · {prod}</div><h2>{kw("Copiou, colou, **vendeu** ✅", theme)}</h2></div>'
              '<div class="ph"><div class="sb"><span>09:41</span><span>5G ▮▮▮</span></div>'
              f'<div class="hd">{BACK}<div class="av">{AV}</div><div><div class="nm">Cliente</div><div class="st">online</div></div><div class="ic">{ICV}{ICP}</div></div>'
              f'<div class="chat">{chat}</div>'
