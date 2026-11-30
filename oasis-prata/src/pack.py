@@ -428,7 +428,7 @@ def vitrine(W, H, name, itens):
     cut = {}
     def person(f):
         if f not in cut:
-            ph = Image.open(f'fotos/{f}.jpg').convert('RGB'); m = Image.open(f'out/masks/{f}.png').convert('L')
+            ph = Image.open(f'fotos/{f}.jpg').convert('RGB'); m = Image.open(f'out/masks/{f}.png').convert('L').resize(ph.size)
             m = Image.fromarray((binary_fill_holes(np.array(m) > 110) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
             a = np.array(m).astype(float); hgt = a.shape[0]; fade = np.clip((hgt - np.arange(hgt)) / (hgt * .12), 0, 1)[:, None]
             m = Image.fromarray((a * fade).astype(np.uint8)); ph.putalpha(m); bb = m.getbbox(); cut[f] = ph.crop(bb)
