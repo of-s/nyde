@@ -5,14 +5,14 @@ B = Path(__file__).resolve().parents[1]; CAL = Path('/tmp/claude-0/-home-user/4a
 FEED = B / 'feed'; shutil.rmtree(FEED, ignore_errors=True); FEED.mkdir()
 plan = json.load(open(B / 'calendario/plano2.json'))
 PROGH = {'seg-14': '07:30', 'tw-tiraram': '12:30', 'nubank': '07:30', 'vs-retro': '12:30', 'vs': '12:30', 'seg-07': '07:30', 'dividas': '17:00', 'vs-contagem': '18:00', 'seg-28': '07:30'}
-EXTRA = {'nubank': CAL / 'nubank-thumb.png', 'vs-retro': B / 'reserva/versus/vs-retrospectiva.png', 'vs-contagem': B / 'reserva/versus/vs-contagem-regressiva.png', 'mot-14': CAL / 'mot-14.png'}
+EXTRA = {'nubank': CAL / 'nubank-thumb.png', 'vs-retro': B / 'reserva/versus/vs-retrospectiva.png', 'vs-contagem': B / 'reserva/versus/vs-contagem-regressiva.png', 'mot-14': CAL / 'mot-14.png', 'fr-entende': B / 'reserva/frases/fr-02-entende.png', 'fr-atendeu': B / 'reserva/frases/fr-01-como-atendeu.png'}
 WD = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 SRC = {'consorcio': 'semana-1/post-03-consorcio', 'vs': 'semana-1/post-02-humor-dezembro', 'cap': 'semana-1/post-01-capitalizacao',
        'seguros': 'semana-2/post-08-seguros', 'dividas': 'semana-1/post-04-dividas', 'credito': 'semana-3/post-12-credito-janeiro',
        'invest13': 'semana-2/post-06-13-salario-investir', 'script': 'semana-3/post-13-script-fim-de-ano', 'comofoi': 'semana-3/post-11-como-foi-2026',
        'comece': 'semana-4/post-15-comece-2027', 'negociacao': 'semana-2/post-09-negociacao', 'vespera': 'semana-4/post-16-vespera-de-natal',
        'natal': 'semana-4/post-17-feliz-natal', 'retro': 'semana-5/post-20-retrospectiva-2026', 'prepare': 'semana-5/post-18-prepare-2027',
-       'reveillon': 'semana-5/post-19-reveillon'}
+       'reveillon': 'semana-5/post-19-reveillon', 'seg-nomes': 'reserva/nomes'}
 META = {'consorcio': ('Consórcio para 2027', 'Venda', 'Carrossel'), 'vs': ('Humor: dezembro vs banco', 'Humor', 'Estático'),
         'cap': ('Capitalização com o 13º', 'Venda', 'Carrossel'), 'seguros': ('Seguros para 2027', 'Venda', 'Carrossel'),
         'dividas': ('Organizar as dívidas', 'Valor', 'Carrossel'), 'credito': ('Crédito de janeiro', 'Venda', 'Carrossel'),
@@ -28,7 +28,8 @@ META = {'consorcio': ('Consórcio para 2027', 'Venda', 'Carrossel'), 'vs': ('Hum
         'tw-ferias': ('Tweet: férias de janeiro', 'Humor', 'Tweet'), 'tw-meta': ('Motivacional da virada', 'Motivacional', 'Tweet'),
         'tw-empresta': ('Tweet: a senha de sempre', 'Humor', 'Tweet'), 'tw-tiraram': ('Tweet: o banco tirou dinheiro', 'Humor', 'Tweet'),
         'tw-presente': ('Tweet: pedido de Natal (consórcio)', 'Humor', 'Tweet'), 'nubank': ('Nubank passou o Bradesco (post próprio)', 'Manchete', 'Carrossel'),
-        'vs-retro': ('Vs: retrospectiva', 'Humor', 'Estático'), 'vs-contagem': ('Vs: faltam 10 dias', 'Humor', 'Estático'), 'mot-14': ('Motivacional da semana', 'Motivacional', 'Tweet')}
+        'vs-retro': ('Vs: retrospectiva', 'Humor', 'Estático'), 'vs-contagem': ('Vs: faltam 10 dias', 'Humor', 'Estático'), 'mot-14': ('Motivacional da semana', 'Motivacional', 'Tweet'),
+        'seg-nomes': ('Carrossel: Procure o seu nome', 'Motivacional', 'Carrossel'), 'fr-entende': ('Frase: o cliente compra o que entende', 'Motivacional', 'Frase'), 'fr-atendeu': ('Frase: como você atendeu', 'Motivacional', 'Frase')}
 # ---- legendas existentes
 caps = {}
 def grab(b):
@@ -43,7 +44,7 @@ for b in (B / 'serie-sarcasmo/LEGENDAS.md').read_text().split('\n## ')[1:]:
     caps[m.group(1)] = body
 gen = (B / 'reserva/LEGENDAS.md').read_text().split('## Tweets')[1].split('\n', 1)[1].strip()
 ce = (B.parent / 'central/LEGENDAS.md').read_text().split('## Reels ANIMADO')[1]
-CAP = {k: caps[v.split('/')[1]] for k, v in SRC.items()}
+CAP = {k: caps[v.split('/')[1]] for k, v in SRC.items() if v.split('/')[1] in caps}
 rvs = (B / 'reserva/LEGENDAS.md').read_text().split('\n## ')[1].split('\n', 1)[1].strip()
 CAP.update({'vs-retro': rvs, 'vs-contagem': rvs, 'nubank': 'Legenda já programada por você no Instagram.',
             'mot-14': "Segunda-feira de lembrete. 💚\nO resultado que aparece é só a parte final de um caminho cheio de dias difíceis que ninguém viu. Continua.\n\nManda pro colega que está nessa fase."})
@@ -63,7 +64,7 @@ TAGS = {'vs-retro': ['#Humor', '#Retrospectiva2026'], 'vs-contagem': ['#Humor', 
         'negociacao': ['#Negociacao', '#Vendas'], 'tw-ferias': ['#FeriasDeJaneiro', '#Humor'], 'reel': ['#CentralDoGerente', '#Atendimento'],
         'vespera': ['#Natal', '#VesperaDeNatal'], 'natal': ['#FelizNatal', '#Natal2026'], 'retro': ['#Retrospectiva2026', '#MercadoFinanceiro'],
         'seg-28': ['#Motivacao', '#Retrospectiva2026'], 'prepare': ['#Planejamento2027', '#Carreira'], 'tw-meta': ['#Motivacao', '#AnoNovo'],
-        'reveillon': ['#FelizAnoNovo', '#Meta2027']}
+        'reveillon': ['#FelizAnoNovo', '#Meta2027'], 'seg-nomes': ['#Dezembro', '#Motivacao'], 'fr-entende': ['#VendaConsultiva', '#Comunicacao'], 'fr-atendeu': ['#Atendimento', '#Carreira']}
 HUMOR_GEN = "Quem trabalha em banco ou cooperativa já viveu isso. 😂\nComenta \"eu\" se já passou por essa e marca o colega."
 FIX = [('e é ideal pra quem planeja.', 'e é ideal pra quem planeja.\n\nFoto da capa: Rafa Neddermeyer/Agência Brasil.'), ('"dezembro no banco"', '"dezembro na agência"'), ('2026 no universo bancário', '2026 em bancos e cooperativas'),
        ('Quando o bancário entra no amigo secreto', 'Quando quem trabalha em banco ou cooperativa entra no amigo secreto'),
@@ -81,7 +82,8 @@ for k in list(CAP):
     assert len((BASE + TAGS[k])) == 5
 # ---- legendas próprias (uma por post, sem repetir)
 RL = json.load(open(B / 'reserva/legendas.json'))
-CAP.update({'tw-empresta': RL['hum-02-senha-de-sempre'], 'tw-tiraram': RL['tw-tiraram-dinheiro'], 'vs-retro': RL['vs-retrospectiva'], 'vs-contagem': RL['vs-contagem-regressiva'],
+CAP.update({'fr-entende': RL['fr-02-entende'], 'fr-atendeu': RL['fr-01-como-atendeu'],
+            'seg-nomes': (B / 'reserva/nomes/LEGENDA.txt').read_text().strip(), 'tw-empresta': RL['hum-02-senha-de-sempre'], 'tw-tiraram': RL['tw-tiraram-dinheiro'], 'vs-retro': RL['vs-retrospectiva'], 'vs-contagem': RL['vs-contagem-regressiva'],
             'tw-presente': "Querido Papai Noel: menos fila e mais consórcio fechado. 🎅\nE você, o que pediria pro Papai Noel esse ano? Conta aqui.\n\n#EnsinaBanco #Bancarios #Cooperativismo #Humor #Natal"})
 # ---- CTA: versão padrão sem CTA; a legenda perde a linha 'Comenta ...'
 CTADIR = B / 'cta'; CTAS = {d.name for d in CTADIR.iterdir()} if CTADIR.exists() else set()

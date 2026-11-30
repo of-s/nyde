@@ -219,18 +219,18 @@
   }
  },
  {
-  "id": "mot-14",
+  "id": "seg-nomes",
   "d": 14,
   "cat": "Motivacional",
-  "cor": "intenso",
+  "cor": null,
   "prog": false,
   "wd": "Seg",
-  "title": "Motivacional da semana",
-  "fmt": "Tweet",
-  "hora": " · 17h",
-  "folder": "14-mot-14",
-  "n": 1,
-  "cap": "Segunda-feira de lembrete. 💚\nO resultado que aparece é só a parte final de um caminho cheio de dias difíceis que ninguém viu. Continua.\n\nManda pro colega que está nessa fase.\n\n#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Carreira",
+  "title": "Carrossel: Procure o seu nome",
+  "fmt": "Carrossel",
+  "hora": " · 7h",
+  "folder": "14-seg-nomes",
+  "n": 20,
+  "cap": "Procure o seu nome 👀\nDezembro tem um recado pra você (e pra aquele colega que precisa ler isso hoje).\n\nAchou? Manda pra essa pessoa. Não achou? Comenta o seu nome aqui. 💚\n\n#EnsinaBanco #Bancarios #Cooperativismo #Dezembro #Motivacao",
   "cta": null
  },
  {
@@ -332,27 +332,19 @@
   "cta": null
  },
  {
-  "id": "comece",
+  "id": "fr-entende",
   "d": 22,
-  "cat": "Virada",
-  "cor": null,
+  "cat": "Motivacional",
+  "cor": "branco",
   "prog": false,
   "wd": "Ter",
-  "title": "Comece 2027 preparado",
-  "fmt": "Carrossel",
+  "title": "Frase: o cliente compra o que entende",
+  "fmt": "Frase",
   "hora": " · 17h",
-  "folder": "22-comece",
-  "n": 5,
-  "cap": "Janeiro chega com cliente cheio de pedidos: viagem, carro, casa, quitar dívida. Quem chega sabendo a abordagem de cada produto não improvisa. Conduz.\nA Central da Ensina Banco reúne abordagens prontas, scripts e materiais por produto para você começar 2027 preparado.\n\n#EnsinaBanco #Bancarios #Cooperativismo #Planejamento2027 #VendaConsultiva",
-  "cta": {
-   "pill_y": 780,
-   "word": "PREPARADO",
-   "bg": "#0F1419",
-   "fg": "#35E08F",
-   "btn": "#35E08F",
-   "btnfg": "#06170F",
-   "slide": "slide-05.png"
-  }
+  "folder": "22-fr-entende",
+  "n": 1,
+  "cap": "Falar difícil não vende. Explicar fácil, sim.\nSalva pra lembrar no próximo atendimento.\n\n#EnsinaBanco #Bancarios #Cooperativismo #VendaConsultiva #Comunicacao",
+  "cta": null
  },
  {
   "id": "tw-amigo",
@@ -445,27 +437,19 @@
   "cta": null
  },
  {
-  "id": "prepare",
+  "id": "fr-atendeu",
   "d": 29,
-  "cat": "Virada",
-  "cor": null,
+  "cat": "Motivacional",
+  "cor": "branco",
   "prog": false,
   "wd": "Ter",
-  "title": "Prepare seu 2027",
-  "fmt": "Carrossel",
+  "title": "Frase: como você atendeu",
+  "fmt": "Frase",
   "hora": " · 17h",
-  "folder": "29-prepare",
-  "n": 5,
-  "cap": "Em janeiro todo mundo começa do zero. Quem se prepara em dezembro começa na frente.\nAbordagem de cada produto, scripts prontos e respostas para as objeções mais comuns: tudo isso num lugar só, na Central da Ensina Banco.\n\n#EnsinaBanco #Bancarios #Cooperativismo #Planejamento2027 #Carreira",
-  "cta": {
-   "pill_y": 780,
-   "word": "2027",
-   "bg": "#FFFFFF",
-   "fg": "#0E3A47",
-   "btn": "grad",
-   "btnfg": "#06170F",
-   "slide": "slide-05.png"
-  }
+  "folder": "29-fr-atendeu",
+  "n": 1,
+  "cap": "O produto o cliente esquece. O jeito que foi atendido, não. 💚\nManda pro colega que atende com o coração.\n\n#EnsinaBanco #Bancarios #Cooperativismo #Atendimento #Carreira",
+  "cta": null
  },
  {
   "id": "tw-meta",

@@ -91,10 +91,10 @@
   "prog": false
  },
  {
-  "id": "mot-14",
+  "id": "seg-nomes",
   "d": 14,
-  "cat": "TW",
-  "cor": "intenso",
+  "cat": "PP",
+  "cor": null,
   "prog": false
  },
  {
@@ -140,10 +140,10 @@
   "prog": false
  },
  {
-  "id": "comece",
+  "id": "fr-entende",
   "d": 22,
-  "cat": "PP",
-  "cor": null,
+  "cat": "TW",
+  "cor": "branco",
   "prog": false
  },
  {
@@ -189,10 +189,10 @@
   "prog": true
  },
  {
-  "id": "prepare",
+  "id": "fr-atendeu",
   "d": 29,
-  "cat": "DK",
-  "cor": null,
+  "cat": "TW",
+  "cor": "branco",
   "prog": false
  },
  {
