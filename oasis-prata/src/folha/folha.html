@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Corm;src:url(../fonts/corm400.ttf)}@font-face{font-family:CormM;src:url(../fonts/corm500.ttf)}@font-face{font-family:CormI;src:url(../fonts/corm-it.ttf)}
+@font-face{font-family:Jost;src:url(../fonts/jost300.ttf)}@font-face{font-family:JostR;src:url(../fonts/jost400.ttf)}
+:root{--nude:#E1DAD6;--car:#C6A28D;--oli:#868668;--ter:#AD6237;--agua:#8AB3B8;--cac:#34241D;--cl:#F7F3F0;--circ:#EDE5E0}
+*{margin:0;padding:0;box-sizing:border-box}body{overflow:hidden}
+#r{position:relative;overflow:hidden;font-family:Jost;color:var(--cac)}
+.a{position:absolute}.c{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.rule{position:absolute;left:70px;right:70px;height:1.5px;background:currentColor;opacity:.55}
+.ey{font:22px JostR;letter-spacing:.42em;text-transform:uppercase}
+.t{font:86px/1.04 Corm}.t i{font-family:CormI;font-style:normal}
+.p{font:31px/1.5 Jost}
+.circ{position:absolute;border-radius:50%;background:var(--circ)}
+img.logo{display:block}
+</style></head><body><div id="r"></div><script>
+const q=new URLSearchParams(location.search),k=q.get('s'),W=+q.get('w')||1080,H=+q.get('h')||1350;
+const r=document.getElementById('r');r.style.width=W+'px';r.style.height=H+'px';
+const LF='out/oasis-prata-folha-',KT='../out/kit/oasis-prata-',LEAF='out/oasis-prata-folha-so.png';
+const leaf=(x,y,w,rot,op=1)=>`<img src="${LEAF}" class="a" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);opacity:${op}">`;
+const circTxt=(d,col,txt='OÁSIS PRATA · OÁSIS PRATA · ')=>`<svg viewBox="0 0 400 400" width="${d}" height="${d}"><defs><path id="cp" d="M200 200 m-150 0 a150 150 0 1 1 300 0 a150 150 0 1 1 -300 0"/></defs><text font-family="JostR" font-size="24" fill="${col}"><textPath href="#cp" textLength="938" lengthAdjust="spacing">OÁSIS PRATA · OÁSIS PRATA · OÁSIS PRATA ·</textPath></text></svg>`;
+const S={
+logo:()=>`<div class="a" style="inset:0;background:var(--cl)"></div><div class="circ" style="left:110px;top:140px;width:300px;height:300px"></div>
+ <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ <div class="a c" style="inset:0"><img class="logo" src="${LF}cacau.png" style="width:820px"></div>
+ <p class="a ey" style="left:70px;bottom:62px;font-size:18px">Prata · Semijoias</p><p class="a ey" style="right:70px;bottom:62px;font-size:18px">@oasis.prata</p>`,
+significado:()=>`<div class="a" style="inset:0;background:var(--nude)"></div><div class="circ" style="left:70px;top:150px;width:270px;height:270px;background:#EAE3DF"></div>
+ <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ <p class="a t" style="left:130px;top:210px;font-size:120px">Oásis</p>
+ <p class="a p" style="left:130px;right:130px;top:430px;font-size:40px;line-height:1.45">Pequena região fértil em pleno deserto, graças à presença da água.</p>
+ ${leaf(560,700,520,-18)}
+ <img src="${KT}logo-preto.png" class="a" style="left:130px;bottom:170px;width:250px;opacity:.85">`,
+versiculo:()=>`<div class="a" style="inset:0;background:var(--ter);color:#fff"></div><div class="a" style="inset:0;color:#F7F3F0">
+ <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ ${leaf(690,880,330,-25,.95)}
+ <p class="a ey" style="left:110px;top:300px;opacity:.85">Isaías 41:18</p>
+ <p class="a t" style="left:110px;right:110px;top:370px;font-size:66px;line-height:1.18">“Tornarei o deserto em açudes de águas e a terra seca, em <i>mananciais</i>.”</p>
+ <img src="${KT}logo-branco.png" class="a" style="left:110px;bottom:170px;width:240px"></div>`,
+dona:()=>`<div class="a" style="inset:0;background:var(--cl)"></div>
+ <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ <div class="a" style="left:110px;top:170px;width:520px;height:650px;background:url(../original/lg5-0-40.png) 50% 30%/cover"></div>
+ <div class="circ" style="left:560px;top:150px;width:180px;height:180px"></div>
+ <p class="a ey" style="left:680px;top:250px;font-size:18px">Prata que</p>
+ <p class="a t" style="left:680px;top:300px;font-size:78px">te <i>acompanha</i></p>
+ <p class="a p" style="left:680px;right:90px;top:520px;font-size:27px">Cada peça escolhida com calma e com fé, para brilhar no seu dia a dia.</p>
+ <p class="a ey" style="left:110px;top:880px;font-size:17px">@oasis.prata</p>
+ <img src="${LF}cacau.png" class="a" style="right:110px;bottom:170px;width:380px">`,
+cores:()=>`<div class="a" style="inset:0;background:#FBF9F7"></div><div class="circ" style="left:70px;top:130px;width:240px;height:240px"></div>
+ <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ <p class="a t" style="left:120px;top:190px">Paleta</p>
+ <p class="a p" style="left:120px;top:330px;font-size:26px;max-width:620px;opacity:.85">Tons de terra, folha e água: as cores do deserto que floresce.</p>
+ ${[['E1DAD6','Nude'],['C6A28D','Caramelo'],['868668','Oliva'],['AD6237','Terracota'],['8AB3B8','Água']].map(([h,n],i)=>`<div class="a" style="left:120px;right:120px;top:${470+i*132}px;height:104px;display:flex;align-items:center;gap:36px"><div style="width:520px;height:100%;background:#${h}"></div><div><p class="ey" style="font-size:19px">#${h}</p><p class="p" style="font-size:26px">${n}</p></div></div>`).join('')}`,
+obrigada:()=>`<div class="a" style="inset:0;background:var(--nude)"></div>
+ <div class="a" style="left:140px;right:140px;top:250px;bottom:250px;background:#FBF9F7;box-shadow:0 30px 70px rgba(52,36,29,.18)"></div>
+ <div class="a c" style="left:140px;right:140px;top:250px;bottom:250px">
+ <img src="${LF}cacau.png" style="width:430px"><p class="t" style="font-size:80px;margin-top:50px">Obrigada!</p>
+ <p class="p" style="font-size:27px;margin-top:22px;max-width:560px">Que essa peça seja o seu oásis de todo dia. Volte sempre 🤍</p>
+ <p class="ey" style="font-size:17px;margin-top:50px">@oasis.prata</p></div>`,
+pecas:()=>`<div class="a" style="inset:0;background:#FBF9F7"></div><div class="circ" style="left:70px;top:130px;width:240px;height:240px"></div>
+ <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ <p class="a t" style="left:120px;top:190px;font-size:80px">Peças que <i>florescem</i></p>
+ ${['c01','c02','c03','c04'].map((f,i)=>`<div class="a" style="left:${120+(i%2)*430}px;top:${360+Math.floor(i/2)*400}px;width:410px;height:380px;background:url(../fotos/${f}.jpg) center/cover"></div>`).join('')}
+ ${leaf(820,980,260,20)}`,
+padrao:()=>{let o='';const st=150;for(let y=0;y<9;y++)for(let x=0;x<8;x++){const px=-30+x*st+(y%2)*75,py=-20+y*st;if(px<-40||px>W-60||py>H-80)continue;o+=`<svg class="a" style="left:${px}px;top:${py}px" width="90" height="90" viewBox="0 0 90 90"><g transform="rotate(${(x+y)%2?-35:35} 45 45)"><path d="M45 85 Q46 45 45 5" stroke="#8AB3B8" stroke-width="2.2" fill="none"/>${[0,1,2,3,4,5,6].map(j=>`<path d="M45 ${14+j*9} q-18 -2 -26 -14 M45 ${14+j*9} q18 -2 26 -14" stroke="#8AB3B8" stroke-width="2" fill="none"/>`).join('')}</g></svg>`}
+ return `<div class="a" style="inset:0;background:var(--nude)"></div>${o}<div class="a c" style="left:240px;top:375px;width:600px;height:600px;border-radius:50%;background:#FBF9F7"><img src="${LF}cacau.png" style="width:420px"></div>`},
+circular:()=>`<div class="a" style="inset:0;background:var(--cl)"></div>
+ <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ <div class="a c" style="left:190px;top:325px;width:700px;height:700px;border-radius:50%;background:var(--circ)">
+ <div class="a" style="inset:0">${circTxt(700,'#34241D')}</div><img src="${KT}logo-preto.png" style="width:330px"></div>
+ <p class="a ey" style="left:0;right:0;text-align:center;bottom:160px;font-size:18px">Logo secundária</p>`,
+// stories 1080x1920
+storyVerso:()=>`<div class="a" style="inset:0;background:var(--ter);color:#F7F3F0"></div><div class="a" style="inset:0;color:#F7F3F0">
+ ${leaf(330,260,420,-10,.95)}<p class="a ey" style="left:0;right:0;text-align:center;top:820px">Isaías 41:18</p>
+ <p class="a t" style="left:120px;right:120px;text-align:center;top:900px;font-size:70px;line-height:1.2">“Abrirei rios nos altos desnudos e fontes no meio dos vales; tornarei o deserto em açudes de águas e a terra seca, em <i>mananciais</i>.”</p>
+ <img src="${KT}logo-branco.png" class="a" style="left:390px;bottom:200px;width:300px"></div>`,
+storyContato:()=>`<div class="a" style="inset:0;background:var(--cl)"></div><div class="circ" style="left:390px;top:330px;width:300px;height:300px"></div>
+ <div class="a c" style="left:0;right:0;top:420px"><img src="${LF}cacau.png" style="width:720px"></div>
+ <p class="a t" style="left:0;right:0;text-align:center;top:1020px;font-size:74px">Fale com a <i>gente</i></p>
+ <div class="a" style="left:220px;right:220px;top:1200px;font:36px Jost;line-height:2.1">
+ <p style="display:flex;align-items:center;gap:24px"><img src="../original/cv1-2-50.png" style="width:54px">@oasis.prata</p>
+ <p style="display:flex;align-items:center;gap:24px"><img src="../original/cv1-1-49.png" style="width:54px">(21) 99182-0325</p></div>
+ <div class="rule" style="bottom:150px"></div>`,
+// cartões 9x5 cm @300dpi = 1063x591
+cartaoFrente:()=>`<div class="a" style="inset:0;background:#FBF9F7"></div><div class="a c" style="inset:0"><img src="${LF}cacau.png" style="width:520px"><p class="ey" style="font-size:15px;margin-top:26px;letter-spacing:.3em">Isaías 41:18</p></div>`,
+cartaoVerso:()=>`<div class="a" style="inset:0;background:var(--ter);color:#F7F3F0"></div><div class="a" style="inset:0;color:#F7F3F0">
+ <img src="${KT}logo-branco.png" class="a" style="left:80px;top:90px;width:330px">
+ <div class="a" style="left:80px;bottom:90px;font:28px Jost;line-height:1.9"><p>Milena Marins</p><p style="display:flex;align-items:center;gap:14px"><img src="../original/cv1-2-50.png" style="width:34px">@oasis.prata</p><p style="display:flex;align-items:center;gap:14px"><img src="../original/cv1-1-49.png" style="width:34px">(21) 99182-0325</p></div>
+ ${leaf(700,130,300,30)}</div>`,
+cartaoObrigada:()=>`<div class="a" style="inset:0;background:var(--nude)"></div><div class="a c" style="inset:0"><p class="t" style="font-size:96px">Obrigada!</p><p class="p" style="font-size:26px;margin-top:10px">Volte sempre ao seu oásis 🤍</p><img src="${KT}logo-preto.png" style="width:200px;margin-top:34px"></div>`,
+empilhada:()=>`<div class="a c" style="inset:0"><img src="${KT}logo-preto.png" style="width:${W*.8}px"><p style="font:${W*.075}px JostR;letter-spacing:.62em;margin-top:${W*.04}px;padding-left:.62em">PRATA</p></div>`,
+circularPNG:()=>`<div class="a c" style="inset:0"><div class="a" style="inset:0">${circTxt(W,'#34241D')}</div><img src="${KT}logo-preto.png" style="width:${W*.48}px"></div>`,
+};
+r.innerHTML=S[k]();
+</script></body></html>

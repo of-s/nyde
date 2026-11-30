@@ -20,11 +20,25 @@ shutil.copy('/root/.claude/skills/synced/869aadc7-ac78-4843-9a9e-cff775da3181_09
 shutil.copy('/home/user/nydeprojetos/nyde/app/dl/nyde-logo-preto.svg', f'{OUT}/img/nyde-logo-preto.svg')
 shutil.copy('out/kit/oasis-prata-padrao-claro.jpg', f'{OUT}/img/padrao.jpg')
 
-CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'frases': 'Frases com o Á', 'decotes': 'Colar × decote', 'marca': 'A marca em detalhes', 'catalogo': 'Vitrine do catálogo', 'festas': 'Natal e Réveillon (fotos)', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
+CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'frases': 'Frases com o Á', 'decotes': 'Colar × decote', 'marca': 'A marca em detalhes', 'folha': 'Identidade da folha', 'catalogo': 'Vitrine do catálogo', 'festas': 'Natal e Réveillon (fotos)', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
 posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'
     posts.append(dict(f=f"{P}{p['id']}.jpg", t='img', r=r, c=p['cat'], n=p['n'], cap=p.get('cap', ''), tip=p.get('tip', '')))
+HF = '\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325\n\n#oasisprata #joiasdeprata #semijoias #prata #acessoriosfemininos'
+FOL = [('Logo com a folha', 'A logo principal com a folha de palmeira.', 'Seu oásis de prata 🌿' + HF),
+ ('O significado', 'O que quer dizer Oásis.', 'Oásis: pequena região fértil em pleno deserto, graças à presença da água 💧🌿\n\nÉ isso que a gente quer ser no seu dia: um respiro que brilha.' + HF),
+ ('Isaías 41:18', 'O versículo do cartão da marca.', '“Abrirei rios nos altos desnudos e fontes no meio dos vales; tornarei o deserto em açudes de águas e a terra seca, em mananciais.” Isaías 41:18 🙏🌿' + HF),
+ ('Prata que te acompanha', 'Foto com fundo terracota.', 'Cada peça escolhida com calma e com fé, para brilhar no seu dia a dia ✨' + HF),
+ ('Paleta', 'Nude, caramelo, oliva, terracota e água.', 'As cores do deserto que floresce: nude, caramelo, oliva, terracota e água 🌿💧' + HF),
+ ('Peças que florescem', 'Quatro fotos do catálogo.', 'Peças que florescem com você 🌿 Qual é a sua favorita?' + HF),
+ ('Padrão de folhas', 'Folhas em azul água no fundo nude.', 'Um oásis no meio da semana 🌿💧' + HF),
+ ('Logo secundária', 'A logo redonda com OÁSIS PRATA em volta.', 'Oásis Prata 🤍' + HF),
+ ('Obrigada', 'Para agradecer depois das entregas.', 'Obrigada por escolher a Oásis 🤍 Que essa peça seja o seu oásis de todo dia.' + HF)]
+for i, (nm, tip, cap) in enumerate(FOL, 1):
+    posts.append(dict(f=f'{P}folha-0{i}.jpg', t='img', r='4/5', c='folha', n=nm, cap=cap, tip=tip))
+posts.append(dict(f=f'{P}folha-story-01.jpg', t='img', r='9/16', c='stories', n='Story Isaías 41:18', cap='', tip='Story com o versículo, na identidade da folha.'))
+posts.append(dict(f=f'{P}folha-story-02.jpg', t='img', r='9/16', c='stories', n='Story contato (folha)', cap='', tip='Instagram e WhatsApp da marca.'))
 MKN = [('Mosaico da marca', 'Capa do carrossel: a marca inteira num olhar só.'), ('Vela', 'Rótulo com a logo.'), ('Caderno', 'Verde mata com a logo em baixo relevo.'), ('Letreiro', 'A logo na parede da loja ou do estúdio.'), ('Sacola', 'Padrão, logo e a sacola na mão.'), ('Caixinha e cartão', 'Embalagem verde mata com o cartão.'), ('Ecobag', 'Logo verde mata no algodão cru.')]
 CAPM = 'A Oásis em cada detalhe 🌿✨\n\nDa caixinha à sacola, a prata chega embrulhada em verde mata e no nosso Á.\n\nArrasta pro lado e vê tudo 👉\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #embalagem'
 for i, (nm, tip) in enumerate(MKN, 1):
@@ -83,13 +97,18 @@ M = [
       it=[kit('Favicon 32 px', 'favicon-32', '#F4F2ED'), kit('Ícone iPhone 180 px', 'favicon-180', '#F4F2ED'), kit('Ícone 512 px', 'favicon-512', '#F4F2ED')]),
  dict(id='fundos', n='Fundos', d='Artes prontas 2400 × 1800 px, nas cores da marca.',
       it=[kit(n, b, None, True) for n, b in [('Preto no osso', 'fundo-preto-no-osso'), ('Branco no preto', 'fundo-branco-no-preto'), ('Branco no verde', 'fundo-branco-no-musgo'), ('Preto na prata', 'fundo-preto-na-prata'), ('Prata no grafite', 'fundo-prata-no-grafite'), ('Preto na areia', 'fundo-preto-na-areia')]]),
+ dict(id='folha', n='Logo com a folha (identidade original)', d='A identidade que a Milena criou: a logo com a folha de palmeira, a logo empilhada com PRATA e a logo redonda com o nome em volta.',
+      it=[mock('Com folha · cacau', 'folha-cacau') | {'bg': '#E1DAD6', 'full': False, 'f': P + 'folha-cacau.png', 'pv': P + 'folha-cacau.png'}, mock('Com folha · preta', 'folha-preto') | {'bg': '#F7F3F0', 'full': False, 'f': P + 'folha-preto.png', 'pv': P + 'folha-preto.png'}, mock('Com folha · branca', 'folha-branco') | {'bg': '#141414', 'full': False, 'f': P + 'folha-branco.png', 'pv': P + 'folha-branco.png'}, mock('Com folha · oliva', 'folha-oliva') | {'bg': '#F7F3F0', 'full': False, 'f': P + 'folha-oliva.png', 'pv': P + 'folha-oliva.png'}, mock('Só a folha', 'folha-so') | {'bg': '#E1DAD6', 'full': False, 'f': P + 'folha-so.png', 'pv': P + 'folha-so.png'}, mock('Empilhada OÁSIS PRATA', 'empilhada-preto') | {'bg': '#F7F3F0', 'full': False, 'f': P + 'empilhada-preto.png', 'pv': P + 'empilhada-preto.png'}, mock('Redonda OÁSIS PRATA', 'circular-preto') | {'bg': '#EDE5E0', 'full': False, 'f': P + 'circular-preto.png', 'pv': P + 'circular-preto.png'}]),
+ dict(id='cartao', n='Cartão de visita e de agradecimento', d='Nas medidas da gráfica (9 × 5 cm, 300 dpi): frente com a folha e Isaías 41:18, verso terracota com Instagram e WhatsApp, e o cartão de Obrigada para mandar junto do pedido.',
+      it=[mock('Frente', 'cartao-folha-frente'), mock('Verso', 'cartao-folha-verso'), mock('Obrigada', 'cartao-folha-obrigada'), mock('Cartão na caixinha', 'mockup-caixa-folha')]),
  dict(id='mockups', n='Mockups com foto real', d='A marca aplicada em objetos de verdade: vela, caderno, letreiro, sacola, caixinha e ecobag. Bom para apresentar a marca e para mostrar à gráfica como fica.',
       it=[mock('Vela', 'mockup-vela'), mock('Caderno', 'mockup-livro'), mock('Letreiro', 'mockup-parede'), mock('Sacola', 'mockup-sacola'), mock('Caixinha e cartão', 'mockup-caixa'), mock('Ecobag', 'mockup-ecobag')]),
  dict(id='padroes', n='Padrões', d='Só símbolos inteiros. Para papel de seda, saquinho, caixa e fundo de stories.',
       it=[kit('Claro', 'padrao-claro', None, True), kit('Escuro', 'padrao-escuro', None, True), kit('Verde mata', 'padrao-musgo', None, True)]),
 ]
 cores = [['Ônix', '#141414', 'A cor da logo. Textos e fundos escuros.'], ['Prata', '#BFC1C0', 'O brilho da marca. Detalhes e logo sobre preto.'], ['Osso', '#F4F2ED', 'Fundo claro principal.'],
-         ['Mata', '#565A3A', 'O verde do ensaio. Fundo de destaque.'], ['Areia', '#B6966E', 'Tom quente, só em detalhes.'], ['Grafite', '#3A3A38', 'Textos de apoio.']]
+         ['Mata', '#565A3A', 'O verde do ensaio. Fundo de destaque.'], ['Areia', '#B6966E', 'Tom quente, só em detalhes.'], ['Grafite', '#3A3A38', 'Textos de apoio.'],
+         ['Nude', '#E1DAD6', 'Identidade da folha: fundo.'], ['Caramelo', '#C6A28D', 'Identidade da folha: fundo.'], ['Oliva', '#868668', 'Identidade da folha: textos.'], ['Terracota', '#AD6237', 'Identidade da folha: textos e cartão.'], ['Água', '#8AB3B8', 'Identidade da folha: só no padrão.']]
 bios = ['Oásis Prata e Acessórios ✨\nPrata pra usar todo dia, do básico ao brilho\n📲 Pedidos: (21) 99182-0325\n👇 Peças no site',
         '🤍 Seu oásis de prata\nPeças delicadas e marcantes pra todo look\nPor @_millenamarins · 📲 (21) 99182-0325\n👇 Compre pelo link',
         'Prata que acompanha você 🌿\nBrincos, colares, anéis e pulseiras\nNovidades toda semana no site\n👇 Garanta a sua']
