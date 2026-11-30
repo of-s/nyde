@@ -3,7 +3,7 @@ import datetime as dt, json
 P = 'oasis-prata-'
 def plan():
     feed = [f'feed-{i:02d}' for i in range(1, 13)]; cont = [f'cont-{i:02d}' for i in range(1, 10)]
-    pecas = ['vit-01', 'croqui-01', 'dona-02', 'croqui-04', 'decote-00', 'croqui-03', 'vit-02', 'croqui-02', 'vit-06', 'croqui-05', 'frase-01', 'croqui-08', 'decote-01', 'croqui-06', 'croqui-07', 'dona-01', 'frase-03', 'decote-02', 'glow-01', 'decote-04', 'frase-02', 'frase-05', 'vit-03', 'decote-06', 'frase-04', 'decote-08', 'frase-06', 'frase-07', 'vit-04', 'decote-03', 'frase-08', 'decote-05', 'decote-07'] + [f'pecas-{i:02d}' for i in range(1, 16)] + ['dona-04', 'glow-02', 'dona-03', 'dona-05']
+    pecas = ['vit-01', 'dona-02', 'decote-00', 'vit-02', 'vit-06', 'frase-01', 'decote-01', 'dona-01', 'frase-03', 'decote-02', 'glow-01', 'decote-04', 'frase-02', 'frase-05', 'vit-03', 'decote-06', 'frase-04', 'decote-08', 'frase-06', 'frase-07', 'vit-04', 'decote-03', 'frase-08', 'decote-05', 'decote-07'] + [f'pecas-{i:02d}' for i in range(1, 16)] + ['dona-04', 'glow-02', 'dona-03', 'dona-05']
     seq = []
     for i in range(22):
         if i < len(feed): seq.append(feed[i])
