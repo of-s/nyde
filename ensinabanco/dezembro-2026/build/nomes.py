@@ -12,7 +12,7 @@ NOMES = [('Maria', 'a'), ('João', 'o'), ('Ana', 'a'), ('José', 'o'), ('Amanda'
 MSG = ['dezembro vai ser o seu mês: metas batidas e o ano fechado com <b>chave de ouro</b>.',
        'cada atendimento deste mês vai valer a pena. 2026 termina com você <b>no topo</b>.',
        'tudo o que você plantou em 2026 começa a <b>dar fruto</b> agora.',
-       'esse é o mês de bater a meta e entrar de férias com a sensação de <b>dever cumprido</b>.',
+       'esse é o mês de bater a meta e terminar 2026 com a sensação de <b>dever cumprido</b>.',
        'dezembro de clientes satisfeitos, bons negócios e muito <b>orgulho do caminho</b>.',
        'o seu esforço não passou despercebido. Esse mês vai ser <b>incrível</b>.']
 VERS = [('Chore no começo para sorrir no fim.', 'Marta'),
