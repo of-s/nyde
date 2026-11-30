@@ -151,7 +151,8 @@ def page(theme, inner, i=None, total=None, swipe=False, top=True, extra_css=""):
         count = ""  # sem contador: o Instagram já mostra 1/N nesse canto
         head = (f'<div class="top"><div class="badge"><div class="logo"><div><img src="data:image/png;base64,{LOGO}"></div></div>'
                 f'<div class="ident"><div class="name">Ensina Banco{VERIFIED}</div><div class="handle">@ensinabanco</div></div></div>{count}</div>')
-    sw = '<div class="swipe">Arrasta <span>&rarr;</span></div>' if swipe else ""
+    sw = ('<div class="swipe">Arrasta <span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" '
+          'stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>') if swipe else ""
     bar = progress(i, total, theme) if total and total > 1 else ""
     if t.get("lh"):
         extra_css += "h1,h2{line-height:%s}" % t["lh"]
