@@ -91,7 +91,8 @@ for root, mode in PAGES:
     # bancos novos: motivacionais e humor
     secs = ''
     leg = (B / 'reserva/LEGENDAS.md').read_text()
-    for key, title, cat, folder, hdr, tg, un in (('reserva-abordagens', 'Abordagem pronta: conversa no WhatsApp', 'Venda', 'abordagens', '## Abordagem pronta (WhatsApp)', 'Post único · crédito, consórcio, capitalização e seguro', 'posts'),
+    for key, title, cat, folder, hdr, tg, un in (('reserva-frases', 'Frases: estilo clean (fundo branco)', 'Motivacional', 'frases', '## Frases (estilo clean)', 'Post único · texto grande, sem enfeite', 'frases'),
+                                         ('reserva-abordagens', 'Abordagem pronta: conversa no WhatsApp', 'Venda', 'abordagens', '## Abordagem pronta (WhatsApp)', 'Post único · crédito, consórcio, capitalização e seguro', 'posts'),
                                          ('reserva-nomes', 'Carrossel: Procure o seu nome', 'Motivacional', 'nomes', '## Carrossel Procure o seu nome', 'Carrossel · 20 slides · frase de pessoa famosa', 'slides'),
                                          ('reserva-dezembro', 'Dezembro de…', 'Motivacional', 'dezembro', '## Dezembro de…', 'Estático · 2 opções', 'opções'),
                                          ('reserva-motivacionais', 'Motivacionais: vida e carreira', 'Motivacional', 'motivacionais', '## Motivacionais', 'Tweet · cores variadas', 'opções'),
@@ -225,7 +226,7 @@ for root, mode in PAGES:
         if k not in RL: return m.group(0)
         return m.group(0) + f'<button type="button" class="btn ghost capbtn" data-capt="{html.escape(RL[k], quote=True)}">Legenda</button>'
     page_html = re.sub(r'<figure class="slide"><img src="img/(reserva-[a-z]+)/(([\w-]+))\.png"[^>]*><figcaption><span>[^<]*</span>', lambda m: addcap(type('M', (), {'group': lambda self, i=0: (m.group(0), m.group(1), m.group(2), m.group(3))[i]})()), page_html)
-    for sec in ('versus', 'motivacionais', 'humor', 'dezembro', 'tweets', 'abordagens'):
+    for sec in ('versus', 'motivacionais', 'humor', 'dezembro', 'tweets', 'abordagens', 'frases'):
         i = page_html.find(f'id="post-reserva-{sec}"')
         if i < 0: continue
         j = page_html.find('</section>', i); part = page_html[i:j]

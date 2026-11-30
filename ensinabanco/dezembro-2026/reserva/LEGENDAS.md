@@ -40,3 +40,8 @@ Bancos e cooperativas, bora fazer esse mês valer. 💚
 Cada post tem a sua legenda: use o botão Legenda embaixo de cada imagem.
 
 #EnsinaBanco #Bancarios #Cooperativismo #VendaConsultiva #CentralDoGerente
+
+## Frases (estilo clean)
+Cada post tem a sua legenda: use o botão Legenda embaixo de cada imagem.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Carreira
