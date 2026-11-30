@@ -20,3 +20,18 @@ Manda pro colega que precisa ouvir isso hoje.
 Quem trabalha em banco ou cooperativa já viveu isso. 😂
 Comenta "eu" se já passou por essa e marca o colega.
 #EnsinaBanco #Bancarios #Cooperativismo #Humor #Atendimento
+
+## Carrossel Procure o seu nome
+Procure o seu nome 👀
+Dezembro tem um recado pra você (e pra aquele colega que precisa ler isso hoje).
+
+Achou? Manda pra essa pessoa. Não achou? Comenta o seu nome aqui. 💚
+
+#EnsinaBanco #Bancarios #Cooperativismo #Dezembro #Motivacao
+
+## Dezembro de…
+Dezembro chegou. O último mês de 2026 é de meta, de colheita e de fechar o ano do jeito que você quer começar 2027.
+
+Bancos e cooperativas, bora fazer esse mês valer. 💚
+
+#EnsinaBanco #Bancarios #Cooperativismo #Dezembro #Motivacao

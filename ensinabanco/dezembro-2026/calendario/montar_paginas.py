@@ -91,10 +91,12 @@ for root, mode in PAGES:
     # bancos novos: motivacionais e humor
     secs = ''
     leg = (B / 'reserva/LEGENDAS.md').read_text()
-    for key, title, cat, folder, hdr in (('reserva-motivacionais', 'Motivacionais: vida e carreira', 'Motivacional', 'motivacionais', '## Motivacionais'),
-                                         ('reserva-humor', 'Humor: novos tweets', 'Humor', 'humor', '## Humor (novos)')):
+    for key, title, cat, folder, hdr, tg, un in (('reserva-nomes', 'Carrossel: Procure o seu nome', 'Motivacional', 'nomes', '## Carrossel Procure o seu nome', 'Carrossel · 20 slides · frase de pessoa famosa', 'slides'),
+                                         ('reserva-dezembro', 'Dezembro de…', 'Motivacional', 'dezembro', '## Dezembro de…', 'Estático · 2 opções', 'opções'),
+                                         ('reserva-motivacionais', 'Motivacionais: vida e carreira', 'Motivacional', 'motivacionais', '## Motivacionais', 'Tweet · cores variadas', 'opções'),
+                                         ('reserva-humor', 'Humor: novos tweets', 'Humor', 'humor', '## Humor (novos)', 'Tweet · cores variadas', 'opções')):
         (R / 'img' / key).mkdir(exist_ok=True)
-        fs = sorted((B / 'reserva' / folder).glob('*.png'))
+        fs = sorted(f for f in (B / 'reserva' / folder).glob('*.png') if not f.name.startswith('_'))
         for f in fs: shutil.copy(f, R / 'img' / key / f.name)
         cp = leg.split(hdr)[1].split('\n', 1)[1].strip().split('\n## ')[0].strip()
         if mode == 'github':
@@ -103,7 +105,7 @@ for root, mode in PAGES:
         zb = (f'<button type="button" class="btn" data-zip="{key}" data-name="{key}.zip">Baixar os {len(fs)} (.zip)</button>' if mode == 'artifact'
               else f'<a class="btn" href="dl/{key}.zip" download>Baixar os {len(fs)} (.zip)</a>')
         figs = ''.join(f'<figure class="slide"><img src="img/{key}/{f.name}" alt="{title}" loading="lazy" width="1080" height="1350"><figcaption><span>{k}/{len(fs)}</span>' + btn('btn ghost', f'img/{key}/{f.name}', f.name, 'Baixar') + '</figcaption></figure>' for k, f in enumerate(fs, 1))
-        secs += (f'<section class="post" id="post-{key}" data-slug="{key}">\n <header class="phead"><div class="date"><b>{len(fs)}</b><span>opções</span></div><div class="pinfo"><h2>{title}</h2><div class="tags"><span class="tag cat">{cat}</span><span class="tag">Tweet · cores variadas</span></div></div><div class="pact">{zb}</div></header>\n'
+        secs += (f'<section class="post" id="post-{key}" data-slug="{key}">\n <header class="phead"><div class="date"><b>{len(fs)}</b><span>{un}</span></div><div class="pinfo"><h2>{title}</h2><div class="tags"><span class="tag cat">{cat}</span><span class="tag">{tg}</span></div></div><div class="pact">{zb}</div></header>\n'
                  f' <div class="strip">{figs}</div>\n <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-{key}">{html.escape(cp)}</pre><button type="button" class="btn ghost copy" data-copy="cap-{key}">Copiar legenda</button></details>\n</section>\n')
     reserva = ('<h3 class="wk" id="reserva">⭐ Banco de reserva <small>para stories ou trocar algum post</small></h3>\n' + secs + versus +
                '<section class="post" id="post-reserva-tweets" data-slug="reserva-tweets">\n <header class="phead"><div class="date"><b>2</b><span>tweets</span></div><div class="pinfo"><h2>Tweets de reserva</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">para stories</span></div></div></header>\n'
