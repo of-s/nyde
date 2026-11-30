@@ -20,11 +20,15 @@ shutil.copy('/root/.claude/skills/synced/869aadc7-ac78-4843-9a9e-cff775da3181_09
 shutil.copy('/home/user/nydeprojetos/nyde/app/dl/nyde-logo-preto.svg', f'{OUT}/img/nyde-logo-preto.svg')
 shutil.copy('out/kit/oasis-prata-padrao-claro.jpg', f'{OUT}/img/padrao.jpg')
 
-CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'frases': 'Frases com o Á', 'decotes': 'Colar × decote', 'catalogo': 'Vitrine do catálogo', 'festas': 'Natal e Réveillon (fotos)', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
+CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'frases': 'Frases com o Á', 'decotes': 'Colar × decote', 'marca': 'A marca em detalhes', 'catalogo': 'Vitrine do catálogo', 'festas': 'Natal e Réveillon (fotos)', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
 posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'
     posts.append(dict(f=f"{P}{p['id']}.jpg", t='img', r=r, c=p['cat'], n=p['n'], cap=p.get('cap', ''), tip=p.get('tip', '')))
+MKN = [('Mosaico da marca', 'Capa do carrossel: a marca inteira num olhar só.'), ('Vela', 'Rótulo com a logo.'), ('Caderno', 'Verde mata com a logo em baixo relevo.'), ('Letreiro', 'A logo na parede da loja ou do estúdio.'), ('Sacola', 'Padrão, logo e a sacola na mão.'), ('Caixinha e cartão', 'Embalagem verde mata com o cartão.'), ('Ecobag', 'Logo verde mata no algodão cru.')]
+CAPM = 'A Oásis em cada detalhe 🌿✨\n\nDa caixinha à sacola, a prata chega embrulhada em verde mata e no nosso Á.\n\nArrasta pro lado e vê tudo 👉\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #embalagem'
+for i, (nm, tip) in enumerate(MKN, 1):
+    posts.append(dict(f=f'{P}marca-0{i}.jpg', t='img', r='4/5', c='marca', n=f'{i}/7 · {nm}', cap=CAPM, tip=tip + ' Poste as 7 juntas, como carrossel, nessa ordem.'))
 HS = '\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'
 VC = {
  'reels-suave': ('vivo', 'Suave', '9/16', 'As fotos passam devagar, com zoom leve e transição suave. Som de piano e sininho.', 'Prata e um respiro no meio do verde 🌿✨' + HS),
@@ -61,6 +65,7 @@ VIDK = {v['f']: v for v in vids}
 def kit(n, b, bg=None, full=False):
     ext = '.png' if os.path.exists(f'out/kit/{P}{b}.png') else '.jpg'
     return dict(f=P + b + ext, svg=P + b + '.svg', pv=P + b + '.svg', n=n, bg=bg, full=full, t='img')
+def mock(n, b): return dict(f=P + b + '.jpg', svg=None, pv=P + b + '.jpg', n=n, bg=None, full=True, t='img')
 M = [
  dict(id='logo', n='Logo principal', d='A logo que você já usa, agora em vetor: nítida em qualquer tamanho, em todas as cores.',
       it=[kit('Preta', 'logo-preto', '#F4F2ED'), kit('Branca', 'logo-branco', '#141414'), kit('Grafite', 'logo-grafite', '#F4F2ED'), kit('Prata', 'logo-prata', '#141414'), kit('Verde mata', 'logo-musgo', '#F4F2ED')]),
@@ -78,6 +83,8 @@ M = [
       it=[kit('Favicon 32 px', 'favicon-32', '#F4F2ED'), kit('Ícone iPhone 180 px', 'favicon-180', '#F4F2ED'), kit('Ícone 512 px', 'favicon-512', '#F4F2ED')]),
  dict(id='fundos', n='Fundos', d='Artes prontas 2400 × 1800 px, nas cores da marca.',
       it=[kit(n, b, None, True) for n, b in [('Preto no osso', 'fundo-preto-no-osso'), ('Branco no preto', 'fundo-branco-no-preto'), ('Branco no verde', 'fundo-branco-no-musgo'), ('Preto na prata', 'fundo-preto-na-prata'), ('Prata no grafite', 'fundo-prata-no-grafite'), ('Preto na areia', 'fundo-preto-na-areia')]]),
+ dict(id='mockups', n='Mockups com foto real', d='A marca aplicada em objetos de verdade: vela, caderno, letreiro, sacola, caixinha e ecobag. Bom para apresentar a marca e para mostrar à gráfica como fica.',
+      it=[mock('Vela', 'mockup-vela'), mock('Caderno', 'mockup-livro'), mock('Letreiro', 'mockup-parede'), mock('Sacola', 'mockup-sacola'), mock('Caixinha e cartão', 'mockup-caixa'), mock('Ecobag', 'mockup-ecobag')]),
  dict(id='padroes', n='Padrões', d='Só símbolos inteiros. Para papel de seda, saquinho, caixa e fundo de stories.',
       it=[kit('Claro', 'padrao-claro', None, True), kit('Escuro', 'padrao-escuro', None, True), kit('Verde mata', 'padrao-musgo', None, True)]),
 ]
