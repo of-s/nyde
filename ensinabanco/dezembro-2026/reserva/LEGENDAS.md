@@ -35,3 +35,8 @@ Dezembro chegou. O último mês de 2026 é de meta, de colheita e de fechar o an
 Bancos e cooperativas, bora fazer esse mês valer. 💚
 
 #EnsinaBanco #Bancarios #Cooperativismo #Dezembro #Motivacao
+
+## Abordagem pronta (WhatsApp)
+Cada post tem a sua legenda: use o botão Legenda embaixo de cada imagem.
+
+#EnsinaBanco #Bancarios #Cooperativismo #VendaConsultiva #CentralDoGerente
