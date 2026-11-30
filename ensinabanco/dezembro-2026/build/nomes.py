@@ -33,7 +33,7 @@ CSS = """.nm{position:absolute;left:90px;right:90px;top:250px;bottom:190px;displ
 .nm .big{font-weight:800;font-size:170px;line-height:1;letter-spacing:-.035em}
 .nm .msg{font-weight:500;font-size:46px;line-height:1.32;margin-top:34px}.nm .msg b{font-weight:800}
 .nm .cite{margin-top:40px;font-weight:500;font-size:27px;line-height:1.45;opacity:.62;max-width:820px}.nm .cite span{font-weight:700;white-space:nowrap}
-.nm .share{margin-top:44px;align-self:flex-start;font-weight:700;font-size:28px;padding:14px 26px;border-radius:999px}"""
+.share{position:absolute;left:90px;bottom:113px;font-weight:700;font-size:26px;padding:13px 24px;border-radius:999px;z-index:3}"""
 STY = {'profundo': ('grad', '#35E08F', 'rgba(255,255,255,.1)', '#fff'), 'intenso': ('grad', '#35E08F', 'rgba(255,255,255,.1)', '#fff'),
        'petroleo': ('grad', '#35E08F', 'rgba(255,255,255,.1)', '#fff'), 'menta': ('#0E9F57', '#0E9F57', '#0F2A20', '#35E08F'),
        'offwhite': ('#16C46A', '#16C46A', '#0F1419', '#35E08F'), 'neon': ('#0A1F17', '#FFFFFF', '#0A1F17', '#35E08F')}
@@ -41,8 +41,9 @@ def name_slide(i, T, nome, art, th, msg, ver=None):
     big, b, sbg, sfg = STY[th]
     bigcss = ('background:linear-gradient(90deg,#2FC6D6,#35E08F);-webkit-background-clip:text;background-clip:text;color:transparent' if big == 'grad' else f'color:{big}')
     inner = (f'<div class="nm"><div class="chip">Dezembro 2026</div><div class="big" style="{bigcss}">{nome},</div>'
-             f'<div class="msg">{msg.replace("<b>", f"<b style=\'color:{b}\'>")}</div>'
-             f'<div class="share" style="background:{sbg};color:{sfg}">Manda pra {"uma" if art == "a" else "um"} {nome} que você conhece 💚</div>' + (f'<div class="cite">“{ver[0]}” · <span>{ver[1]}</span></div>' if ver else '') + '</div>')
+             f'<div class="msg">{msg.replace("<b>", f"<b style=\'color:{b}\'>")}</div>' +
+             (f'<div class="cite">“{ver[0]}” · <span>{ver[1]}</span></div>' if ver else '') + '</div>'
+             f'<div class="share" style="background:{sbg};color:{sfg}">Manda pra {"uma" if art == "a" else "um"} {nome} que você conhece 💚</div>')
     return page(th, inner, i, T, swipe=i < T, extra_css=CSS)
 if __name__ == '__main__':
     T = 20; ps = []
