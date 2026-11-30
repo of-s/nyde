@@ -9,11 +9,23 @@ def page(th, inner, *a, extra_css='', **k):
 OUT = Path(__file__).resolve().parents[1] / 'reserva/nomes'; OUT.mkdir(parents=True, exist_ok=True)
 NOMES = [('Maria', 'a'), ('João', 'o'), ('Ana', 'a'), ('José', 'o'), ('Amanda', 'a'), ('Lucas', 'o'), ('Juliana', 'a'), ('Carlos', 'o'), ('Fernanda', 'a'),
          ('Pedro', 'o'), ('Patrícia', 'a'), ('Rafael', 'o'), ('Camila', 'a'), ('Marcos', 'o'), ('Aline', 'a'), ('Gabriel', 'o'), ('Bruna', 'a'), ('Paulo', 'o')]
-MSG = ['dezembro vai ser o seu mês: metas batidas e o ano fechado com <b>chave de ouro</b>.',
+MSG = ['o ano teve dias difíceis, mas dezembro chegou pra você <b>sorrir no fim</b>.',
        'cada atendimento deste mês vai valer a pena. 2026 termina com você <b>no topo</b>.',
-       'tudo o que você plantou em 2026 começa a <b>dar fruto</b> agora.',
+       'você se preparou o ano inteiro. Agora é a hora de aproveitar as <b>oportunidades</b>.',
+       'acredite: o que você planejou pra 2026 ainda dá tempo de <b>realizar</b>.',
+       'dezembro pede coragem: ligar pro cliente, fazer a proposta e <b>fechar o negócio</b>.',
+       'cada “não” que você ouviu este ano te preparou pro <b>sim</b> que vem agora.',
+       'dezembro vai ser o seu mês: metas batidas e o ano fechado com <b>chave de ouro</b>.',
+       'o que você ensinou aos seus clientes este ano voltou em <b>confiança</b>.',
+       'mesmo com sistema lento e fila cheia, você entregou <b>o seu melhor</b>.',
        'esse é o mês de bater a meta e terminar 2026 com a sensação de <b>dever cumprido</b>.',
-       'dezembro de clientes satisfeitos, bons negócios e muito <b>orgulho do caminho</b>.',
+       'o ano está acabando, mas o seu ritmo não: cada dia de dezembro <b>conta</b>.',
+       'teve dia pesado e meta apertada, e você <b>se levantou</b> todas as vezes.',
+       'o seu otimismo contagiou a equipe o ano inteiro. Dezembro vai ser <b>de realização</b>.',
+       'dá pra ver no cuidado de cada atendimento: você faz o seu trabalho <b>com amor</b>.',
+       'tudo o que você plantou em 2026 começa a <b>dar fruto</b> agora.',
+       'lembre do seu porquê: foi ele que te trouxe até aqui e vai te levar <b>mais longe</b>.',
+       'você se reinventou em 2026 e termina o ano <b>mais forte</b>.',
        'o seu esforço não passou despercebido. Esse mês vai ser <b>incrível</b>.']
 VERS = [('Chore no começo para sorrir no fim.', 'Marta'),
         ('Tudo vale a pena se a alma não é pequena.', 'Fernando Pessoa'),
@@ -66,7 +78,7 @@ pointer-events:none;-webkit-mask:radial-gradient(70% 60% at 50% 50%,rgba(0,0,0,.
                  '<div class="msg" style="color:#B5D3C7">Arrasta pro lado: dezembro tem um recado pra você.</div></div>', 1, T, swipe=True, extra_css=CSS_C)
     shoot(cover, OUT / 'slide-01.png'); ps.append(OUT / 'slide-01.png')
     for k, (nome, art) in enumerate(NOMES):
-        i = k + 2; p = OUT / f'slide-{i:02d}.png'; shoot(name_slide(i, T, nome, art, TH[k % 6], MSG[k % 6], VERS[k]), p); ps.append(p)
+        i = k + 2; p = OUT / f'slide-{i:02d}.png'; shoot(name_slide(i, T, nome, art, TH[k % 6], MSG[k], VERS[k]), p); ps.append(p)
     fim = page('intenso', '<div class="nm"><div class="chip">Dezembro 2026</div><div class="big" style="font-size:104px">Não achou o seu <span class="kw-grad">nome?</span></div>'
                '<div class="msg">Comenta aqui o seu nome. O recado é o mesmo: dezembro vai ser <b style="color:#35E08F">o seu mês</b>. 💚</div></div>', 20, T, extra_css=CSS)
     shoot(fim, OUT / 'slide-20.png'); ps.append(OUT / 'slide-20.png')
