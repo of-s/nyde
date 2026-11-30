@@ -20,7 +20,7 @@ shutil.copy('/root/.claude/skills/synced/869aadc7-ac78-4843-9a9e-cff775da3181_09
 shutil.copy('/home/user/nydeprojetos/nyde/app/dl/nyde-logo-preto.svg', f'{OUT}/img/nyde-logo-preto.svg')
 shutil.copy('out/kit/oasis-prata-padrao-claro.jpg', f'{OUT}/img/padrao.jpg')
 
-CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'frases': 'Frases com o Á', 'decotes': 'Colar × decote', 'catalogo': 'Vitrine do catálogo', 'festas': 'Natal e Réveillon (fotos)', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
+CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'frases': 'Frases com o Á', 'decotes': 'Colar × decote', 'croquis': 'Croqui de estilista', 'catalogo': 'Vitrine do catálogo', 'festas': 'Natal e Réveillon (fotos)', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
 posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'
@@ -97,7 +97,7 @@ ALL = sorted(files)
 RES = json.load(open('pesquisa.json'))
 # editor: cópia do modelo das artes, fontes, fotos leves e html-to-image
 ED = f'{OUT}/ed'; os.makedirs(f'{ED}/fotos', exist_ok=True); os.makedirs(f'{ED}/fonts', exist_ok=True)
-for fn in ('art.html', 'shapes.js', 'pieces.js', 'html-to-image.js'): shutil.copy(fn, f'{ED}/{fn}')
+for fn in ('art.html', 'shapes.js', 'croqui.js', 'pieces.js', 'html-to-image.js'): shutil.copy(fn, f'{ED}/{fn}')
 for fn in os.listdir('fonts'): shutil.copy(f'fonts/{fn}', f'{ED}/fonts/{fn}')
 from PIL import Image as _I
 for fn in os.listdir('fotos'):
