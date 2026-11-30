@@ -10,15 +10,24 @@ MSG = ['dezembro vai ser o seu mês: metas batidas e o ano fechado com <b>chave 
        'esse é o mês de bater a meta e entrar de férias com a sensação de <b>dever cumprido</b>.',
        'dezembro de clientes satisfeitos, bons negócios e muito <b>orgulho do caminho</b>.',
        'o seu esforço não passou despercebido. Esse mês vai ser <b>incrível</b>.']
-VERS = [('Tudo posso naquele que me fortalece.', 'Filipenses 4:13'), ('Entrega o teu caminho ao Senhor, confia nele, e o mais ele fará.', 'Salmos 37:5'),
-        ('Tudo tem o seu tempo determinado.', 'Eclesiastes 3:1'), ('Sê forte e corajoso.', 'Josué 1:9'),
-        ('O choro pode durar uma noite, mas a alegria vem pela manhã.', 'Salmos 30:5'), ('Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.', 'Provérbios 16:3'),
-        ('Os planos do diligente tendem à abundância.', 'Provérbios 21:5'), ('Não nos cansemos de fazer o bem.', 'Gálatas 6:9'),
-        ('Até aqui nos ajudou o Senhor.', '1 Samuel 7:12'), ('O Senhor é o meu pastor; nada me faltará.', 'Salmos 23:1'),
-        ('Deleita-te no Senhor, e ele satisfará os desejos do teu coração.', 'Salmos 37:4'), ('Em todo trabalho há proveito.', 'Provérbios 14:23'),
-        ('Esforçai-vos, e ele fortalecerá o vosso coração.', 'Salmos 31:24'), ('Tudo o que fizerem, façam de todo o coração.', 'Colossenses 3:23'),
-        ('Eu sei os planos que tenho para vocês.', 'Jeremias 29:11'), ('O Senhor te guardará de todo mal.', 'Salmos 121:7'),
-        ('Os que esperam no Senhor renovam as suas forças.', 'Isaías 40:31'), ('Combati o bom combate, terminei a carreira, guardei a fé.', '2 Timóteo 4:7')]
+VERS = [('Tudo vale a pena se a alma não é pequena.', 'Fernando Pessoa'),
+        ('A sorte é o que acontece quando a preparação encontra a oportunidade.', 'Sêneca'),
+        ('O que a vida quer da gente é coragem.', 'Guimarães Rosa'),
+        ('Comece onde você está. Use o que você tem. Faça o que você pode.', 'Arthur Ashe'),
+        ('O otimismo é a fé que leva à realização.', 'Helen Keller'),
+        ('O sucesso é a soma de pequenos esforços repetidos dia após dia.', 'Robert Collier'),
+        ('Feliz aquele que transfere o que sabe e aprende o que ensina.', 'Cora Coralina'),
+        ('Se você pensa que pode ou se pensa que não pode, de qualquer forma você está certo.', 'Henry Ford'),
+        ('Tudo parece impossível até que seja feito.', 'Nelson Mandela'),
+        ('Eu falhei muitas e muitas vezes na vida. E é por isso que eu tenho sucesso.', 'Michael Jordan'),
+        ('Bom mesmo é ser um realista esperançoso.', 'Ariano Suassuna'),
+        ('A única maneira de fazer um ótimo trabalho é amar o que você faz.', 'Steve Jobs'),
+        ('Ou você faz uma coisa bem-feita ou não faz.', 'Ayrton Senna'),
+        ('Quem tem um porquê enfrenta quase qualquer como.', 'Friedrich Nietzsche'),
+        ('Faça o teu melhor, na condição que você tem, enquanto você não tem condições melhores.', 'Mario Sergio Cortella'),
+        ('Quanto mais difícil a vitória, maior a felicidade em ganhar.', 'Pelé'),
+        ('Nossa maior fraqueza está em desistir. O caminho mais certo de vencer é tentar mais uma vez.', 'Thomas Edison'),
+        ('Tudo o que um sonho precisa para ser realizado é alguém que acredite nele.', 'Roberto Shinyashiki')]
 TH = ['profundo', 'menta', 'petroleo', 'offwhite', 'intenso', 'neon']
 CSS = """.nm{position:absolute;left:90px;right:90px;top:250px;bottom:190px;display:flex;flex-direction:column;justify-content:center}
 .nm .big{font-weight:800;font-size:170px;line-height:1;letter-spacing:-.035em}
