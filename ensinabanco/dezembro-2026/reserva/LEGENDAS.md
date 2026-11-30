@@ -45,3 +45,27 @@ Cada post tem a sua legenda: use o botão Legenda embaixo de cada imagem.
 Cada post tem a sua legenda: use o botão Legenda embaixo de cada imagem.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Carreira
+
+## Carrossel de abordagens 1 · Crédito
+3 abordagens prontas para o cliente que precisa organizar as contas no fim do ano: crédito pessoal, portabilidade do consignado e parcelamento da fatura. 💸
+Arrasta, escolhe a que combina com o seu cliente e manda. No último slide tem onde achar mais de 600.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Credito #CentralDoGerente
+
+## Carrossel de abordagens 2 · Proteção
+Seguro de vida, seguro auto e previdência: 3 abordagens que começam com uma pergunta, não com o produto. 🛡️
+Salva pra usar na próxima conversa sobre proteção.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Seguros #CentralDoGerente
+
+## Carrossel de abordagens 3 · Guardar
+O 13º caiu: hora de ajudar o cliente a guardar. Capitalização, investimentos e débito automático em 3 mensagens prontas. 📈
+Manda pro colega que vai ligar pra carteira essa semana.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Investimentos #CentralDoGerente
+
+## Carrossel de abordagens 4 · Planos
+Cliente com plano pra 2027? Consórcio, FGTS no imóvel e antecipação para empresas em 3 abordagens prontas. 🏡
+Comenta CENTRAL que a gente te manda o acesso.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Consorcio #CentralDoGerente

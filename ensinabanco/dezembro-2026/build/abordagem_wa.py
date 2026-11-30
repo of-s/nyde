@@ -48,7 +48,7 @@ def fmt(raw):
     t = re.sub(r'(R\$ ?XX(?: mil)?|XX ?%|XX)', r'<span class="x">\1</span>', t)
     return ''.join(f'<p>{p}</p>' for p in t.split('\n\n'))
 
-def post(slug, theme, prod, oi, msg, rep):
+def post(slug, theme, prod, oi, msg, rep, i=None, T=None, out=None):
     chat = (f'<div class="day">HOJE</div>'
             f'<div class="b out t"><p>{oi}</p><div class="tm">09:10 {CK}</div></div>'
             f'<div class="b out">{fmt(msg)}<div class="tm">09:10 {CK}</div></div>'
@@ -58,8 +58,35 @@ def post(slug, theme, prod, oi, msg, rep):
              f'<div class="hd">{BACK}<div class="av">{AV}</div><div><div class="nm">Cliente</div><div class="st">online</div></div><div class="ic">{ICV}{ICP}</div></div>'
              f'<div class="chat">{chat}</div>'
              f'<div class="bar"><div class="inp">🙂 <span>Mensagem</span></div><div class="mic">{MIC}</div></div></div></div>'
-             '<div class="ft">Mensagem pronta na <b>Central do Gerente</b> · link na bio</div>')
-    p = OUT / f'{slug}.png'; shoot(page(theme, inner, extra_css=CSS), p); return p
+             + ('' if T else '<div class="ft">Mensagem pronta na <b>Central do Gerente</b> · link na bio</div>'))
+    p = out or OUT / f'{slug}.png'
+    shoot(page(theme, inner, i, T, extra_css=CSS + ('.stage{bottom:104px}' if T else '')), p); return p
+
+CTA_CSS = """
+.cta{position:absolute;left:90px;right:90px;top:200px;bottom:150px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.cta .pill{align-self:flex-start}
+.cta h2{font-size:82px;line-height:1.04;letter-spacing:-.025em;margin-top:26px;color:#fff}
+.cta .sub{font-weight:500;font-size:36px;line-height:1.4;color:#BFE3D2;margin-top:28px;max-width:860px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.chips span{font-weight:600;font-size:25px;color:#E8FFF3;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);padding:10px 20px;border-radius:999px}
+.go{margin-top:54px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.btn{background:linear-gradient(90deg,#2FC6D6,#35E08F);color:#06170F;font-weight:800;font-size:40px;padding:24px 46px;border-radius:999px}
+.or{font-weight:600;font-size:30px;color:#C9E6DA}.or b{color:#35E08F}
+"""
+def cta(theme, out, i, T):
+    prods = ['Crédito', 'Consórcio', 'Seguros', 'Capitalização', 'Investimentos', 'Consignado', 'Cartão', 'Previdência', 'Empresas']
+    inner = ('<div class="cta"><div class="pill"><i></i>Central do Gerente</div>'
+             '<h2>Gostou? Tem <span class="kw-grad">mais de 600</span> abordagens prontas.</h2>'
+             '<div class="sub">Por produto, para banco e cooperativa. Você escolhe, copia e manda no WhatsApp do cliente.</div>'
+             '<div class="chips">' + ''.join(f'<span>{x}</span>' for x in prods) + '</div>'
+             '<div class="go"><div class="btn">Conheça a Central: link na bio</div></div>'
+             '<div class="or" style="margin-top:22px">ou comenta <b>CENTRAL</b> que a gente te manda 💚</div></div>')
+    shoot(page(theme, inner, i, T, extra_css=CSS + CTA_CSS), out); return out
+
+CARR = [('carrossel-1-credito', 'profundo', ['ab-credito', 'ab-portabilidade', 'ab-fatura']),
+        ('carrossel-2-protecao', 'petroleo', ['ab-seguro', 'ab-seguro-auto', 'ab-previdencia']),
+        ('carrossel-3-guardar', 'intenso', ['ab-capitalizacao', 'ab-investimentos', 'ab-debito']),
+        ('carrossel-4-planos', 'profundo', ['ab-consorcio', 'ab-fgts', 'ab-antecipacao'])]
 
 POSTS = [
     ('ab-credito', 'profundo', 'Crédito', 'Bom dia! Tudo bem? 😊',
@@ -103,3 +130,10 @@ POSTS = [
 if __name__ == '__main__':
     ps = [post(*x) for x in POSTS]
     strip(ps, OUT / '_conferencia-wa.png'); print(len(ps))
+    by = {x[0]: x for x in POSTS}; allc = []
+    for name, cth, slugs in CARR:
+        d = OUT / name; d.mkdir(parents=True, exist_ok=True)
+        for k, sl in enumerate(slugs, 1):
+            allc.append(post(*by[sl], i=k, T=4, out=d / f'slide-{k:02d}.png'))
+        allc.append(cta(cth, d / 'slide-04.png', 4, 4))
+    strip(allc, OUT / '_conferencia-carrosseis.png'); print('carrosseis', len(allc))

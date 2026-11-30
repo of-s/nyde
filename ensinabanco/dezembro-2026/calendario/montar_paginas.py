@@ -91,7 +91,11 @@ for root, mode in PAGES:
     # bancos novos: motivacionais e humor
     secs = ''
     leg = (B / 'reserva/LEGENDAS.md').read_text()
-    for key, title, cat, folder, hdr, tg, un in (('reserva-frases', 'Frases: estilo clean (fundo branco)', 'Motivacional', 'frases', '## Frases (estilo clean)', 'Post único · texto grande, sem enfeite', 'frases'),
+    for key, title, cat, folder, hdr, tg, un in (('reserva-carr1', 'Carrossel de abordagens 1 · Crédito', 'Venda', 'abordagens/carrossel-1-credito', '## Carrossel de abordagens 1 · Crédito', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
+                                         ('reserva-carr2', 'Carrossel de abordagens 2 · Proteção', 'Venda', 'abordagens/carrossel-2-protecao', '## Carrossel de abordagens 2 · Proteção', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
+                                         ('reserva-carr3', 'Carrossel de abordagens 3 · Guardar', 'Venda', 'abordagens/carrossel-3-guardar', '## Carrossel de abordagens 3 · Guardar', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
+                                         ('reserva-carr4', 'Carrossel de abordagens 4 · Planos', 'Venda', 'abordagens/carrossel-4-planos', '## Carrossel de abordagens 4 · Planos', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
+                                         ('reserva-frases', 'Frases: estilo clean (fundo branco)', 'Motivacional', 'frases', '## Frases (estilo clean)', 'Post único · texto grande, sem enfeite', 'frases'),
                                          ('reserva-abordagens', 'Abordagem pronta: conversa no WhatsApp', 'Venda', 'abordagens', '## Abordagem pronta (WhatsApp)', 'Post único · crédito, consórcio, capitalização e seguro', 'posts'),
                                          ('reserva-nomes', 'Carrossel: Procure o seu nome', 'Motivacional', 'nomes', '## Carrossel Procure o seu nome', 'Carrossel · 20 slides · frase de pessoa famosa', 'slides'),
                                          ('reserva-dezembro', 'Dezembro de…', 'Motivacional', 'dezembro', '## Dezembro de…', 'Estático · 2 opções', 'opções'),
