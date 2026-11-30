@@ -87,7 +87,7 @@ for root, mode in PAGES:
     rv = (B / 'reserva/LEGENDAS.md').read_text().split('\n## ')[1].split('\n', 1)[1].strip()
     versus = re.sub(r'(<pre id="cap-reserva-versus">).*?(</pre>)', lambda m: m.group(1) + html.escape(rv) + m.group(2), versus, flags=re.S)
     rest = [('tw-horoscopo', 'Horóscopo'), ('tw-13-de-paciencia', '13º de paciência')]
-    figs = ''.join(f'<figure class="slide"><img src="img/reserva-tweets/{f}.png" alt="{t}" loading="lazy" width="1080" height="1350"><figcaption><span>{t}</span>' + btn('btn ghost', f'img/reserva-tweets/{f}.png', f'{f}.png', 'Baixar') + '</figcaption></figure>' for f, t in rest)
+    twfigs = ''.join(f'<figure class="slide"><img src="img/reserva-tweets/{f}.png" alt="{t}" loading="lazy" width="1080" height="1350"><figcaption><span>{t}</span>' + btn('btn ghost', f'img/reserva-tweets/{f}.png', f'{f}.png', 'Baixar') + '</figcaption></figure>' for f, t in rest)
     # bancos novos: motivacionais e humor
     secs = ''
     leg = (B / 'reserva/LEGENDAS.md').read_text()
@@ -109,7 +109,7 @@ for root, mode in PAGES:
                  f' <div class="strip">{figs}</div>\n <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-{key}">{html.escape(cp)}</pre><button type="button" class="btn ghost copy" data-copy="cap-{key}">Copiar legenda</button></details>\n</section>\n')
     reserva = ('<h3 class="wk" id="reserva">⭐ Banco de reserva <small>para stories ou trocar algum post</small></h3>\n' + secs + versus +
                '<section class="post" id="post-reserva-tweets" data-slug="reserva-tweets">\n <header class="phead"><div class="date"><b>2</b><span>tweets</span></div><div class="pinfo"><h2>Tweets de reserva</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">para stories</span></div></div></header>\n'
-               f' <div class="strip">{figs}</div>\n</section>\n')
+               f' <div class="strip">{twfigs}</div>\n</section>\n')
     i_mz = s.index('<h3 class="wk" id="mosaico">'); j_mz = s.index('<h3 class="wk" id="semana-1">')
     mosaico = s[i_mz:j_mz]
     head = s[:i_mz]; tail = s[s.index('</div>\n<div class="lb"'):]
@@ -211,6 +211,38 @@ for root, mode in PAGES:
     if 'id="prog-count"' not in page_html:
         page_html = page_html.replace('<p class="lead">', '<p class="progbar" id="prog-count"></p><p class="lead">', 1)
     k = page_html.rindex('</script>') + len('</script>'); page_html = page_html[:k] + '\n' + js + ctajs + '<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">\n <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>\n <div class="strip" id="sh-strip"></div>\n <div class="sh-act" id="sh-act"></div>\n <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>\n <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>\n</div></div>\n<script>\n(() => {\n  const sh = document.getElementById(\'mz-sheet\'); let cur = null;\n  function fill(id) {\n    const sec = document.querySelector(\'[data-prog-id="\' + id + \'"]\'); if (!sec) return; cur = sec;\n    document.getElementById(\'sh-date\').innerHTML = sec.querySelector(\'.date\').innerHTML;\n    document.getElementById(\'sh-title\').textContent = sec.querySelector(\'.pinfo h2\').textContent;\n    document.getElementById(\'sh-strip\').innerHTML = sec.querySelector(\'.strip\').innerHTML;\n    const act = document.getElementById(\'sh-act\'); act.innerHTML = \'\';\n    const pb = sec.querySelector(\'.prog-btn\'); if (pb) { const b = document.createElement(\'button\'); b.type = \'button\'; b.className = \'btn ghost\'; b.textContent = pb.textContent;\n      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }\n    sec.querySelectorAll(\'.pact [data-file],.pact [data-zip],.pact a[download]\').forEach(x => act.appendChild(x.cloneNode(true)));\n    document.getElementById(\'sh-cap\').textContent = sec.querySelector(\'.cap pre\').textContent;\n    document.getElementById(\'sh-go\').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: \'smooth\', block: \'start\' }); };\n  }\n  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = \'hidden\'; document.getElementById(\'sh-close\').focus(); }\n  function close() { sh.hidden = true; document.body.style.overflow = \'\'; }\n  document.getElementById(\'sh-close\').onclick = close;\n  sh.addEventListener(\'click\', e => { if (e.target === sh) close(); });\n  document.addEventListener(\'keydown\', e => { if (e.key === \'Escape\' && !sh.hidden && document.getElementById(\'lb\').hidden) close(); });\n  document.getElementById(\'mz-grid\').addEventListener(\'click\', e => { const f = e.target.closest(\'figure\'); if (f && f.dataset.id) open(f.dataset.id); });\n})();\n</script>\n' + page_html[k:]
+    # ---- limpa o que foi injetado em gerações anteriores (a página nova parte da antiga)
+    page_html = re.sub(r'<script>\n?/\* Celular: "Baixar".*?</script>\n?', '', page_html, flags=re.S)
+    page_html = re.sub(r"<script>\ndocument.addEventListener\('click', async e => \{\n  const b = e.target.closest\('.capbtn'\).*?</script>\n", '', page_html, flags=re.S)
+    page_html = re.sub(r'<button type="button" class="btn ghost capbtn"[^>]*>Legenda</button>', '', page_html)
+    page_html = re.sub(r'<p class="capnote">.*?</p>\n ', '', page_html)
+    page_html = re.sub(r'\.capnote\{.*?\n\.captoast\{[^\n]*\n', '', page_html)
+    # ---- uma legenda por imagem na reserva
+    RL = json.load(open(B / 'reserva/legendas.json'))
+    def addcap(m):
+        k = m.group(3)
+        if k not in RL: return m.group(0)
+        return m.group(0) + f'<button type="button" class="btn ghost capbtn" data-capt="{html.escape(RL[k], quote=True)}">Legenda</button>'
+    page_html = re.sub(r'<figure class="slide"><img src="img/(reserva-[a-z]+)/(([\w-]+))\.png"[^>]*><figcaption><span>[^<]*</span>', lambda m: addcap(type('M', (), {'group': lambda self, i=0: (m.group(0), m.group(1), m.group(2), m.group(3))[i]})()), page_html)
+    for sec in ('versus', 'motivacionais', 'humor', 'dezembro', 'tweets'):
+        i = page_html.find(f'id="post-reserva-{sec}"')
+        if i < 0: continue
+        j = page_html.find('</section>', i); part = page_html[i:j]
+        part = re.sub(r'<details class="cap">.*?</details>', '', part, flags=re.S)
+        part = part.replace('<div class="strip">', '<p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>\n <div class="strip">', 1)
+        page_html = page_html[:i] + part + page_html[j:]
+    page_html = page_html.replace('</style>', '.capnote{margin:4px 0 10px;font-size:13px;color:var(--g2)}.capbtn{margin-left:6px}\n.captoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:#0B1A14;color:#fff;border:1px solid rgba(53,224,143,.4);border-radius:16px;padding:12px 16px;font:600 13px/1.4 Poppins,system-ui,sans-serif;width:min(92vw,420px);white-space:pre-wrap;max-height:40vh;overflow:auto}\n</style>', 1)
+    page_html = page_html.replace('</body>', '''<script>
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.capbtn'); if (!b) return; e.preventDefault();
+  const t = b.dataset.capt; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (err) {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (x) {} ta.remove(); }
+  let d = document.querySelector('.captoast'); if (!d) { d = document.createElement('div'); d.className = 'captoast'; document.body.appendChild(d); }
+  d.textContent = (ok ? '✓ Legenda copiada\\n\\n' : 'Copie a legenda:\\n\\n') + t; d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => { d.hidden = true; }, ok ? 3500 : 12000);
+}, true);
+</script>
+</body>''', 1)
     gal = (Path(__file__).resolve().parent / 'galeria.js').read_text()
     page_html = page_html.replace('</body>', '<script>\n' + gal + '</script>\n</body>', 1) if '</body>' in page_html else page_html + '<script>\n' + gal + '</script>\n'
     (R / 'index.html').write_text(page_html)

@@ -79,6 +79,10 @@ for k in list(CAP):
     while lines and not lines[-1].strip(): lines.pop()
     CAP[k] = '\n'.join(lines) + '\n\n' + ' '.join(BASE + TAGS[k])
     assert len((BASE + TAGS[k])) == 5
+# ---- legendas próprias (uma por post, sem repetir)
+RL = json.load(open(B / 'reserva/legendas.json'))
+CAP.update({'tw-empresta': RL['hum-02-senha-de-sempre'], 'tw-tiraram': RL['tw-tiraram-dinheiro'], 'vs-retro': RL['vs-retrospectiva'], 'vs-contagem': RL['vs-contagem-regressiva'],
+            'tw-presente': "Querido Papai Noel: menos fila e mais consórcio fechado. 🎅\nE você, o que pediria pro Papai Noel esse ano? Conta aqui.\n\n#EnsinaBanco #Bancarios #Cooperativismo #Humor #Natal"})
 # ---- CTA: versão padrão sem CTA; a legenda perde a linha 'Comenta ...'
 CTADIR = B / 'cta'; CTAS = {d.name for d in CTADIR.iterdir()} if CTADIR.exists() else set()
 for k in CTAS:
