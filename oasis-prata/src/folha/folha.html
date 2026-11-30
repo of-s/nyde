@@ -17,6 +17,10 @@ const r=document.getElementById('r');r.style.width=W+'px';r.style.height=H+'px';
 const LF='out/oasis-prata-folha-',KT='../out/kit/oasis-prata-',LEAF='out/oasis-prata-folha-so.png';
 const leaf=(x,y,w,rot,op=1)=>`<img src="${LEAF}" class="a" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg);opacity:${op}">`;
 const circTxt=(d,col,txt='OÁSIS PRATA · OÁSIS PRATA · ')=>`<svg viewBox="0 0 400 400" width="${d}" height="${d}"><defs><path id="cp" d="M200 200 m-150 0 a150 150 0 1 1 300 0 a150 150 0 1 1 -300 0"/></defs><text font-family="JostR" font-size="24" fill="${col}"><textPath href="#cp" textLength="938" lengthAdjust="spacing">OÁSIS PRATA · OÁSIS PRATA · OÁSIS PRATA ·</textPath></text></svg>`;
+const FX={"d01": [54, 34], "d02": [60, 20], "d03": [47, 27], "f01": [52, 28], "f02": [38, 25], "f03": [48, 26], "f04": [29, 42], "f05": [65, 28], "f08": [42, 26], "f09": [45, 36], "f10": [56, 31], "f12": [44, 26], "f13": [56, 37], "f14": [34, 30], "f15": [37, 36], "f16": [38, 33], "f18": [52, 29], "f20": [44, 32], "f27": [50, 40], "f28": [50, 45], "f29": [57, 38], "f31": [62, 44], "f32": [45, 44], "f33": [30, 50], "f34": [57, 55], "f35": [45, 40], "f36": [50, 33], "f37": [65, 45], "f38": [50, 39], "f39": [51, 52], "f40": [45, 40], "f41": [48, 45], "f42": [50, 37], "f43": [55, 36], "f44": [32, 52], "f45": [38, 37], "f47": [34, 48], "f48": [36, 46], "f50": [48, 38], "f51": [54, 40], "f52": [50, 38]};
+const pos=f=>FX[f]?`${FX[f][0]}% ${Math.max(0,FX[f][1]-6)}%`:'50% 40%';
+const phi=f=>`<img src="../fotos/${f}.jpg" style="width:100%;height:100%;object-fit:cover;object-position:${pos(f)};display:block">`;
+const ph=(f,x,y,w,h)=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden">${phi(f)}</div>`;
 const S={
 logo:()=>`<div class="a" style="inset:0;background:var(--cl)"></div><div class="circ" style="left:110px;top:140px;width:300px;height:300px"></div>
  <div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
@@ -66,6 +70,34 @@ circular:()=>`<div class="a" style="inset:0;background:var(--cl)"></div>
  <div class="a c" style="left:190px;top:325px;width:700px;height:700px;border-radius:50%;background:var(--circ)">
  <div class="a" style="inset:0">${circTxt(700,'#34241D')}</div><img src="${KT}logo-preto.png" style="width:330px"></div>
  <p class="a ey" style="left:0;right:0;text-align:center;bottom:160px;font-size:18px">Logo secundária</p>`,
+
+// ---- leva 2: posts com a logo da folha ----
+n1:()=>`<div class="a" style="inset:0;background:var(--cl)"></div>${ph('f09',60,60,960,1000)}<div class="a c" style="left:0;right:0;top:1060px;bottom:0"><img src="${LF}cacau.png" style="width:430px"></div>`,
+n2:()=>`<div class="a" style="inset:0;background:var(--ter)"></div><div class="a" style="left:240px;top:120px;width:600px;height:820px;border-radius:300px 300px 0 0;overflow:hidden">${phi('f12')}</div><div class="a c" style="left:0;right:0;top:970px;bottom:60px"><img src="${LF}branco.png" style="width:430px"><p class="ey" style="color:#F7F3F0;font-size:18px;margin-top:20px">Prata que floresce</p></div>`,
+n3:()=>`<div class="a" style="inset:0;background:var(--nude)"></div>${ph('f15',60,60,470,800)}${ph('f43',550,60,470,800)}<div class="a c" style="left:0;right:0;top:880px;bottom:0"><img src="${LF}cacau.png" style="width:420px"><p class="p" style="font-size:28px;margin-top:22px">Qual das duas é a sua cara?</p></div>`,
+n4:()=>`<div class="a" style="inset:0;background:var(--cl)"></div><div class="circ" style="left:390px;top:150px;width:300px;height:300px"></div>
+ <div class="a c" style="left:0;right:0;top:220px"><p class="t" style="font-size:96px">Prata que</p><p class="t" style="font-size:96px"><i>floresce</i> com você</p></div>${leaf(380,560,330,-25)}
+ <div class="a c" style="left:0;right:0;bottom:150px"><img src="${LF}cacau.png" style="width:360px"></div>`,
+n5:()=>`<div class="a" style="inset:0;background:var(--car)"></div><div class="a" style="left:190px;top:130px;width:700px;height:700px;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px rgba(52,36,29,.2)">${phi('c05')}</div>
+ <div class="a c" style="left:0;right:0;top:880px;bottom:60px"><p class="t" style="font-size:64px;color:#fff">Anel <i>Jane</i></p><img src="${LF}branco.png" style="width:330px;margin-top:30px"></div>`,
+n6:()=>`<div class="a" style="inset:0;background:var(--cl)"></div><div class="a c" style="left:0;right:0;top:110px"><p class="ey" style="font-size:19px">Novidades</p><p class="t" style="font-size:80px;margin-top:10px">Chegou <i>prata nova</i></p></div>
+ ${['c06','c07','f37'].map((f,i)=>`<div class="a" style="left:${70+i*322}px;top:370px;width:296px;height:560px;overflow:hidden">${phi(f)}</div>`).join('')}
+ <div class="a c" style="left:0;right:0;top:980px;bottom:0"><img src="${LF}cacau.png" style="width:400px"></div>`,
+n7:()=>`<div class="a" style="inset:0;background:var(--oli)"></div><div class="a" style="left:110px;top:110px;width:560px;height:860px;overflow:hidden">${phi('f50')}</div>
+ <div class="a" style="left:700px;right:60px;top:400px;color:#F7F3F0"><p class="ey" style="font-size:17px">Quem faz</p><p class="t" style="font-size:70px;margin-top:12px">a <i>Oásis</i></p><p class="p" style="font-size:24px;margin-top:24px">Milena Marins, com calma e com fé.</p></div>
+ <div class="a c" style="left:0;right:0;top:1010px;bottom:0"><img src="${LF}branco.png" style="width:420px"></div>`,
+n8:()=>`<div class="a" style="inset:0;background:var(--nude)"></div>${ph('f42',0,0,1080,880)}
+ <div class="a c" style="left:0;right:0;top:900px;bottom:0"><p class="t" style="font-size:58px">Um <i>oásis</i> no meio da semana</p><img src="${LF}cacau.png" style="width:340px;margin-top:34px"></div>`,
+n9:()=>`<div class="a" style="inset:0;background:var(--cl)"></div><div class="rule" style="top:110px"></div><div class="rule" style="bottom:110px"></div>
+ <div class="a c" style="left:0;right:0;top:200px"><img src="${LF}cacau.png" style="width:640px"></div>
+ <div class="a c" style="left:0;right:0;top:720px"><p class="t" style="font-size:70px">Peça pelo <i>WhatsApp</i></p>
+ <div style="font:34px Jost;line-height:2;margin-top:30px;text-align:left"><p style="display:flex;align-items:center;gap:20px"><img src="../original/cv1-1-49.png" style="width:48px">(21) 99182-0325</p><p style="display:flex;align-items:center;gap:20px"><img src="../original/cv1-2-50.png" style="width:48px">@oasis.prata</p></div></div>`,
+st1:()=>`<div class="a" style="inset:0;background:var(--cl)"></div>${ph('f13',0,0,1080,1400)}<div class="a c" style="left:0;right:0;top:1440px;bottom:120px"><img src="${LF}cacau.png" style="width:520px"></div>`,
+st2:()=>`<div class="a" style="inset:0;background:var(--ter)"></div><div class="a c" style="left:0;right:0;top:300px"><img src="${LF}branco.png" style="width:640px"></div>
+ <div class="a" style="left:190px;top:780px;width:700px;height:760px;border-radius:350px 350px 0 0;overflow:hidden">${phi('f16')}</div><p class="a ey" style="left:0;right:0;text-align:center;bottom:200px;color:#F7F3F0">Novidades no link</p>`,
+st3:()=>`<div class="a" style="inset:0;background:var(--nude)"></div><div class="a c" style="left:0;right:0;top:260px"><p class="ey" style="font-size:22px">Enquete</p><p class="t" style="font-size:96px;margin-top:20px">Qual você <i>usaria?</i></p></div>
+ ${ph('c06',90,640,430,620)}${ph('c07',560,640,430,620)}
+ <div class="a c" style="left:0;right:0;bottom:220px"><img src="${LF}cacau.png" style="width:420px"></div>`,
 // stories 1080x1920
 storyVerso:()=>`<div class="a" style="inset:0;background:var(--ter);color:#F7F3F0"></div><div class="a" style="inset:0;color:#F7F3F0">
  ${leaf(330,260,420,-10,.95)}<p class="a ey" style="left:0;right:0;text-align:center;top:820px">Isaías 41:18</p>

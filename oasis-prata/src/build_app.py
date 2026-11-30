@@ -34,11 +34,22 @@ FOL = [('Logo com a folha', 'A logo principal com a folha de palmeira.', 'Seu o�
  ('Peças que florescem', 'Quatro fotos do catálogo.', 'Peças que florescem com você 🌿 Qual é a sua favorita?' + HF),
  ('Padrão de folhas', 'Folhas em azul água no fundo nude.', 'Um oásis no meio da semana 🌿💧' + HF),
  ('Logo secundária', 'A logo redonda com OÁSIS PRATA em volta.', 'Oásis Prata 🤍' + HF),
- ('Obrigada', 'Para agradecer depois das entregas.', 'Obrigada por escolher a Oásis 🤍 Que essa peça seja o seu oásis de todo dia.' + HF)]
+ ('Obrigada', 'Para agradecer depois das entregas.', 'Obrigada por escolher a Oásis 🤍 Que essa peça seja o seu oásis de todo dia.' + HF),
+ ('Foto com a logo', 'Foto inteira e a logo com a folha embaixo, no centro.', 'Prata pra usar todo dia 🌿✨' + HF),
+ ('Arco terracota', 'Foto em arco no fundo terracota.', 'Prata que floresce com você 🌿' + HF),
+ ('Qual é a sua cara?', 'Duas fotos lado a lado.', 'Qual das duas é a sua cara? Comenta 1 ou 2 👇' + HF),
+ ('Prata que floresce', 'Frase com a folha.', 'Prata que floresce com você 🌿🤍' + HF),
+ ('Anel Jane', 'Peça em destaque no círculo.', 'Anel Jane: a curva que parece onda do mar 🌊✨' + HF),
+ ('Chegou prata nova', 'Três novidades.', 'Chegou prata nova 🌿 Corre no link da bio antes que acabe!' + HF),
+ ('Quem faz a Oásis', 'Milena na mata, fundo oliva.', 'Quem faz a Oásis 🤍 Milena Marins (@_millenamarins), com calma e com fé.' + HF),
+ ('Oásis no meio da semana', 'Foto grande e frase embaixo.', 'Um oásis no meio da semana 🌴✨' + HF),
+ ('Peça pelo WhatsApp', 'Chamada para pedidos.', 'Viu uma peça e se apaixonou? Chama no WhatsApp (21) 99182-0325 que a gente separa pra você 🤍' + HF)]
 for i, (nm, tip, cap) in enumerate(FOL, 1):
-    posts.append(dict(f=f'{P}folha-0{i}.jpg', t='img', r='4/5', c='folha', n=nm, cap=cap, tip=tip))
+    posts.append(dict(f=f'{P}folha-{i:02d}.jpg', t='img', r='4/5', c='folha', n=nm, cap=cap, tip=tip))
 posts.append(dict(f=f'{P}folha-story-01.jpg', t='img', r='9/16', c='stories', n='Story Isaías 41:18', cap='', tip='Story com o versículo, na identidade da folha.'))
 posts.append(dict(f=f'{P}folha-story-02.jpg', t='img', r='9/16', c='stories', n='Story contato (folha)', cap='', tip='Instagram e WhatsApp da marca.'))
+for j, (nm, tip) in enumerate([('Story foto com a logo', 'Foto grande e a logo com a folha embaixo.'), ('Story novidades', 'Logo, foto em arco e "novidades no link".'), ('Story enquete', 'Use a figurinha de enquete por cima: 1 ou 2.')], 3):
+    posts.append(dict(f=f'{P}folha-story-0{j}.jpg', t='img', r='9/16', c='stories', n=nm, cap='', tip=tip))
 MKN = [('Mosaico da marca', 'Capa do carrossel: a marca inteira num olhar só.'), ('Vela', 'Rótulo com a logo.'), ('Caderno', 'Verde mata com a logo em baixo relevo.'), ('Letreiro', 'A logo na parede da loja ou do estúdio.'), ('Sacola', 'Padrão, logo e a sacola na mão.'), ('Caixinha e cartão', 'Embalagem verde mata com o cartão.'), ('Ecobag', 'Logo verde mata no algodão cru.')]
 CAPM = 'A Oásis em cada detalhe 🌿✨\n\nDa caixinha à sacola, a prata chega embrulhada em verde mata e no nosso Á.\n\nArrasta pro lado e vê tudo 👉\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #embalagem'
 for i, (nm, tip) in enumerate(MKN, 1):
