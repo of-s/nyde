@@ -69,7 +69,7 @@ POSTS = [
      'Uma dúvida: você pretende continuar com seu carro atual por mais alguns anos ou já pensa em trocar?\n\nPergunto porque, dependendo do seu planejamento, pode valer a pena começar a organizar essa próxima troca com antecedência, sem precisar tomar uma decisão às pressas.\n\nVocê já tem algum modelo ou faixa de valor em mente?',
      'Penso em trocar sim! Algo até uns R$ 80 mil.'),
     ('ab-capitalizacao', 'intenso', 'Capitalização', 'Boa tarde! Tudo certo por aí? 😊',
-     'Já pensou em juntar aos poucos, de forma programada, e ainda concorrer a *prêmios*? 🎟️\n\nCom a *capitalização* você guarda a partir de *R$ XX* por mês e participa dos sorteios.\n\nMe confirme por aqui e eu cuido de todo o resto para você. Vamos em frente?',
+     'Já pensou em juntar aos poucos, de forma programada, e ainda concorrer a *prêmios*? 🎟️\n\nCom a *capitalização* você guarda a partir de *R$ 120,00* por mês e participa dos sorteios.\n\nMe confirme por aqui e eu cuido de todo o resto para você. Vamos em frente?',
      'Não conhecia! Como funcionam os sorteios?'),
     ('ab-seguro', 'profundo', 'Seguro', 'Oi! Tudo bem com você? 😊',
      'Deixa eu te fazer uma reflexão: se a sua renda parasse de repente, por quanto tempo a casa se manteria? 💭\n\nÉ justamente pra isso que existe um *seguro*, a partir de *R$ XX* por mês, cuidando de você e da sua família.\n\nVou deixar tudo encaminhado para você aproveitar essa condição. Podemos seguir?',
