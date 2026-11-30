@@ -1,6 +1,11 @@
 """Carrossel 'Procure o seu nome': 20 slides com nomes populares e recados de dezembro."""
 from pathlib import Path
-from render import page, shoot, strip
+from render import page as _page, shoot, strip
+CHIPC = {'profundo': '#35E08F', 'intenso': '#35E08F', 'petroleo': '#35E08F', 'menta': '#0E9F57', 'offwhite': '#13A85A', 'neon': '#0A1F17'}
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+def page(th, inner, *a, extra_css='', **k):
+    h = _page(th, inner, *a, extra_css=extra_css + '.nm .chip{color:%s!important}' % CHIPC[th], **k)
+    return h.replace('<span>&rarr;</span>', f'<span>{ARROW}</span>')
 OUT = Path(__file__).resolve().parents[1] / 'reserva/nomes'; OUT.mkdir(parents=True, exist_ok=True)
 NOMES = [('Maria', 'a'), ('João', 'o'), ('Ana', 'a'), ('José', 'o'), ('Amanda', 'a'), ('Lucas', 'o'), ('Juliana', 'a'), ('Carlos', 'o'), ('Fernanda', 'a'),
          ('Pedro', 'o'), ('Patrícia', 'a'), ('Rafael', 'o'), ('Camila', 'a'), ('Marcos', 'o'), ('Aline', 'a'), ('Gabriel', 'o'), ('Bruna', 'a'), ('Paulo', 'o')]
@@ -10,26 +15,28 @@ MSG = ['dezembro vai ser o seu mês: metas batidas e o ano fechado com <b>chave 
        'esse é o mês de bater a meta e entrar de férias com a sensação de <b>dever cumprido</b>.',
        'dezembro de clientes satisfeitos, bons negócios e muito <b>orgulho do caminho</b>.',
        'o seu esforço não passou despercebido. Esse mês vai ser <b>incrível</b>.']
-VERS = [('Tudo vale a pena se a alma não é pequena.', 'Fernando Pessoa'),
+VERS = [('Chore no começo para sorrir no fim.', 'Marta'),
+        ('Tudo vale a pena se a alma não é pequena.', 'Fernando Pessoa'),
         ('A sorte é o que acontece quando a preparação encontra a oportunidade.', 'Sêneca'),
+        ('Tudo o que um sonho precisa para ser realizado é alguém que acredite nele.', 'Roberto Shinyashiki'),
         ('O que a vida quer da gente é coragem.', 'Guimarães Rosa'),
-        ('Comece onde você está. Use o que você tem. Faça o que você pode.', 'Arthur Ashe'),
-        ('O otimismo é a fé que leva à realização.', 'Helen Keller'),
-        ('O sucesso é a soma de pequenos esforços repetidos dia após dia.', 'Robert Collier'),
-        ('Feliz aquele que transfere o que sabe e aprende o que ensina.', 'Cora Coralina'),
-        ('Se você pensa que pode ou se pensa que não pode, de qualquer forma você está certo.', 'Henry Ford'),
-        ('Ainda assim, eu me levanto.', 'Maya Angelou'),
         ('Eu falhei muitas e muitas vezes na vida. E é por isso que eu tenho sucesso.', 'Michael Jordan'),
-        ('Bom mesmo é ser um realista esperançoso.', 'Ariano Suassuna'),
-        ('A única maneira de fazer um ótimo trabalho é amar o que você faz.', 'Steve Jobs'),
-        ('Chore no começo para sorrir no fim.', 'Marta'),
-        ('Quem tem um porquê enfrenta quase qualquer como.', 'Friedrich Nietzsche'),
+        ('Se você pensa que pode ou se pensa que não pode, de qualquer forma você está certo.', 'Henry Ford'),
+        ('Feliz aquele que transfere o que sabe e aprende o que ensina.', 'Cora Coralina'),
         ('Faça o teu melhor, na condição que você tem, enquanto você não tem condições melhores.', 'Mario Sergio Cortella'),
+        ('Comece onde você está. Use o que você tem. Faça o que você pode.', 'Arthur Ashe'),
         ('A vida é como andar de bicicleta. Para manter o equilíbrio, é preciso continuar se movendo.', 'Albert Einstein'),
+        ('Ainda assim, eu me levanto.', 'Maya Angelou'),
+        ('O otimismo é a fé que leva à realização.', 'Helen Keller'),
+        ('A única maneira de fazer um ótimo trabalho é amar o que você faz.', 'Steve Jobs'),
+        ('O sucesso é a soma de pequenos esforços repetidos dia após dia.', 'Robert Collier'),
+        ('Quem tem um porquê enfrenta quase qualquer como.', 'Friedrich Nietzsche'),
         ('A vida só é possível reinventada.', 'Cecília Meireles'),
-        ('Tudo o que um sonho precisa para ser realizado é alguém que acredite nele.', 'Roberto Shinyashiki')]
+        ('Bom mesmo é ser um realista esperançoso.', 'Ariano Suassuna')]
 TH = ['profundo', 'menta', 'petroleo', 'offwhite', 'intenso', 'neon']
 CSS = """.nm{position:absolute;left:90px;right:90px;top:250px;bottom:190px;display:flex;flex-direction:column;justify-content:center}
+.nm .chip{background:none!important;padding:0!important;border-radius:0!important;font-size:26px;letter-spacing:.16em}
+.swipe span svg{width:26px;height:26px;display:block}
 .nm .big{font-weight:800;font-size:170px;line-height:1;letter-spacing:-.035em}
 .nm .msg{font-weight:500;font-size:46px;line-height:1.32;margin-top:34px}.nm .msg b{font-weight:800}
 .nm .cite{margin-top:40px;font-weight:500;font-size:27px;line-height:1.45;opacity:.62;max-width:820px}.nm .cite span{font-weight:700;white-space:nowrap}
