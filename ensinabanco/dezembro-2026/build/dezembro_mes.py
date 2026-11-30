@@ -4,8 +4,8 @@ from pathlib import Path
 from render import page, shoot, kw
 OUT = Path(__file__).resolve().parents[1] / 'reserva/dezembro'; OUT.mkdir(parents=True, exist_ok=True)
 # ---- opção 1: repetição
-LINHAS = ['metas batidas', 'clientes satisfeitos', 'conversas que viram negócio', 'aprender coisa nova',
-          'agradecer quem ajudou', 'descansar sem culpa', 'fechar o ano com orgulho']
+LINHAS = ['metas batidas', 'clientes satisfeitos', 'bons negócios', 'aprender coisa nova',
+          'agradecer quem ajudou', 'descansar sem culpa', 'orgulho do caminho']
 css1 = """
 .rep{position:absolute;left:90px;right:90px;top:240px;bottom:170px;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .rep p{font-weight:800;font-size:46px;line-height:1.08;letter-spacing:-.015em;color:rgba(255,255,255,.28)}
