@@ -91,7 +91,9 @@ for root, mode in PAGES:
     # bancos novos: motivacionais e humor
     secs = ''
     leg = (B / 'reserva/LEGENDAS.md').read_text()
-    for key, title, cat, folder, hdr, tg, un in (('reserva-carr1', 'Carrossel de abordagens 1 · Crédito', 'Venda', 'abordagens/carrossel-1-credito', '## Carrossel de abordagens 1 · Crédito', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
+    for key, title, cat, folder, hdr, tg, un in (('reserva-twb1', 'Tweets brancos 1 · Dezembro na agência', 'Humor', 'tweets-brancos/carrossel-1-agencia', '## Tweets brancos 1 · Dezembro na agência', 'Carrossel · 7 tweets · fundo branco', 'slides'),
+                                         ('reserva-twb2', 'Tweets brancos 2 · Todo gerente já ouviu', 'Humor', 'tweets-brancos/carrossel-2-ja-ouviu', '## Tweets brancos 2 · Todo gerente já ouviu', 'Carrossel · 7 tweets · fundo branco', 'slides'),
+                                         ('reserva-carr1', 'Carrossel de abordagens 1 · Crédito', 'Venda', 'abordagens/carrossel-1-credito', '## Carrossel de abordagens 1 · Crédito', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
                                          ('reserva-carr2', 'Carrossel de abordagens 2 · Proteção', 'Venda', 'abordagens/carrossel-2-protecao', '## Carrossel de abordagens 2 · Proteção', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
                                          ('reserva-carr3', 'Carrossel de abordagens 3 · Guardar', 'Venda', 'abordagens/carrossel-3-guardar', '## Carrossel de abordagens 3 · Guardar', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),
                                          ('reserva-carr4', 'Carrossel de abordagens 4 · Planos', 'Venda', 'abordagens/carrossel-4-planos', '## Carrossel de abordagens 4 · Planos', 'Carrossel · 3 abordagens + CTA da Central', 'slides'),

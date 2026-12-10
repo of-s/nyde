@@ -69,3 +69,15 @@ Cliente com plano pra 2027? Consórcio, FGTS no imóvel e antecipação para emp
 Comenta CENTRAL que a gente te manda o acesso.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Consorcio #CentralDoGerente
+
+## Tweets brancos 1 · Dezembro na agência
+Dezembro na agência, versão sem filtro. 😂
+Qual dessas você já viveu essa semana? Comenta o número do slide.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #VidaNaAgencia
+
+## Tweets brancos 2 · Todo gerente já ouviu
+Coisas que todo gerente já ouviu pelo menos uma vez. 🙃
+Manda pro colega que vai rir (ou chorar) com o slide 3.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Atendimento
