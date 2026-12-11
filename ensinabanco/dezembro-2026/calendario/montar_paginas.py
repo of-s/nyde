@@ -126,7 +126,7 @@ for root, mode in PAGES:
             ('semana-4', 'Semana 4', '21 a 26/12'), ('post-26-retro', '📰 Manchetes', 'retrospectiva 26/12'), ('semana-5', 'Semana 5', '28 a 31/12'),
             ('central', '📱 Central', 'vídeos do app'), ('reserva', '⭐ Reserva', 'mais opções')]) + '</div></nav>')
     head = re.sub(r'<nav class="nav".*?</nav>', nav, head, flags=re.S)
-    head = re.sub(r'(<p class="lead">).*?(</p>)', r'\1Os 28 posts de dezembro em PNG 1080x1350, na ordem do calendário. Segunda-feira é sempre motivacional. Use o menu para ir a cada semana; toque na imagem para ampliar.\2', head, count=1, flags=re.S)
+    head = re.sub(r'(<p class="lead">).*?(</p>)', r'\1\2' if False else r'\1Os posts de dezembro em PNG 1080x1350, na ordem do calendário. Segunda-feira é sempre motivacional. Use o menu para ir a cada semana; toque na imagem para ampliar. Nas outras abas: o novo calendário (14/12 a 11/01) e as notícias do mercado.\2', head, count=1, flags=re.S)
     tail = re.sub(r'const P = \[.*?\];', 'const P = ' + json.dumps(MZ, ensure_ascii=False).replace('<', '\\u003c') + ';', tail, count=1, flags=re.S)
     tail = tail.replace("Incluir o Reels da Central (15/12)", "Incluir o Reels da Central (23/12)")
     mosaico = mosaico.replace('Incluir o Reels da Central (15/12)', 'Incluir o Reels da Central (23/12)')
@@ -212,7 +212,10 @@ for root, mode in PAGES:
 })();
 </script>
 '''
-    page_html = head + mosaico + weeks + central + reserva + tail
+    # abas extras (Novo calendário, Notícias) ficam como estão na página
+    _k = s.find('</div>\n<div class="tabpane" id="tab-novo"')
+    extra = s[_k:s.index('</div>\n<div class="lb"')] if _k >= 0 else ''
+    page_html = head + mosaico + weeks + central + reserva + extra + tail
     page_html = page_html.replace('</style>', css + ctacss + '\n.ig-g figure{cursor:pointer}\n.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}\n.sheet[hidden]{display:none!important}\n.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;\n  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}\n.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}\n.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}\n.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}\n' + '</style>', 1)
     page_html = page_html.replace("if (p.d === d) f.className = 'new';", "f.dataset.id = p.id; if (p.d === d) f.className = 'new';")
     page_html = page_html.replace("cnt.textContent = list.length + ' posts em dezembro';", "cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark();")

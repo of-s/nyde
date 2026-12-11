@@ -68,8 +68,8 @@ def R(inner, white=False, last=False, fonte=None):
     th = 'offwhite' if white else 'profundo'
     foot = '' if last else '<div class="foot">ARRASTA PRO LADO ›››</div>'
     src = f'<div class="src2">Fonte: {fonte}</div>' if fonte else ''
-    fit = ('<script>document.fonts.ready.then(function(){document.querySelectorAll(".fit2").forEach(function(e){'
-           'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*2+4&&f>40){f-=2;e.style.fontSize=f+"px";}});});</script>')
+    fit = ('<script>document.fonts.ready.then(function(){[[".fit2",2],[".fit3",3],[".fit4",4]].forEach(function(c){document.querySelectorAll(c[0]).forEach(function(e){'
+           'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*c[1]+4&&f>40){f-=2;e.style.fontSize=f+"px";}});});});</script>')
     h = page(th, f'<div class="R">{inner}</div>{src}{foot}{fit}', extra_css=RCSS)
     return h.replace('<body>', '<body class="%s">' % ('rbw' if white else 'rb'), 1)
 
@@ -86,7 +86,7 @@ def p1():
                  f'<div class="box ok"><div class="lab">Troque por</div><div class="A s fit2">“{troca}”</div></div>')
     return [R('<div class="A xl">3 frases que <span class="hl">matam uma venda</span> na hora</div><div class="p">Arrasta e veja se você fala alguma delas.</div>'),
             fr(1, 'Você já conhece nossos produtos?', 'Você fala de produto antes de entender o que o cliente precisa.', 'O que você quer resolver hoje?'),
-            fr(2, 'É uma ótima oportunidade, aproveita!', 'Soa como empurrão, e o cliente se fecha.', 'Faz sentido para o que você me contou?'),
+            fr(2, 'É uma ótima oportunidade, aproveita!', 'Soa como empurrão, e o cliente se fecha.', 'Quer que eu te mostre como fica no seu caso?'),
             fr(3, 'Qualquer coisa, me procura.', 'Você entrega o fechamento na mão do cliente.', 'Vamos fechar assim, pode ser?'),
             R('<div class="lab">Resumo</div><div class="A xl">Venda não é falar mais. É <span class="hl">perguntar melhor.</span></div>'),
             R('<div class="A l">Quer o <span class="hl">roteiro completo?</span></div><div class="p">Abordagem, perguntas e fechamento, do jeito que funciona na agência e na cooperativa.</div><div class="pill">Me chama na DM: ESCOLA</div>', last=True)]
@@ -99,6 +99,134 @@ def pselic():
             R('<div class="lab">O que é a Selic</div><div class="A m">A taxa básica de <span class="hl">juros</span> do Brasil</div><div class="p">Ela influencia o <b>custo do crédito</b> e quanto o dinheiro <b>rende</b> aplicado.</div>', white=True, fonte=f),
             R('<div class="lab">E para o cliente?</div><div class="A m">Juros altos, <span class="hl">parcela mais pesada</span></div><div class="p">O cliente chega reclamando da parcela, e você precisa saber <b>explicar o porquê</b>.</div>', white=True, fonte=f),
             R('<div class="lab">E agora?</div><div class="A m">Próxima reunião: <span class="hl">26 e 27 de janeiro</span></div><div class="p">O Copom não sinalizou quando os cortes voltam. <b>Salva este post</b> para explicar ao próximo cliente.</div>', white=True, last=True, fonte=f)]
+
+# ---------------- helpers do estilo robusto
+def capa(t, sub='', white=False, lab=''):
+    return R((f'<div class="lab">{lab}</div>' if lab else '') + f'<div class="A xl fit4">{hl(t)}</div>' + (f'<div class="p">{sub}</div>' if sub else ''), white)
+def item(lab, t, txt='', white=False, fonte=None):
+    return R(f'<div class="lab">{lab}</div><div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else ''), white, fonte=fonte)
+def num(n, t, txt='', white=False):
+    return R(f'<div class="A" style="font-size:180px;line-height:.85;margin-bottom:24px"><span class="hl">{n:02d}</span></div><div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else ''), white)
+def fim(t, txt='', white=False, dm=True, fonte=None):
+    return R(f'<div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else '') + ('<div class="pill">Me chama na DM: ESCOLA</div>' if dm else ''), white, last=True, fonte=fonte)
+def unico(t, txt='', white=False):
+    return R(f'<div class="A xl fit4">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else ''), white, last=True)
+
+@post('02-16-12-dezembro-no-banco')
+def p2():
+    w = True
+    return [capa('Coisas que só quem trabalha em **banco e cooperativa** vive em dezembro', 'Arrasta e conta qual você já viveu.', w),
+            num(1, 'O cliente que **sumiu o ano inteiro**', 'aparece na última semana com três pendências.', w),
+            num(2, 'Todo mundo quer resolver **antes do Natal**', 'no dia 23.', w),
+            num(3, 'A meta do ano vira assunto **até no café**', '', w),
+            fim('Marca o colega que **vive isso com você**', 'E segue a @ensinabanco para não perder o próximo.', w, dm=False)]
+
+@post('03-18-12-cargos')
+def p3():
+    return [capa('Quanto ganha **cada cargo** no banco?', 'Do caixa à superintendência: o que muda no salário e no caminho.', lab='Carreira'),
+            item('Degrau 1', 'Caixa e **atendimento**', 'A porta de entrada, e o lugar onde você aprende como a agência funciona de verdade.'),
+            item('Degrau 2', 'Assistente e **gerente de relacionamento**', 'Aqui a venda começa a pesar, e a remuneração variável também.'),
+            item('Degrau 3', 'Gerente **de agência**', 'Mais responsabilidade, mais meta, mais remuneração e mais cobrança.'),
+            item('Degrau 4', 'Regional e **superintendência**', 'O cargo que poucos miram: exige visão de negócio, não só de venda.'),
+            fim('Em qual degrau você está **hoje?**', 'E para qual você quer ir em 2027? Comenta aqui. Quer o caminho? Me chama na DM.')]
+
+@post('04-21-12-tipos-de-cliente')
+def p4():
+    w = True
+    return [capa('Tipos de cliente **no fim do ano**', 'Qual deles mais aparece na sua agência?', w),
+            item('Tipo 1', 'O **apressado**', 'Quer resolver tudo hoje, agora, antes do Natal.', w),
+            item('Tipo 2', 'O **sumido**', 'Some o ano inteiro e volta na última semana com três pendências.', w),
+            item('Tipo 3', 'O curioso **do 13º**', 'Chegou o 13º e ele quer saber onde investir. Em 5 minutos.', w),
+            item('Tipo 4', 'O **de sempre**', 'Chega, cumprimenta, agradece e salva o seu dia. 💚', w),
+            fim('Faltou **algum tipo?**', 'Comenta qual. E marca o colega que atende esses clientes com você.', w, dm=False)]
+
+@post('05-23-12-vou-pensar')
+def p5():
+    return [capa('O cliente disse **“vou pensar”?**', 'Como responder sem empurrar produto. Arrasta.', lab='Vendas'),
+            item('Passo 1', 'Não discuta. **Pergunte.**', '“O que ainda está te deixando em dúvida?”'),
+            item('Passo 2', 'Ouça a resposta **de verdade**', 'A objeção real quase nunca é a primeira frase.'),
+            item('Passo 3', 'Responda **só a dúvida dele**', 'Com um exemplo. Depois pergunte: “Fica claro assim?”'),
+            fim('Fechar não é empurrar. É **tirar a dúvida** do caminho.', 'Salva para rever antes da próxima venda.')]
+
+@post('06-25-12-natal')
+def p6():
+    return [unico('Feliz Natal a quem atende em **banco e cooperativa**', 'Obrigado por cada atendimento em 2026. 🎄💚')]
+
+@post('07-28-12-plano-de-carreira')
+def p7():
+    return [capa('Seu plano de carreira para **2027 em 5 passos**', 'Salva e começa hoje.', lab='Carreira'),
+            num(1, 'Escreva o **cargo** que você quer', 'em dezembro de 2027. Cargo, não só “crescer”.'),
+            num(2, 'Liste **3 habilidades**', 'que esse cargo exige e que você ainda não tem.'),
+            num(3, 'Uma habilidade **por trimestre**', 'para desenvolver ao longo do ano.'),
+            num(4, 'Conte para o **seu gestor**', 'Promoção também se constrói com visibilidade.'),
+            num(5, 'Revise o plano **todo mês**', 'Plano guardado na gaveta não promove ninguém.'),
+            fim('2027 começa **no que você faz agora**', 'Salva este post e começa hoje.')]
+
+@post('08-30-12-mercado-2027')
+def p8():
+    w = True
+    return [capa('O que observar no **mercado** em 2027', 'Bancos e cooperativas: 3 movimentos para ficar de olho.', w, lab='Mercado'),
+            num(1, 'O digital **não para**', 'Quem não aprende a vender no digital fica para trás.', w),
+            num(2, 'Cooperativas **crescendo**', 'Mais espaço, mais vagas e mais concorrência por talento.', w),
+            num(3, 'O cliente **mais informado**', 'Ele chega sabendo o que quer, e compara tudo.', w),
+            fim('Quem se prepara antes **sai na frente**', 'Salva este post.', w)]
+
+@post('09-01-01-ano-da-promocao')
+def p9():
+    return [R('<div class="A" style="font-size:300px;line-height:.85"><span class="hl">2027</span></div><div class="A l">O ano da sua promoção</div><div class="p">O plano começa agora. Comenta: qual é a sua meta de carreira para 2027?</div>', last=True)]
+
+@post('10-04-01-roteiro-30-segundos')
+def p10():
+    return [capa('Roteiro de abordagem em **30 segundos**', 'Salva para usar hoje na agência.', lab='Vendas'),
+            item('Segundos 0 a 10', 'Cumprimente **pelo nome**', 'E pergunte: “O que você veio resolver hoje?”'),
+            item('Segundos 10 a 20', 'Ouça **sem interromper**', 'Anote a palavra que ele repetir: é a necessidade dele.'),
+            item('Segundos 20 a 30', 'Devolva **em forma de solução**', '“Então o que você precisa é…”'),
+            item('Depois dos 30 segundos', 'Só agora fale **de produto**', 'E só do que resolve o que ele disse.'),
+            fim('Abordagem boa é **ouvir primeiro**', 'Salva este roteiro.')]
+
+@post('11-06-01-janeiro-no-banco')
+def p11():
+    w = True
+    return [capa('Coisas que só quem trabalha em banco e cooperativa entende em **janeiro**', 'Meta nova, sistema novo e o cliente que voltou depois das festas. 💚', w),
+            num(1, 'Todo mundo volta **das férias** ao mesmo tempo', 'Cliente e colega.', w),
+            num(2, 'Meta nova, sistema novo e **“esse ano vai ser diferente”**', '', w),
+            num(3, 'O cliente que voltava **“depois das festas”**', 'Voltou. Todos de uma vez.', w),
+            fim('Marca o colega que **voltou com você**', 'E segue a @ensinabanco: janeiro tem muito conteúdo vindo aí.', w, dm=False)]
+
+@post('12-08-01-erro-de-venda-2')
+def p12():
+    return [capa('Erro de venda **#2**: falar de produto antes de perguntar', 'Você apresenta, o cliente agradece e vai embora.', lab='Vendas'),
+            item('O erro', 'Apresentar antes de **entender**', 'O cliente ouve, agradece e vai embora.'),
+            item('Por que acontece', 'A pressa **da meta**', 'Faz a gente falar antes de entender o que o cliente precisa.'),
+            item('O acerto', 'Pergunte **primeiro**', '“O que você quer resolver?” E deixe ele falar.'),
+            fim('Na segunda tem o **erro #3**', 'Segue a @ensinabanco para não perder.')]
+
+@post('13-11-01-frases-que-ja-ouviu')
+def p13():
+    w = True
+    fr = [('“Só vim sacar.”', ''), ('“É só uma dúvida rapidinha.”', ''), ('“Vou pensar e volto depois.”', ''), ('“Esqueci a senha. De novo.”', ''), ('“Você é a melhor atendente daqui!”', 'E não fecha nada. 😂')]
+    return [capa('5 frases que todo mundo **que atende já ouviu**', 'Qual você mais ouve na agência?', w)] + \
+           [num(k, f, t, w) for k, (f, t) in enumerate(fr, 1)] + \
+           [fim('Qual dessas você **mais ouve?**', 'Comenta o número e marca o colega que ouve junto com você.', w, dm=False)]
+
+@post('n1-cade-nubank')
+def pcade():
+    w, f = True, 'Cade, nota da Superintendência-Geral de 02/12/2026'
+    return [capa('Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.', w, lab='Notícia · 02/12/2026'),
+            item('O que aconteceu', 'A Superintendência do Cade **recomendou a condenação**', 'De Banco do Brasil, Bradesco, Santander e Caixa.', w, f),
+            item('O motivo', 'Débito automático **da fatura**', 'Eles teriam dificultado o acesso do Nubank ao débito automático para pagar a fatura do cartão. Foram 7 condutas entre 2015 e 2017.', w, f),
+            item('Atenção', 'Ainda **não é** condenação definitiva', 'O caso vai para o Tribunal do Cade, que decide. Ainda não há data nem multa definida.', w, f),
+            fim('Entender o caso é **entender o mercado**', 'Concorrência afeta o cliente, e o cliente bem informado cobra mais de quem atende.', w, fonte=f)]
+
+@post('n3-quem-lucrou')
+def pretro():
+    w, f = True, 'Balanços do 3º trimestre de 2026 de Itaú, Bradesco, Santander e Banco do Brasil'
+    return [capa('Quem lucrou mais em 2026? **Itaú**', 'R$ 12,6 bilhões no 3º trimestre. E os outros? Arrasta.', w, lab='Retrospectiva'),
+            item('Itaú', '**R$ 12,6 bi** · alta de 6,7%', 'ROE de 23,6% e inadimplência de 2,0%.', w, f),
+            item('Bradesco', '**R$ 7,1 bi** · alta de 14,6%', 'ROE de 16,1% e inadimplência de 4,6%.', w, f),
+            item('Santander', '**R$ 2,9 bi** · queda de 28%', 'ROE de 11,9% e inadimplência de 3,4%.', w, f),
+            item('Banco do Brasil', '**R$ 1,3 bi** · queda de 66,5%', 'ROE de 2,8% e inadimplência de 6,08%, a maior dos quatro.', w, f),
+            fim('Lucro alto não é só número', 'É meta, PLR e pressão na agência. Salva este post.', w, fonte=f)]
 
 if __name__ == '__main__':
     want = sys.argv[1:] or list(POSTS)
