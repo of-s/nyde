@@ -236,6 +236,16 @@ def pretro():
             item('Banco do Brasil', '**R$ 1,3 bi** · queda de 66,5%', 'ROE de 2,8% e inadimplência de 6,08%, a maior dos quatro.', w, f),
             fim('Lucro alto não é só número', 'É meta, PLR e pressão na agência. Salva este post.', w, fonte=f)]
 
+@post('00-12-12-itau-eua')
+def pitau():
+    w, f = True, 'Itaú Unibanco e FDIC; Money Times, Forbes Brasil e Seu Dinheiro (10/12/2026)'
+    return [capa_foto('nt-retro.jpg', 'Notícia · 10/12/2026', 'Itaú recebe aval nos EUA e fica a **um passo** de abrir banco próprio', 'Arrasta e entenda o que ainda falta.'),
+            item('O que aconteceu', 'O FDIC **aprovou** o Itaú Bank', 'O FDIC é o fundo que garante os depósitos nos Estados Unidos, parecido com o nosso FGC. O aval saiu em 10/12/2026.', w, f),
+            item('O caminho até aqui', 'OCC em agosto, **FDIC agora**', 'Em agosto, o OCC deu o aval preliminar para um banco com licença nacional. Agora veio o segundo sinal verde.', w, f),
+            item('O que falta', 'O aval do **Federal Reserve**', 'O banco central americano. Depois disso, a previsão é começar a operar em 2027.', w, f),
+            item('Para quem', 'Brasileiros que **moram nos EUA**', 'Conta-corrente, cartões e transferências, com sede em Miami e sem comprar um banco local.', w, f),
+            fim('Banco brasileiro **indo atrás do cliente**', 'Onde o cliente estiver, o banco quer estar. Entender esse movimento também faz parte da sua carreira.', w, fonte=f)]
+
 if __name__ == '__main__':
     want = sys.argv[1:] or list(POSTS)
     allp = []
