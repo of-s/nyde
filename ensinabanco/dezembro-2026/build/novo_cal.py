@@ -59,6 +59,7 @@ body.rbw{background:#FFFFFF!important;color:#0F1419}
 .foot{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-family:'Poppins';font-weight:700;font-size:24px;letter-spacing:.22em;color:#35E08F}
 .rbw .foot{color:#13A85A}
 .src2{position:absolute;left:84px;right:84px;bottom:130px;text-align:center;font-family:'Poppins';font-weight:500;font-size:21px;opacity:.55}
+.xb{width:58px;height:58px;border-radius:50%;background:#FF5A5F;color:#fff;font-family:'Poppins';font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;margin-bottom:26px}
 .pill{display:inline-block;align-self:flex-start;background:#35E08F;color:#06170F;font-family:'Poppins';font-weight:800;font-size:28px;letter-spacing:.06em;text-transform:uppercase;padding:12px 30px;border-radius:999px;margin-top:44px}
 """
 def hl(t):
@@ -67,7 +68,9 @@ def R(inner, white=False, last=False, fonte=None):
     th = 'offwhite' if white else 'profundo'
     foot = '' if last else '<div class="foot">ARRASTA PRO LADO ›››</div>'
     src = f'<div class="src2">Fonte: {fonte}</div>' if fonte else ''
-    h = page(th, f'<div class="R">{inner}</div>{src}{foot}', extra_css=RCSS)
+    fit = ('<script>document.fonts.ready.then(function(){document.querySelectorAll(".fit2").forEach(function(e){'
+           'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*2+4&&f>40){f-=2;e.style.fontSize=f+"px";}});});</script>')
+    h = page(th, f'<div class="R">{inner}</div>{src}{foot}{fit}', extra_css=RCSS)
     return h.replace('<body>', '<body class="%s">' % ('rbw' if white else 'rb'), 1)
 
 POSTS = {}
@@ -78,9 +81,9 @@ def post(slug):
 @post('01-14-12-frases-que-matam')
 def p1():
     def fr(n, ruim, why, troca):
-        return R(f'<div class="lab">Frase {n} de 3</div><div class="A l"><span class="red">✕</span> “{ruim}”</div>'
+        return R(f'<div class="xb">✕</div><div class="A l fit2">“{ruim}”</div>'
                  f'<div class="box"><div class="lab">Por que mata a venda</div><div class="p">{why}</div></div>'
-                 f'<div class="box ok"><div class="lab">Troque por</div><div class="A s">“{troca}”</div></div>')
+                 f'<div class="box ok"><div class="lab">Troque por</div><div class="A s fit2">“{troca}”</div></div>')
     return [R('<div class="A xl">3 frases que <span class="hl">matam uma venda</span> na hora</div><div class="p">Arrasta e veja se você fala alguma delas.</div>'),
             fr(1, 'Você já conhece nossos produtos?', 'Você fala de produto antes de entender o que o cliente precisa.', 'O que você quer resolver hoje?'),
             fr(2, 'É uma ótima oportunidade, aproveita!', 'Soa como empurrão, e o cliente se fecha.', 'Faz sentido para o que você me contou?'),
