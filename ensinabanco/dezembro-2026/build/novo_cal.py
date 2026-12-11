@@ -94,7 +94,7 @@ def p1():
 @post('03-18-12-selic')
 def pselic():
     f = 'Banco Central do Brasil, comunicado do Copom de 09/12/2026'
-    return [capa_foto('nt-selic.jpg', 'Notícia · 09/12/2026', 'Selic parada em **13,75%**', 'Última reunião de 2026. O que muda para o cliente? Arrasta e entenda.'),
+    return [capa_foto('banco-central.jpg', 'Notícia · 09/12/2026', 'Selic parada em **13,75%**', 'Última reunião de 2026. O que muda para o cliente? Arrasta e entenda.', h=540, credito='Foto: Marcello Casal Jr/Agência Brasil'),
             R('<div class="lab">O que aconteceu</div><div class="A m">O Copom <span class="hl">manteve</span> a Selic em 13,75% ao ano</div><div class="p">Decisão <b>unânime</b>. É a <b>segunda manutenção seguida</b> e a última reunião do ano.</div>', white=True, fonte=f),
             R('<div class="lab">O que é a Selic</div><div class="A m">A taxa básica de <span class="hl">juros</span> do Brasil</div><div class="p">Ela influencia o <b>custo do crédito</b> e quanto o dinheiro <b>rende</b> aplicado.</div>', white=True, fonte=f),
             R('<div class="lab">E para o cliente?</div><div class="A m">Juros altos, <span class="hl">parcela mais pesada</span></div><div class="p">O cliente chega reclamando da parcela, e você precisa saber <b>explicar o porquê</b>.</div>', white=True, fonte=f),
@@ -108,11 +108,13 @@ FCSS = '''.ft{position:absolute;left:0;right:0;top:0;height:640px;overflow:hidde
 .FB .pill{margin-top:0;margin-bottom:22px;font-size:24px;padding:10px 24px}
 .FB .p{margin-top:22px;font-size:34px}
 .hd2{position:absolute;left:0;right:0;top:26px;text-align:center;font-family:Poppins;font-weight:600;font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);z-index:2}'''
-def capa_foto(foto, lab, t, sub):
+def capa_foto(foto, lab, t, sub, h=640, credito=''):
     b = base64.b64encode((FOTOS / foto).read_bytes()).decode()
     fit = ('<script>document.fonts.ready.then(function(){var e=document.querySelector(".fit3");if(!e)return;'
            'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*3+4&&f>40){f-=2;e.style.fontSize=f+"px";}});</script>')
-    h = page('offwhite', f'<div class="hd2">Ensina Banco · @ensinabanco</div><div class="ft"><img src="data:image/jpeg;base64,{b}"></div>'
+    cr = f'<div style="position:absolute;right:20px;top:{h-44}px;z-index:2;font-family:Poppins;font-weight:500;font-size:18px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)">{credito}</div>' if credito else ''
+    adj = f'<style>.ft{{height:{h}px}}.FB{{top:{h+50}px}}</style>'
+    h = page('offwhite', f'{adj}<div class="hd2">Ensina Banco · @ensinabanco</div><div class="ft"><img src="data:image/jpeg;base64,{b}"></div>{cr}'
              f'<div class="FB"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div></div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
              top=False, extra_css=RCSS + FCSS)
     return h.replace('<body>', '<body class="rbw">', 1)
