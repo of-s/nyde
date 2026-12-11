@@ -12,16 +12,16 @@ FR = [
     ('fr-06-ainda-nao', 'O “não” de hoje pode ser só um “ainda não”.', 'Volte com uma proposta melhor.'),
     ('fr-07-cliente-dificil', 'Cliente difícil ensina mais do que cliente fácil.', 'Aprenda com ele.'),
     ('fr-08-confianca', 'Venda é consequência. O que você constrói todo dia é confiança.', 'Seja confiável.'),
-    ('fr-09-volta-e-indica', 'Cliente bem atendido volta. Cliente bem orientado indica.', 'Oriente.'),
-    ('fr-10-primeiro-dia', 'Meta não se bate no último dia do mês. Se bate no primeiro.', 'Comece cedo.'),
-    ('fr-11-pergunte', 'Quem pergunta mais erra menos na hora de oferecer.', 'Pergunte.'),
-    ('fr-12-diferenca', 'Produto, todo banco e cooperativa tem. O atendimento é o que diferencia.', 'Faça a diferença.'),
-    ('fr-13-promessa', 'Prometer o que não pode cumprir custa mais caro do que perder a venda.', 'Seja honesto.'),
-    ('fr-14-cliente-que-volta', 'Uma venda paga o mês. Um cliente que volta paga a carreira.', 'Fidelize.'),
-    ('fr-15-nao-e-pessoal', 'O “não” do cliente é para a proposta, não para você.', 'Siga em frente.'),
-    ('fr-16-so-na-meta', 'Ligar para o cliente só quando falta meta é lembrar dele só quando você precisa.', 'Esteja presente.'),
-    ('fr-17-organizacao', 'Organização não é ter a agenda bonita. É não esquecer nenhum cliente.', 'Anote tudo.'),
-    ('fr-18-dominar', 'Quem domina o produto não precisa decorar o discurso.', 'Domine o básico.'),
+    ('fr-09-lembrou-dele', 'Cliente não some. Ele vai para quem lembrou dele.', 'Lembre.'),
+    ('fr-10-seu-concorrente', 'Seu concorrente não é o outro banco. É o gerente que atende melhor que você.', 'Seja esse gerente.'),
+    ('fr-11-empurrando', 'Quem vende empurrando vende uma vez. Quem vende ajudando vende sempre.', 'Ajude.'),
+    ('fr-12-desculpa', 'Desculpa não bate meta.', 'Atitude bate.'),
+    ('fr-13-promessa', 'Promessa que você não cumpre vira reclamação com o seu nome.', 'Seja honesto.'),
+    ('fr-14-resolve-a-vida', 'Você não vende um produto. Você resolve a vida de alguém.', 'Faça bem feito.'),
+    ('fr-15-ignora-hoje', 'O cliente que você ignora hoje indica o seu concorrente amanhã.', 'Atenda bem.'),
+    ('fr-16-constancia', 'Talento abre a porta. Constância mantém você lá dentro.', 'Seja constante.'),
+    ('fr-17-fim-do-mes', 'Ninguém indica o gerente que só aparece no fim do mês.', 'Esteja presente.'),
+    ('fr-18-rotina', 'A sua carteira é o reflexo da sua rotina.', 'Cuide das duas.'),
 ]
 CSS = """
 body{background:#FFFFFF!important}
@@ -38,7 +38,7 @@ if __name__ == '__main__':
     want = sys.argv[1:]
     for slug, a, b in FR:
         if want and slug not in want: continue
-        fs = 92 if len(a) < 60 else 84
+        fs = 124 if len(a) < 30 else 104 if len(a) < 45 else 92 if len(a) < 60 else 84
         inner = (f'<div class="q"><p>{a}</p><p class="end">{b}</p></div>'
                  f'<div class="av"><div><img src="data:image/png;base64,{LOGO}"></div></div>')
         p = OUT / f'{slug}.png'; shoot(page('offwhite', inner, top=False, extra_css=CSS % fs), p); ps.append(p)
