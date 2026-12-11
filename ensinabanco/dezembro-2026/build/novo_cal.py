@@ -236,10 +236,23 @@ def pretro():
             item('Banco do Brasil', '**R$ 1,3 bi** · queda de 66,5%', 'ROE de 2,8% e inadimplência de 6,08%, a maior dos quatro.', w, f),
             fim('Lucro alto não é só número', 'É meta, PLR e pressão na agência. Salva este post.', w, fonte=f)]
 
+def capa_cheia(foto, lab, t, sub, pos='center'):
+    b = base64.b64encode((FOTOS / foto).read_bytes()).decode()
+    css = f'''.full{{position:absolute;inset:0}}.full img{{width:100%;height:100%;object-fit:cover;object-position:{pos};display:block}}
+.shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,21,15,.55) 0%,rgba(3,21,15,0) 22%,rgba(3,21,15,0) 42%,rgba(3,21,15,.88) 70%,#03150F 100%)}}
+.FC{{position:absolute;left:84px;right:84px;bottom:150px;color:#fff}}
+.FC .pill{{margin-top:0;margin-bottom:22px;font-size:24px;padding:10px 24px}}.FC .p{{margin-top:20px;font-size:34px;color:#DDEFE7}}'''
+    fit = ('<script>document.fonts.ready.then(function(){var e=document.querySelector(".fit3");if(!e)return;'
+           'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*3+4&&f>40){f-=2;e.style.fontSize=f+"px";}});</script>')
+    h = page('profundo', f'<div class="full"><img src="data:image/jpeg;base64,{b}"></div><div class="shade"></div><div class="hd2">Ensina Banco · @ensinabanco</div>'
+             f'<div class="FC"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div></div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
+             top=False, extra_css=RCSS + FCSS + css)
+    return h.replace('<body>', '<body class="rb">', 1)
+
 @post('00-12-12-itau-eua')
 def pitau():
     w, f = True, 'Itaú Unibanco e FDIC; Money Times, Forbes Brasil e Seu Dinheiro (10/12/2026)'
-    return [capa_foto('nt-retro.jpg', 'Notícia · 10/12/2026', 'Itaú recebe aval nos EUA e fica a **um passo** de abrir banco próprio', 'Arrasta e entenda o que ainda falta.'),
+    return [capa_cheia('nt-retro.jpg', 'Notícia · 10/12/2026', 'Só falta um sim para o Itaú ter **banco nos Estados Unidos**', 'O FDIC aprovou. Agora é a vez do Fed. Arrasta.', pos='96% center'),
             item('O que aconteceu', 'O FDIC **aprovou** o Itaú Bank', 'O FDIC é o fundo que garante os depósitos nos Estados Unidos, parecido com o nosso FGC. O aval saiu em 10/12/2026.', w, f),
             item('O caminho até aqui', 'OCC em agosto, **FDIC agora**', 'Em agosto, o OCC deu o aval preliminar para um banco com licença nacional. Agora veio o segundo sinal verde.', w, f),
             item('O que falta', 'O aval do **Federal Reserve**', 'O banco central americano. Depois disso, a previsão é começar a operar em 2027.', w, f),
