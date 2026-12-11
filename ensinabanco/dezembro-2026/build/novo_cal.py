@@ -225,7 +225,7 @@ def p13():
 @post('02b-17-12-cade-nubank')
 def pcade():
     w, f = True, 'Cade, nota da Superintendência-Geral de 02/12/2026'
-    return [capa_cheia('nt-cade-nubank.jpg', 'Notícia · 02/12/2026', 'Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.', pos='center 30%'),
+    return [capa_cheia('nt-cade-nubank.jpg', 'Notícia · 02/12/2026', 'Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.', shift=-150, tsize=100),
             item('O que aconteceu', 'A Superintendência do Cade **recomendou a condenação**', 'De Banco do Brasil, Bradesco, Santander e Caixa.', w, f, sig=[('Cade', 'órgão do governo que defende a concorrência entre as empresas'), ('Superintendência-Geral', 'área do Cade que investiga e recomenda. Quem decide é o Tribunal')]),
             item('O motivo', 'Débito automático **da fatura**', 'Eles teriam dificultado o acesso do Nubank ao débito automático para pagar a fatura do cartão. Foram 7 condutas entre 2015 e 2017.', w, f),
             item('Atenção', 'Ainda **não é** condenação definitiva', 'O caso vai para o Tribunal do Cade, que decide. Ainda não há data nem multa definida.', w, f),
@@ -241,7 +241,7 @@ def pretro():
             item('Banco do Brasil', '**R$ 1,3 bi** · queda de 66,5%', 'ROE de 2,8% e inadimplência de 6,08%, a maior dos quatro.', w, f),
             fim('Lucro alto não é só número', 'É meta, PLR e pressão na agência. Salva este post.', w, fonte=f, sig=[('PLR', 'participação nos lucros e resultados, o bônus pago a quem trabalha no banco')])]
 
-def capa_cheia(foto, lab, t, sub, pos='center', sig=None):
+def capa_cheia(foto, lab, t, sub, pos='center', sig=None, shift=None, tsize=None):
     b = base64.b64encode((FOTOS / foto).read_bytes()).decode()
     css = f'''.full{{position:absolute;inset:0}}.full img{{width:100%;height:100%;object-fit:cover;object-position:{pos};display:block}}
 .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,21,15,.55) 0%,rgba(3,21,15,0) 22%,rgba(3,21,15,0) 42%,rgba(3,21,15,.88) 70%,#03150F 100%)}}
@@ -249,6 +249,11 @@ def capa_cheia(foto, lab, t, sub, pos='center', sig=None):
 .FC .pill{{margin-top:0;margin-bottom:22px;font-size:24px;padding:10px 24px}}.FC .p{{margin-top:20px;font-size:34px;color:#DDEFE7}}'''
     fit = ('<script>document.fonts.ready.then(function(){var e=document.querySelector(".fit3");if(!e)return;'
            'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*3+4&&f>40){f-=2;e.style.fontSize=f+"px";}});</script>')
+    if shift is not None:
+        css += f'.full{{inset:auto;left:0;right:0;top:{shift}px;height:auto}}.full img{{height:auto}}'
+        css += 'body.rb{background:#03150F!important}.shade{background:linear-gradient(180deg,rgba(3,21,15,.5) 0%,rgba(3,21,15,0) 16%,rgba(3,21,15,0) 46%,rgba(3,21,15,.92) 64%,#03150F 75%,#03150F 100%)}'
+    if tsize:
+        css += f'.FC .A{{font-size:{tsize}px}}'
     h = page('profundo', f'<div class="full"><img src="data:image/jpeg;base64,{b}"></div><div class="shade"></div><div class="hd2">Ensina Banco · @ensinabanco</div>'
              f'<div class="FC"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div>{SIG(sig)}</div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
              top=False, extra_css=RCSS + FCSS + css)
