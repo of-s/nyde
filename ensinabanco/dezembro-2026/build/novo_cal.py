@@ -225,7 +225,7 @@ def p13():
 @post('02b-17-12-cade-nubank')
 def pcade():
     w, f = True, 'Cade, nota da Superintendência-Geral de 02/12/2026'
-    return [capa_foto('nt-cade-nubank.jpg', 'Notícia · 02/12/2026', 'Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.'),
+    return [capa_cheia('nt-cade-nubank.jpg', 'Notícia · 02/12/2026', 'Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.', pos='center 30%'),
             item('O que aconteceu', 'A Superintendência do Cade **recomendou a condenação**', 'De Banco do Brasil, Bradesco, Santander e Caixa.', w, f, sig=[('Cade', 'órgão do governo que defende a concorrência entre as empresas'), ('Superintendência-Geral', 'área do Cade que investiga e recomenda. Quem decide é o Tribunal')]),
             item('O motivo', 'Débito automático **da fatura**', 'Eles teriam dificultado o acesso do Nubank ao débito automático para pagar a fatura do cartão. Foram 7 condutas entre 2015 e 2017.', w, f),
             item('Atenção', 'Ainda **não é** condenação definitiva', 'O caso vai para o Tribunal do Cade, que decide. Ainda não há data nem multa definida.', w, f),
