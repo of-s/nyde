@@ -60,6 +60,9 @@ body.rbw{background:#FFFFFF!important;color:#0F1419}
 .rbw .foot{color:#13A85A}
 .src2{position:absolute;left:84px;right:84px;bottom:130px;text-align:center;font-family:'Poppins';font-weight:500;font-size:21px;opacity:.55}
 .xb{width:58px;height:58px;border-radius:50%;background:#FF5A5F;color:#fff;font-family:'Poppins';font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center;margin-bottom:26px}
+.sig{margin-top:30px;padding:18px 26px;border-radius:18px;background:#EEF4F1;font-family:'Poppins';font-weight:500;font-size:26px;line-height:1.45;color:#3C4A46}
+.sig div+div{margin-top:6px}.sig b{color:#13A85A;font-weight:800}
+.rb .sig{background:rgba(255,255,255,.08);color:#CDE8DC}.rb .sig b{color:#35E08F}
 .pill{display:inline-block;align-self:flex-start;background:#35E08F;color:#06170F;font-family:'Poppins';font-weight:800;font-size:28px;letter-spacing:.06em;text-transform:uppercase;padding:12px 30px;border-radius:999px;margin-top:44px}
 """
 def hl(t):
@@ -94,8 +97,8 @@ def p1():
 @post('03-18-12-selic')
 def pselic():
     f = 'Banco Central do Brasil, comunicado do Copom de 09/12/2026'
-    return [capa_foto('banco-central.jpg', 'Notícia · 09/12/2026', 'Selic parada em **13,75%**', 'Última reunião de 2026. O que muda para o cliente? Arrasta e entenda.', h=540, credito='Foto: Marcello Casal Jr/Agência Brasil'),
-            R('<div class="lab">O que aconteceu</div><div class="A m">O Copom <span class="hl">manteve</span> a Selic em 13,75% ao ano</div><div class="p">Decisão <b>unânime</b>. É a <b>segunda manutenção seguida</b> e a última reunião do ano.</div>', white=True, fonte=f),
+    return [capa_foto('banco-central.jpg', 'Notícia · 09/12/2026', 'Selic parada em **13,75%**', 'A taxa básica de juros ficou igual na última reunião de 2026. O que muda para o cliente? Arrasta.', h=540, credito='Foto: Marcello Casal Jr/Agência Brasil'),
+            R('<div class="lab">O que aconteceu</div><div class="A m">O Copom <span class="hl">manteve</span> a Selic em 13,75% ao ano</div><div class="p">Decisão <b>unânime</b>. É a <b>segunda manutenção seguida</b> e a última reunião do ano.</div>' + SIG([('Copom', 'comitê do Banco Central que se reúne a cada 45 dias para decidir a Selic')]), white=True, fonte=f),
             R('<div class="lab">O que é a Selic</div><div class="A m">A taxa básica de <span class="hl">juros</span> do Brasil</div><div class="p">Ela influencia o <b>custo do crédito</b> e quanto o dinheiro <b>rende</b> aplicado.</div>', white=True, fonte=f),
             R('<div class="lab">E para o cliente?</div><div class="A m">Juros altos, <span class="hl">parcela mais pesada</span></div><div class="p">O cliente chega reclamando da parcela, e você precisa saber <b>explicar o porquê</b>.</div>', white=True, fonte=f),
             R('<div class="lab">E agora?</div><div class="A m">Próxima reunião: <span class="hl">26 e 27 de janeiro</span></div><div class="p">O Copom não sinalizou quando os cortes voltam. <b>Salva este post</b> para explicar ao próximo cliente.</div>', white=True, last=True, fonte=f)]
@@ -108,24 +111,26 @@ FCSS = '''.ft{position:absolute;left:0;right:0;top:0;height:640px;overflow:hidde
 .FB .pill{margin-top:0;margin-bottom:22px;font-size:24px;padding:10px 24px}
 .FB .p{margin-top:22px;font-size:34px}
 .hd2{position:absolute;left:0;right:0;top:26px;text-align:center;font-family:Poppins;font-weight:600;font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);z-index:2}'''
-def capa_foto(foto, lab, t, sub, h=640, credito=''):
+def SIG(sig):
+    return ('<div class="sig">' + ''.join(f'<div><b>{a}:</b> {b}</div>' for a, b in sig) + '</div>') if sig else ''
+def capa_foto(foto, lab, t, sub, h=640, credito='', sig=None):
     b = base64.b64encode((FOTOS / foto).read_bytes()).decode()
     fit = ('<script>document.fonts.ready.then(function(){var e=document.querySelector(".fit3");if(!e)return;'
            'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*3+4&&f>40){f-=2;e.style.fontSize=f+"px";}});</script>')
     cr = f'<div style="position:absolute;right:20px;top:{h-44}px;z-index:2;font-family:Poppins;font-weight:500;font-size:18px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)">{credito}</div>' if credito else ''
     adj = f'<style>.ft{{height:{h}px}}.FB{{top:{h+50}px}}</style>'
     h = page('offwhite', f'{adj}<div class="hd2">Ensina Banco · @ensinabanco</div><div class="ft"><img src="data:image/jpeg;base64,{b}"></div>{cr}'
-             f'<div class="FB"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div></div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
+             f'<div class="FB"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div>{SIG(sig)}</div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
              top=False, extra_css=RCSS + FCSS)
     return h.replace('<body>', '<body class="rbw">', 1)
 def capa(t, sub='', white=False, lab=''):
     return R((f'<div class="lab">{lab}</div>' if lab else '') + f'<div class="A xl fit4">{hl(t)}</div>' + (f'<div class="p">{sub}</div>' if sub else ''), white)
-def item(lab, t, txt='', white=False, fonte=None):
-    return R(f'<div class="lab">{lab}</div><div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else ''), white, fonte=fonte)
+def item(lab, t, txt='', white=False, fonte=None, sig=None):
+    return R(f'<div class="lab">{lab}</div><div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else '') + SIG(sig), white, fonte=fonte)
 def num(n, t, txt='', white=False):
     return R(f'<div class="A" style="font-size:180px;line-height:.85;margin-bottom:24px"><span class="hl">{n:02d}</span></div><div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else ''), white)
-def fim(t, txt='', white=False, dm=True, fonte=None):
-    return R(f'<div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else '') + ('<div class="pill">Me chama na DM: ESCOLA</div>' if dm else ''), white, last=True, fonte=fonte)
+def fim(t, txt='', white=False, dm=True, fonte=None, sig=None):
+    return R(f'<div class="A l fit3">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else '') + SIG(sig) + ('<div class="pill">Me chama na DM: ESCOLA</div>' if dm else ''), white, last=True, fonte=fonte)
 def unico(t, txt='', white=False):
     return R(f'<div class="A xl fit4">{hl(t)}</div>' + (f'<div class="p">{txt}</div>' if txt else ''), white, last=True)
 
@@ -221,7 +226,7 @@ def p13():
 def pcade():
     w, f = True, 'Cade, nota da Superintendência-Geral de 02/12/2026'
     return [capa_foto('nt-cade-nubank.jpg', 'Notícia · 02/12/2026', 'Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.'),
-            item('O que aconteceu', 'A Superintendência do Cade **recomendou a condenação**', 'De Banco do Brasil, Bradesco, Santander e Caixa.', w, f),
+            item('O que aconteceu', 'A Superintendência do Cade **recomendou a condenação**', 'De Banco do Brasil, Bradesco, Santander e Caixa.', w, f, sig=[('Cade', 'órgão do governo que defende a concorrência entre as empresas'), ('Superintendência-Geral', 'área do Cade que investiga e recomenda. Quem decide é o Tribunal')]),
             item('O motivo', 'Débito automático **da fatura**', 'Eles teriam dificultado o acesso do Nubank ao débito automático para pagar a fatura do cartão. Foram 7 condutas entre 2015 e 2017.', w, f),
             item('Atenção', 'Ainda **não é** condenação definitiva', 'O caso vai para o Tribunal do Cade, que decide. Ainda não há data nem multa definida.', w, f),
             fim('Entender o caso é **entender o mercado**', 'Concorrência afeta o cliente, e o cliente bem informado cobra mais de quem atende.', w, fonte=f)]
@@ -230,13 +235,13 @@ def pcade():
 def pretro():
     w, f = True, 'Balanços do 3º trimestre de 2026 de Itaú, Bradesco, Santander e Banco do Brasil'
     return [capa_foto('nt-retro.jpg', 'Retrospectiva 2026', 'Quem lucrou mais em 2026? **Itaú**', 'R$ 12,6 bilhões no 3º trimestre. E os outros? Arrasta.'),
-            item('Itaú', '**R$ 12,6 bi** · alta de 6,7%', 'ROE de 23,6% e inadimplência de 2,0%.', w, f),
+            item('Itaú', '**R$ 12,6 bi** · alta de 6,7%', 'ROE de 23,6% e inadimplência de 2,0%.', w, f, sig=[('ROE', 'quanto o banco lucrou em relação ao próprio patrimônio'), ('Inadimplência', 'parte do crédito com parcelas atrasadas há mais de 90 dias')]),
             item('Bradesco', '**R$ 7,1 bi** · alta de 14,6%', 'ROE de 16,1% e inadimplência de 4,6%.', w, f),
             item('Santander', '**R$ 2,9 bi** · queda de 28%', 'ROE de 11,9% e inadimplência de 3,4%.', w, f),
             item('Banco do Brasil', '**R$ 1,3 bi** · queda de 66,5%', 'ROE de 2,8% e inadimplência de 6,08%, a maior dos quatro.', w, f),
-            fim('Lucro alto não é só número', 'É meta, PLR e pressão na agência. Salva este post.', w, fonte=f)]
+            fim('Lucro alto não é só número', 'É meta, PLR e pressão na agência. Salva este post.', w, fonte=f, sig=[('PLR', 'participação nos lucros e resultados, o bônus pago a quem trabalha no banco')])]
 
-def capa_cheia(foto, lab, t, sub, pos='center'):
+def capa_cheia(foto, lab, t, sub, pos='center', sig=None):
     b = base64.b64encode((FOTOS / foto).read_bytes()).decode()
     css = f'''.full{{position:absolute;inset:0}}.full img{{width:100%;height:100%;object-fit:cover;object-position:{pos};display:block}}
 .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,21,15,.55) 0%,rgba(3,21,15,0) 22%,rgba(3,21,15,0) 42%,rgba(3,21,15,.88) 70%,#03150F 100%)}}
@@ -245,17 +250,17 @@ def capa_cheia(foto, lab, t, sub, pos='center'):
     fit = ('<script>document.fonts.ready.then(function(){var e=document.querySelector(".fit3");if(!e)return;'
            'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*3+4&&f>40){f-=2;e.style.fontSize=f+"px";}});</script>')
     h = page('profundo', f'<div class="full"><img src="data:image/jpeg;base64,{b}"></div><div class="shade"></div><div class="hd2">Ensina Banco · @ensinabanco</div>'
-             f'<div class="FC"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div></div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
+             f'<div class="FC"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div>{SIG(sig)}</div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
              top=False, extra_css=RCSS + FCSS + css)
     return h.replace('<body>', '<body class="rb">', 1)
 
 @post('00-12-12-itau-eua')
 def pitau():
     w, f = True, 'Itaú Unibanco e FDIC; Money Times, Forbes Brasil e Seu Dinheiro (10/12/2026)'
-    return [capa_cheia('nt-retro.jpg', 'Notícia · 10/12/2026', 'Só falta um sim para o Itaú ter **banco nos Estados Unidos**', 'O FDIC aprovou. Agora é a vez do Fed. Arrasta.', pos='96% center'),
-            item('O que aconteceu', 'O FDIC **aprovou** o Itaú Bank', 'O FDIC é o fundo que garante os depósitos nos Estados Unidos, parecido com o nosso FGC. O aval saiu em 10/12/2026.', w, f),
-            item('O caminho até aqui', 'OCC em agosto, **FDIC agora**', 'Em agosto, o OCC deu o aval preliminar para um banco com licença nacional. Agora veio o segundo sinal verde.', w, f),
-            item('O que falta', 'O aval do **Federal Reserve**', 'O banco central americano. Depois disso, a previsão é começar a operar em 2027.', w, f),
+    return [capa_cheia('nt-retro.jpg', 'Notícia · 10/12/2026', 'Só falta um sim para o Itaú ter **banco nos Estados Unidos**', 'O fundo garantidor americano já aprovou. Agora falta o banco central dos EUA. Arrasta.', pos='96% center'),
+            item('O que aconteceu', 'O FDIC **aprovou** o Itaú Bank', 'O aval saiu em 10/12/2026.', w, f, sig=[('FDIC', 'fundo que garante os depósitos nos Estados Unidos, parecido com o FGC no Brasil')]),
+            item('O caminho até aqui', 'OCC em agosto, **FDIC agora**', 'Em agosto, o OCC deu o aval preliminar para um banco com licença nacional. Agora veio o segundo sinal verde.', w, f, sig=[('OCC', 'órgão do governo americano que dá a licença para um banco funcionar')]),
+            item('O que falta', 'O aval do **Federal Reserve**', 'Depois disso, a previsão é começar a operar em 2027.', w, f, sig=[('Federal Reserve (Fed)', 'o banco central dos Estados Unidos')]),
             item('Para quem', 'Brasileiros que **moram nos EUA**', 'Conta-corrente, cartões e transferências, com sede em Miami e sem comprar um banco local.', w, f),
             fim('Banco brasileiro **indo atrás do cliente**', 'Onde o cliente estiver, o banco quer estar. Entender esse movimento também faz parte da sua carreira.', w, fonte=f)]
 
