@@ -91,16 +91,31 @@ def p1():
             R('<div class="lab">Resumo</div><div class="A xl">Venda não é falar mais. É <span class="hl">perguntar melhor.</span></div>'),
             R('<div class="A l">Quer o <span class="hl">roteiro completo?</span></div><div class="p">Abordagem, perguntas e fechamento, do jeito que funciona na agência e na cooperativa.</div><div class="pill">Me chama na DM: ESCOLA</div>', last=True)]
 
-@post('n2-selic')
+@post('03-18-12-selic')
 def pselic():
     f = 'Banco Central do Brasil, comunicado do Copom de 09/12/2026'
-    return [R('<div class="lab">Notícia · 09/12/2026</div><div class="A l">Selic parada em</div><div class="A" style="font-size:250px;line-height:.9" ><span class="hl">13,75%</span></div><div class="p">Última reunião de 2026. O que muda para o cliente? Arrasta e entenda.</div>', white=True),
+    return [capa_foto('nt-selic.jpg', 'Notícia · 09/12/2026', 'Selic parada em **13,75%**', 'Última reunião de 2026. O que muda para o cliente? Arrasta e entenda.'),
             R('<div class="lab">O que aconteceu</div><div class="A m">O Copom <span class="hl">manteve</span> a Selic em 13,75% ao ano</div><div class="p">Decisão <b>unânime</b>. É a <b>segunda manutenção seguida</b> e a última reunião do ano.</div>', white=True, fonte=f),
             R('<div class="lab">O que é a Selic</div><div class="A m">A taxa básica de <span class="hl">juros</span> do Brasil</div><div class="p">Ela influencia o <b>custo do crédito</b> e quanto o dinheiro <b>rende</b> aplicado.</div>', white=True, fonte=f),
             R('<div class="lab">E para o cliente?</div><div class="A m">Juros altos, <span class="hl">parcela mais pesada</span></div><div class="p">O cliente chega reclamando da parcela, e você precisa saber <b>explicar o porquê</b>.</div>', white=True, fonte=f),
             R('<div class="lab">E agora?</div><div class="A m">Próxima reunião: <span class="hl">26 e 27 de janeiro</span></div><div class="p">O Copom não sinalizou quando os cortes voltam. <b>Salva este post</b> para explicar ao próximo cliente.</div>', white=True, last=True, fonte=f)]
 
 # ---------------- helpers do estilo robusto
+FOTOS = Path(__file__).resolve().parents[2] / 'novo-calendario/fotos'
+FCSS = '''.ft{position:absolute;left:0;right:0;top:0;height:640px;overflow:hidden}.ft img{width:100%;height:100%;object-fit:cover;display:block}
+.ft::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:#35E08F}
+.FB{position:absolute;left:84px;right:84px;top:690px;bottom:150px;display:flex;flex-direction:column;justify-content:center}
+.FB .pill{margin-top:0;margin-bottom:22px;font-size:24px;padding:10px 24px}
+.FB .p{margin-top:22px;font-size:34px}
+.hd2{position:absolute;left:0;right:0;top:26px;text-align:center;font-family:Poppins;font-weight:600;font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);z-index:2}'''
+def capa_foto(foto, lab, t, sub):
+    b = base64.b64encode((FOTOS / foto).read_bytes()).decode()
+    fit = ('<script>document.fonts.ready.then(function(){var e=document.querySelector(".fit3");if(!e)return;'
+           'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*3+4&&f>40){f-=2;e.style.fontSize=f+"px";}});</script>')
+    h = page('offwhite', f'<div class="hd2">Ensina Banco · @ensinabanco</div><div class="ft"><img src="data:image/jpeg;base64,{b}"></div>'
+             f'<div class="FB"><div class="pill">{lab}</div><div class="A l fit3">{hl(t)}</div><div class="p">{sub}</div></div><div class="foot">ARRASTA PRO LADO ›››</div>{fit}',
+             top=False, extra_css=RCSS + FCSS)
+    return h.replace('<body>', '<body class="rbw">', 1)
 def capa(t, sub='', white=False, lab=''):
     return R((f'<div class="lab">{lab}</div>' if lab else '') + f'<div class="A xl fit4">{hl(t)}</div>' + (f'<div class="p">{sub}</div>' if sub else ''), white)
 def item(lab, t, txt='', white=False, fonte=None):
@@ -120,15 +135,6 @@ def p2():
             num(2, 'Todo mundo quer resolver **antes do Natal**', 'no dia 23.', w),
             num(3, 'A meta do ano vira assunto **até no café**', '', w),
             fim('Marca o colega que **vive isso com você**', 'E segue a @ensinabanco para não perder o próximo.', w, dm=False)]
-
-@post('03-18-12-cargos')
-def p3():
-    return [capa('Quanto ganha **cada cargo** no banco?', 'Do caixa à superintendência: o que muda no salário e no caminho.', lab='Carreira'),
-            item('Degrau 1', 'Caixa e **atendimento**', 'A porta de entrada, e o lugar onde você aprende como a agência funciona de verdade.'),
-            item('Degrau 2', 'Assistente e **gerente de relacionamento**', 'Aqui a venda começa a pesar, e a remuneração variável também.'),
-            item('Degrau 3', 'Gerente **de agência**', 'Mais responsabilidade, mais meta, mais remuneração e mais cobrança.'),
-            item('Degrau 4', 'Regional e **superintendência**', 'O cargo que poucos miram: exige visão de negócio, não só de venda.'),
-            fim('Em qual degrau você está **hoje?**', 'E para qual você quer ir em 2027? Comenta aqui. Quer o caminho? Me chama na DM.')]
 
 @post('04-21-12-tipos-de-cliente')
 def p4():
@@ -150,7 +156,7 @@ def p5():
 
 @post('06-25-12-natal')
 def p6():
-    return [unico('Feliz Natal a quem atende em **banco e cooperativa**', 'Obrigado por cada atendimento em 2026. 🎄💚')]
+    return [unico('Feliz Natal a quem faz o **mercado financeiro** acontecer', 'Obrigado por cada atendimento, cada meta e cada cliente bem cuidado em 2026. 🎄💚')]
 
 @post('07-28-12-plano-de-carreira')
 def p7():
@@ -209,19 +215,19 @@ def p13():
            [num(k, f, t, w) for k, (f, t) in enumerate(fr, 1)] + \
            [fim('Qual dessas você **mais ouve?**', 'Comenta o número e marca o colega que ouve junto com você.', w, dm=False)]
 
-@post('n1-cade-nubank')
+@post('02b-17-12-cade-nubank')
 def pcade():
     w, f = True, 'Cade, nota da Superintendência-Geral de 02/12/2026'
-    return [capa('Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.', w, lab='Notícia · 02/12/2026'),
+    return [capa_foto('nt-cade-nubank.jpg', 'Notícia · 02/12/2026', 'Cade quer condenar 4 bancões por **travar o Nubank**', 'BB, Bradesco, Santander e Caixa na mira. Arrasta e entenda.'),
             item('O que aconteceu', 'A Superintendência do Cade **recomendou a condenação**', 'De Banco do Brasil, Bradesco, Santander e Caixa.', w, f),
             item('O motivo', 'Débito automático **da fatura**', 'Eles teriam dificultado o acesso do Nubank ao débito automático para pagar a fatura do cartão. Foram 7 condutas entre 2015 e 2017.', w, f),
             item('Atenção', 'Ainda **não é** condenação definitiva', 'O caso vai para o Tribunal do Cade, que decide. Ainda não há data nem multa definida.', w, f),
             fim('Entender o caso é **entender o mercado**', 'Concorrência afeta o cliente, e o cliente bem informado cobra mais de quem atende.', w, fonte=f)]
 
-@post('n3-quem-lucrou')
+@post('08b-31-12-quem-lucrou')
 def pretro():
     w, f = True, 'Balanços do 3º trimestre de 2026 de Itaú, Bradesco, Santander e Banco do Brasil'
-    return [capa('Quem lucrou mais em 2026? **Itaú**', 'R$ 12,6 bilhões no 3º trimestre. E os outros? Arrasta.', w, lab='Retrospectiva'),
+    return [capa_foto('nt-retro.jpg', 'Retrospectiva 2026', 'Quem lucrou mais em 2026? **Itaú**', 'R$ 12,6 bilhões no 3º trimestre. E os outros? Arrasta.'),
             item('Itaú', '**R$ 12,6 bi** · alta de 6,7%', 'ROE de 23,6% e inadimplência de 2,0%.', w, f),
             item('Bradesco', '**R$ 7,1 bi** · alta de 14,6%', 'ROE de 16,1% e inadimplência de 4,6%.', w, f),
             item('Santander', '**R$ 2,9 bi** · queda de 28%', 'ROE de 11,9% e inadimplência de 3,4%.', w, f),
