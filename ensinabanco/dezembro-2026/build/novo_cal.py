@@ -282,11 +282,14 @@ def capa_preta(foto, lab, t_html, sub, pos='center'):
              top=False, extra_css=RCSS + FCSS + css)
     return h.replace('<body>', '<body class="rb">', 1)
 
+def img_cheia(nome):
+    b = base64.b64encode((FOTOS / nome).read_bytes()).decode()
+    return page('offwhite', f'<img src="data:image/png;base64,{b}" style="position:absolute;inset:0;width:1080px;height:1350px;display:block">', top=False)
+
 @post('00b-15-12-nubank-ias')
 def pnuia():
     w, f = True, 'Nubank, página oficial do Nubank para IAs e Comunidade Nubank (14/12/2026)'
-    return [capa_preta('nt-cade-nubank.jpg', 'Notícia · 14/12/2026', 'O <span class="big">NUBANK</span><br>liberou o ChatGPT na <span class="hl">conta do cliente</span>',
-                       'E o Claude também. Arrasta e entenda o que muda no atendimento.', pos='center 66%'),
+    return [img_cheia('nubank-ias-capa.png'),
             item('O que aconteceu', 'O **Nubank para IAs**', 'Lançado em 14/12: o cliente conecta assistentes de IA, como ChatGPT e Claude, direto na conta.', w, f,
                  sig=[('MCP', 'padrão aberto que deixa a IA conversar com outros sistemas, como a conta do banco')]),
             item('O que a IA faz', 'Lê a conta e **resume tudo**', 'Consulta saldo, movimentações, faturas e limites, só o que o cliente liberar. Resume gastos por categoria, compara faturas e confirma se um Pix caiu.', w, f),
