@@ -314,7 +314,7 @@ def img_topo_eb(nome, lab, t_html, sub):
 @post('00b-15-12-nubank-ias')
 def pnuia():
     w, f = True, 'Nubank, página oficial do Nubank para IAs e Comunidade Nubank (14/12/2026)'
-    return [img_topo_eb('nubank-ias-capa.png', 'Notícia · 14/12/2026', 'O <span class="hl">Nubank</span> abriu a conta para o <span class="hl">ChatGPT</span> e outras IAs', 'Primeiro para parte dos clientes Croma e Ultravioleta.'),
+    return [capa_cheia('nubank-celular.jpg', 'Notícia · 14/12/2026', 'O **Nubank** abriu a conta para o **ChatGPT** e outras IAs', 'Chega primeiro para parte dos clientes Croma e Ultravioleta. Arrasta.', shift=0, tsize=96),
             item('O que aconteceu', 'O **Nubank para IAs**', 'Lançado em 14/12: o cliente conecta assistentes de IA, como ChatGPT e Claude, direto na conta.', w, f,
                  sig=[('MCP', 'padrão aberto que deixa a IA conversar com outros sistemas, como a conta do banco')]),
             item('O que a IA faz', 'Lê a conta e **resume tudo**', 'Consulta saldo, movimentações, faturas e limites, só o que o cliente liberar. Resume gastos por categoria, compara faturas e confirma se um Pix caiu.', w, f),
