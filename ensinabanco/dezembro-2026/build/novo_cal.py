@@ -269,6 +269,33 @@ def pitau():
             item('Para quem', 'Brasileiros que **moram nos EUA**', 'Conta-corrente, cartões e transferências, com sede em Miami e sem comprar um banco local.', w, f),
             fim('Banco brasileiro **indo atrás do cliente**', 'Onde o cliente estiver, o banco quer estar. Entender esse movimento também faz parte da sua carreira.', w, fonte=f)]
 
+def capa_preta(foto, lab, t_html, sub, pos='center'):
+    b = base64.b64encode((FOTOS / foto).read_bytes()).decode()
+    css = f'''body.rb{{background:#000!important}}.ft{{height:560px}}.ft img{{object-position:{pos}}}
+.FB{{top:600px;bottom:150px}}.FB .p{{color:#CDE8DC;font-size:32px}}
+.FB .A{{font-size:84px;line-height:1.02}}
+.big{{font-size:178px;line-height:.9;color:#35E08F;display:inline-block;vertical-align:baseline}}'''
+    fit = ('<script>document.fonts.ready.then(function(){var e=document.querySelector(".fit3");if(!e)return;'
+           'var f=parseFloat(getComputedStyle(e).fontSize);while(e.getBoundingClientRect().height>f*0.98*4.2+4&&f>40){f-=2;e.style.fontSize=f+"px";}});</script>')
+    h = page('profundo', f'<div class="hd2">Ensina Banco · @ensinabanco</div><div class="ft"><img src="data:image/jpeg;base64,{b}"></div>'
+             f'<div class="FB"><div class="pill">{lab}</div><div class="A l">{t_html}</div><div class="p">{sub}</div></div><div class="foot">ARRASTA PRO LADO ›››</div>',
+             top=False, extra_css=RCSS + FCSS + css)
+    return h.replace('<body>', '<body class="rb">', 1)
+
+@post('00b-15-12-nubank-ias')
+def pnuia():
+    w, f = True, 'Nubank, página oficial do Nubank para IAs e Comunidade Nubank (14/12/2026)'
+    return [capa_preta('nt-cade-nubank.jpg', 'Notícia · 14/12/2026', 'O <span class="big">NUBANK</span><br>liberou o ChatGPT na <span class="hl">conta do cliente</span>',
+                       'E o Claude também. Arrasta e entenda o que muda no atendimento.', pos='center 66%'),
+            item('O que aconteceu', 'O **Nubank para IAs**', 'Lançado em 14/12: o cliente conecta assistentes de IA, como ChatGPT e Claude, direto na conta.', w, f,
+                 sig=[('MCP', 'padrão aberto que deixa a IA conversar com outros sistemas, como a conta do banco')]),
+            item('O que a IA faz', 'Lê a conta e **resume tudo**', 'Consulta saldo, movimentações, faturas e limites, só o que o cliente liberar. Resume gastos por categoria, compara faturas e confirma se um Pix caiu.', w, f),
+            item('E o pagamento?', 'A IA prepara, **o cliente aprova**', 'Ela pode preparar o Pix de uma compra em loja online compatível. Quem aprova é o cliente, com senha no app. A IA nunca paga sozinha.', w, f),
+            item('Quem pode usar', 'Liberação **aos poucos**', 'Começa por parte dos clientes Croma e Ultravioleta. Os demais entram em lista de espera. A conexão é gratuita.', w, f,
+                 sig=[('Croma e Ultravioleta', 'segmentos de clientes de maior renda do Nubank')]),
+            item('E para quem atende?', 'Tarefa a máquina faz. **Conselho é com gente.**', 'O atendimento está indo para a conversa com a IA. Quem aconselha, interpreta e gera confiança ganha espaço.', w, f),
+            fim('Você conectaria uma IA **na sua conta?**', 'Comenta aqui. Quer se preparar para esse novo atendimento?', w, fonte=f)]
+
 if __name__ == '__main__':
     want = sys.argv[1:] or list(POSTS)
     allp = []
