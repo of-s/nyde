@@ -286,10 +286,35 @@ def img_cheia(nome):
     b = base64.b64encode((FOTOS / nome).read_bytes()).decode()
     return page('offwhite', f'<img src="data:image/png;base64,{b}" style="position:absolute;inset:0;width:1080px;height:1350px;display:block">', top=False)
 
+def img_topo_eb(nome, lab, t_html, sub):
+    b = base64.b64encode((FOTOS / nome).read_bytes()).decode()
+    css = '''body.rb{background:#03150F!important}
+.bg{position:absolute;left:0;top:0;width:1080px;height:1350px;object-fit:cover}
+.pn{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(180deg,rgba(3,21,15,0) 0%,rgba(3,21,15,.92) 9%,#03150F 17%,#041C14 100%)}
+.pn::before{content:"";position:absolute;left:84px;right:84px;top:118px;height:3px;background:linear-gradient(90deg,#2FC6D6,#35E08F);border-radius:3px}
+.TX{position:absolute;left:84px;right:84px;top:858px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.TX .pill{margin:0;font-size:22px;padding:9px 22px}
+.TX .A{font-size:70px;line-height:1.0;color:#fff}
+.TX .p{margin:0;font-size:27px;color:#CDE8DC}
+.ft2{position:absolute;left:84px;right:84px;bottom:56px;display:flex;align-items:center;justify-content:space-between}
+.eb{display:flex;align-items:center;gap:14px}
+.eb .lg{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#2FC6D6,#35E08F)}
+.eb .lg div{width:100%;height:100%;border-radius:50%;background:#0B0C0F;display:flex;align-items:center;justify-content:center}
+.eb .lg img{width:70%}
+.eb .nm{font-family:Poppins;font-weight:700;font-size:24px;color:#fff;display:flex;align-items:center;gap:6px}.eb .nm svg{width:22px;height:22px}
+.eb .hd{font-family:Poppins;font-weight:500;font-size:18px;color:#9FB3AA}
+.sw2{font-family:Poppins;font-weight:700;font-size:20px;letter-spacing:.2em;color:#35E08F}'''
+    from render import LOGO, VERIFIED
+    h = page('profundo', f'<img class="bg" src="data:image/png;base64,{b}"><div class="pn"></div>'
+             f'<div class="TX"><div class="pill">{lab}</div><div class="A">{t_html}</div><div class="p">{sub}</div></div>'
+             f'<div class="ft2"><div class="eb"><div class="lg"><div><img src="data:image/png;base64,{LOGO}"></div></div><div><div class="nm">Ensina Banco{VERIFIED}</div><div class="hd">@ensinabanco</div></div></div><div class="sw2">ARRASTA PRO LADO ›››</div></div>',
+             top=False, extra_css=RCSS + css)
+    return h.replace('<body>', '<body class="rb">', 1)
+
 @post('00b-15-12-nubank-ias')
 def pnuia():
     w, f = True, 'Nubank, página oficial do Nubank para IAs e Comunidade Nubank (14/12/2026)'
-    return [img_cheia('nubank-ias-capa.png'),
+    return [img_topo_eb('nubank-ias-capa.png', 'Notícia · 14/12/2026', 'O <span class="hl">Nubank</span> abriu a conta para o <span class="hl">ChatGPT</span> e outras IAs', 'Primeiro para parte dos clientes Croma e Ultravioleta.'),
             item('O que aconteceu', 'O **Nubank para IAs**', 'Lançado em 14/12: o cliente conecta assistentes de IA, como ChatGPT e Claude, direto na conta.', w, f,
                  sig=[('MCP', 'padrão aberto que deixa a IA conversar com outros sistemas, como a conta do banco')]),
             item('O que a IA faz', 'Lê a conta e **resume tudo**', 'Consulta saldo, movimentações, faturas e limites, só o que o cliente liberar. Resume gastos por categoria, compara faturas e confirma se um Pix caiu.', w, f),
