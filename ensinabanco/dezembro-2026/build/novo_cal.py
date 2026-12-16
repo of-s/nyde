@@ -327,7 +327,7 @@ def pnuia():
 @post('03b-22-12-pix-fraude')
 def ppix():
     w, f = True, 'Banco Central, Resolução BCB nº 587 (18/09/2026)'
-    return [img_cheia('pix-fraude-capa.png'),
+    return [capa_cheia('pix-fraude-celular.jpg', 'Notícia · Pix', 'Banco terá que avisar quem for marcado por **suspeita de fraude no Pix**', 'A regra vale a partir de 1º de fevereiro de 2027. Arrasta e entenda.', shift=0, tsize=92),
             item('O que é a marcação', 'O banco pode marcar o cliente por **suspeita de fraude**', 'Desde setembro de 2026, a instituição pode marcar o CPF, o CNPJ ou a chave Pix do cliente com "fundada suspeita de fraude" no DICT. A marca dura 5 anos.', w, f,
                  sig=[('DICT', 'base do Banco Central onde ficam registradas as chaves Pix')]),
             item('O que acontece com quem é marcado', 'Pix **recusado** e chave nova **negada**', 'Com a marca ativa, os Pix ligados a esse cliente são recusados e o pedido de chave Pix nova é negado.', w, f),
