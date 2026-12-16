@@ -324,6 +324,18 @@ def pnuia():
             item('E para quem atende?', 'Tarefa a máquina faz. **Conselho é com gente.**', 'O atendimento está indo para a conversa com a IA. Quem aconselha, interpreta e gera confiança ganha espaço.', w, f),
             fim('Você conectaria uma IA **na sua conta?**', 'Comenta aqui. Quer se preparar para esse novo atendimento?', w, fonte=f)]
 
+@post('03b-22-12-pix-fraude')
+def ppix():
+    w, f = True, 'Banco Central, Resolução BCB nº 587 (18/09/2026)'
+    return [img_cheia('pix-fraude-capa.png'),
+            item('O que é a marcação', 'O banco pode marcar o cliente por **suspeita de fraude**', 'Desde setembro de 2026, a instituição pode marcar o CPF, o CNPJ ou a chave Pix do cliente com "fundada suspeita de fraude" no DICT. A marca dura 5 anos.', w, f,
+                 sig=[('DICT', 'base do Banco Central onde ficam registradas as chaves Pix')]),
+            item('O que acontece com quem é marcado', 'Pix **recusado** e chave nova **negada**', 'Com a marca ativa, os Pix ligados a esse cliente são recusados e o pedido de chave Pix nova é negado.', w, f),
+            item('A novidade', 'O cliente vai ter que **ser avisado**', 'A partir de 1º de fevereiro de 2027, quem marcar terá que comunicar o cliente: data da marcação, possibilidade de revisão e o canal para pedir. Hoje, muita gente só descobre quando o Pix é recusado.', w, f),
+            item('O direito de revisão já vale', 'O cliente pode **pedir para retirar**', 'A instituição tem até 7 dias para decidir. Se a suspeita não se sustentar, a marca deve ser retirada. Quem marca é a instituição, não o Banco Central.', w, f),
+            item('O que muda para o bancário', 'Quem domina a regra **sai na frente**', 'Esse pedido de revisão vai chegar no atendimento. Explicar a regra, acolher o cliente e conduzir o processo evita reclamação e processo.', w, f),
+            fim('Já atendeu um cliente com **Pix bloqueado** sem saber o motivo?', 'Comenta aqui. Quer atender com segurança e conhecimento?', w, fonte=f)]
+
 if __name__ == '__main__':
     want = sys.argv[1:] or list(POSTS)
     allp = []
