@@ -336,6 +336,16 @@ def ppix():
             item('O que muda para o bancário', 'Quem domina a regra **sai na frente**', 'Esse pedido de revisão vai chegar no atendimento. Explicar a regra, acolher o cliente e conduzir o processo evita reclamação e processo.', w, f),
             fim('Já atendeu um cliente com **Pix bloqueado** sem saber o motivo?', 'Comenta aqui. Quer atender com segurança e conhecimento?', w, fonte=f)]
 
+@post('07b-29-12-previdencia-tabela')
+def pprev():
+    f = 'Lei nº 14.803/2024 (Planalto)'
+    return [capa('Você não precisa escolher a **tabela da previdência** na hora de contratar', 'Progressiva ou regressiva? A decisão pode esperar.', lab='Previdência'),
+            item('Antes era assim', 'A escolha vinha **na adesão**', 'Logo no início do plano, o cliente já tinha que escolher entre tabela progressiva e regressiva. Muita gente escolhia sem saber como ia usar o dinheiro no futuro.', fonte=f),
+            item('Agora mudou', 'Dá para decidir **lá na frente**', 'Pela Lei 14.803/2024, a escolha pode ser feita no primeiro resgate ou quando começar a receber o benefício. Ou seja: com a vida real na frente, não no chute.', fonte=f),
+            item('Mas atenção à pegadinha', 'Adiar não é **trocar quando quiser**', 'Depois que escolhe, no primeiro resgate ou no início do benefício, a decisão é definitiva.', fonte=f),
+            item('Na prática, com o seu cliente', 'Não force a escolha **logo de cara**', 'Explique as duas tabelas, registre que a decisão ficou para depois e retome o tema antes do primeiro resgate.', fonte=f),
+            fim('Salva esse post para **revisar antes de atender**', 'Quer aprender a explicar previdência sem economês?', fonte=f)]
+
 if __name__ == '__main__':
     want = sys.argv[1:] or list(POSTS)
     allp = []
