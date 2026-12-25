@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Estudo de Zacarias</title>
-<meta name="claude:search" content="App de estudo bíblico em português para acompanhar as 13 lições de Zacarias da Escola Dominical, 1º trimestre de 2027. A pessoa lê a passagem, marca versículos, segue a leitura diária, estuda os tópicos, revisa, responde perguntas, faz quiz e guarda anotações. Visual branco com verde oliva, um castiçal de ouro e duas oliveiras. Também chamado de app da EBD, devocional ou caderno bíblico.">
+<meta name="claude:search" content="App de estudo bíblico em português para acompanhar as 13 lições de Zacarias da Escola Dominical, 1º trimestre de 2027. A pessoa lê a passagem, marca versículos, avança pelas etapas ler, estudar, semana, refletir e revisar, responde perguntas, faz quiz e guarda anotações. Visual branco com verde oliva, um castiçal de ouro e duas oliveiras. Também chamado de app da EBD, devocional ou caderno bíblico.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -37,16 +37,27 @@ section>h2{margin-bottom:16px}
 .num{font:400 32px/1 Marcellus,Georgia,serif;color:var(--red);text-align:center}
 .st{font-size:15px;color:var(--soft);text-align:right}
 .st.ok{color:var(--act);font-weight:600}
-.prog{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin:14px 0 8px}
-.prog a{height:30px;background:var(--field);border-bottom:3px solid var(--line)}
-.prog a.ok{background:var(--act);border-color:var(--act)}
+.prog{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin-top:16px}
+.prog a{height:48px;display:grid;place-items:center;background:var(--field);text-decoration:none;border-radius:3px;font-weight:600}
+.prog a.now{outline:2px solid var(--red);outline-offset:-2px}
+.prog a.ok{background:var(--act);color:var(--onact)}
+.hj{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start;background:var(--field);border-radius:3px;padding:18px 18px 18px 10px}
+.hj .ck{width:44px;height:44px;display:grid;place-items:center;padding:0}.hj .vs{margin-top:8px}
 .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .tl li{border-top:3px solid var(--act);padding-top:10px}.tl b{display:block;font:400 25px/1.2 Marcellus,Georgia,serif}
 .tl .now{border-color:var(--red)}
-.top{background:var(--olive);color:#fff}.top .w{padding-block:22px 30px;display:grid;gap:12px}.top p{color:#e3e8cf}
+.top{background:var(--olive);color:#fff}.top .w{padding-block:16px 22px;display:grid;gap:8px}.top.li h1{font-size:clamp(25px,4.6vw,40px)}.top p{color:#e3e8cf}
 .top a.back{color:#fff;font-size:16px;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
-.idx{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
-.idx button{flex:none;padding:10px 0;color:var(--soft)}
+.idx{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:max(6px,4vw)}
+.idx a{display:grid;justify-items:center;align-content:center;gap:5px;min-height:58px;text-decoration:none;color:var(--soft);font-size:16px}
+.idx a::before{content:"";width:calc(100% - 8px);height:5px;border-radius:3px;background:var(--line)}
+.idx a.ok::before{background:var(--act)}
+.idx a[aria-current]{color:var(--ink);font-weight:600}.idx a[aria-current]::before{background:var(--red)}
+.fim{display:grid;gap:12px;justify-items:start}.fim .btn{min-width:min(320px,100%)}
+.lab{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.sal{color:var(--act);font-size:15px;flex:none}
+.agora{color:var(--red);font-weight:600}
+.sobre summary{cursor:pointer;min-height:48px;font-weight:600;padding-block:10px}.sobre p+p{margin-top:12px}
 .vs{font:400 calc(19px*var(--fz,1))/1.65 "Source Serif 4",Georgia,serif;max-width:64ch}
 .vs>h3{margin:18px 0 6px}
 .v{display:block;width:100%;text-align:left;padding:5px 6px;margin-left:-6px;min-height:0;font:inherit;line-height:inherit;border-radius:3px}
@@ -71,7 +82,7 @@ textarea{min-height:92px;resize:vertical;field-sizing:content}
 .dia .vs{padding-bottom:16px}
 .qz{max-width:76ch;margin-bottom:26px}.qz button{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin-top:8px}
 .qz .ok{border:2px solid var(--act);background:var(--field);font-weight:600}.qz .no{border:2px solid var(--red);text-decoration:line-through}
-.pts p+p{margin-top:10px}ul{margin:0;padding-left:20px}
+section.pts{max-width:none}.pts p+p{margin-top:10px}ul{margin:0;padding-left:20px}
 dl{margin:24px 0 0;display:grid;gap:12px}dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding-top:12px}dt{font-weight:600}dd{margin:0;max-width:60ch}
 .dia summary .s{flex:1 1 260px}
 .rv{border-top:1px solid var(--line);max-width:76ch}.rv summary{cursor:pointer;min-height:52px;padding:13px 0;font-weight:600}.rv p{padding:0 0 16px 18px}
@@ -81,10 +92,11 @@ dl{margin:24px 0 0;display:grid;gap:12px}dl div{display:grid;grid-template-colum
 .nt{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:8px}.nt p{white-space:pre-wrap;overflow-wrap:anywhere}
 nav.bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav.bar a{display:grid;justify-items:center;gap:2px;padding:9px 2px 8px;text-decoration:none;color:var(--soft);font-size:14px;line-height:1.2}
+@media(min-width:1000px){body{padding:0 0 0 104px}nav.bar{inset:0 auto 0 0;width:104px;grid-template-columns:minmax(0,1fr);align-content:center;gap:10px;border-top:0;border-right:1px solid var(--line)}nav.bar a{padding:12px 4px}nav.bar a[aria-current]{box-shadow:inset 4px 0 var(--act)!important}}
 nav.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 nav.bar a[aria-current]{color:var(--act);font-weight:600;box-shadow:inset 0 3px var(--act)}
 #sv{font-size:15px;color:var(--soft);padding-block:20px}
-@media(max-width:760px){dl div{grid-template-columns:minmax(0,1fr)}.dia summary{padding-block:12px;gap:4px 10px}.dia summary .s{flex-basis:100%}.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero svg{order:-1;max-height:250px;padding-top:14px}.hero .tx{padding-block:12px 28px}.two{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:0}.tl li{border-top:0;border-left:3px solid var(--act);padding:0 0 18px 14px}.list a{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}.list .st{grid-column:2;text-align:left}}
+@media(max-width:760px){dl div{grid-template-columns:minmax(0,1fr)}.dia summary{padding-block:12px;gap:4px 10px}.dia summary .s{flex-basis:100%}.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero svg{order:-1;max-height:200px;padding-top:10px}.prog{grid-template-columns:repeat(7,minmax(0,1fr))}.idx a{font-size:15px}.fim .btn{width:100%}section{padding-block:26px}.hero .tx{padding-block:12px 28px}.two{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:0}.tl li{border-top:0;border-left:3px solid var(--act);padding:0 0 18px 14px}.list a{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}.list .st{grid-column:2;text-align:left}}
 </style>
 </head>
 <body>
@@ -267,8 +279,13 @@ const zc=([c,n])=>n.map(v=>[v,Z[c-1][v-1]]);
 const marc=(c,vs)=>vs.map(([n,t])=>`<button class="v" data-hl="${c}_${n}" aria-pressed="false"><sup>${n}</sup>${t}</button>`).join('');
 const solto=vs=>vs.map(([n,t])=>`<span class="v"><sup>${n}</sup>${t}</span>`).join('');
 const letra=()=>`<div class="row" style="margin-bottom:12px"><button class="btn lin" data-fz="-1" aria-label="Diminuir letra">A−</button><button class="btn lin" data-fz="1" aria-label="Aumentar letra">A+</button><span class="s">Toque em um versículo para destacar.</span></div>`;
-const campo=(d,k,l,ph='')=>`<div><label for="${d}-${k}">${l}</label><textarea id="${d}-${k}" data-d="${d}" data-k="${k}" placeholder="${ph}"></textarea></div>`;
-const linha=l=>`<li><a href="#licao-${l.n}"><span class="num">${l.n}</span><span><h3>${l.t}</h3><span class="s">${data(l.dt)} · ${l.pn}</span></span><span class="st" data-st="${l.n}"></span></a></li>`;
+const campo=(d,k,l,ph='')=>`<div><div class="lab"><label for="${d}-${k}">${l}</label><span class="sal" role="status"></span></div><textarea id="${d}-${k}" data-d="${d}" data-k="${k}" placeholder="${ph}"></textarea></div>`;
+const ET=[['ler','Ler'],['estudar','Estudar'],['semana','Semana'],['refletir','Refletir'],['revisar','Revisar']];
+const vistas=n=>ET.filter((_,i)=>get('l'+n,'s'+i)).length;
+const segue=n=>{const i=ET.findIndex((_,i)=>!get('l'+n,'s'+i));return i<0?0:i};
+const ini=l=>{const[y,m,d]=l.dt.split('-');return i=>{const x=new Date(y,m-1,d-6+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}};
+const diaHoje=l=>DS.findIndex((_,i)=>ini(l)(i)===hoje());
+const linha=l=>`<li><a href="#licao-${l.n}"><span class="num">${l.n}</span><span><h3>${l.t}</h3><span class="s">${l===prox()?'<span class="agora">Próxima aula</span> · ':''}${data(l.dt)} · ${l.pn}</span></span><span class="st" data-st="${l.n}"></span></a></li>`;
 
 /* ---------- telas ---------- */
 const oliv=(x,f)=>`<g transform="translate(${x} 0) scale(${f} 1)"><path d="M0 330c6-40-8-62 4-96 6-20-6-34-2-60h16c-4 24 10 38 4 62-8 34 6 56 14 94z" fill="#6b5636"/><path d="M18 174c-2 26 8 38 3 62-8 34 7 56 15 94H20c-4-36-14-60-6-94 5-22-4-36-2-62z" fill="#4e3e26"/><path d="M-62 158c-14-34 10-58 34-56 2-34 38-52 62-30 26-14 54 8 48 36 28 10 24 50-4 54-16 24-46 22-60 6-22 20-66 16-80-10z" fill="#8fa054"/><path d="M-50 172c26 12 52 8 66-6 16 14 44 14 62-8 26-4 30-26 20-42 4 24-16 34-34 30-14 18-40 16-52 4-18 14-46 10-62 22z" fill="#6d7f3a"/>${[[-34,130],[-8,104],[24,92],[52,116],[8,140],[40,144],[-20,156],[74,138]].map(([a,b],i)=>`<ellipse cx="${a}" cy="${b}" rx="5" ry="7" fill="${i%2?'#2b331a':'#3d2838'}"/><path d="M${a+6} ${b-4}q12-10 20-4-8 9-20 4z" fill="#b9c77c"/>`).join('')}</g>`;
@@ -280,33 +297,35 @@ ${[-84,-56,-28,0,28,56,84].map(x=>`<path d="M${260+x-11} 136h22l-5 12h-12z" fill
 <circle cx="260" cy="262" r="10" fill="#e2b844"/><path d="M222 326l12-22h52l12 22z" fill="#e2b844"/><path d="M262 304h24l12 22h-36z" fill="#b98d25"/></svg>`;
 
 const V={
-inicio(){const l=prox(),z=Z[0][2];return`<header class="hero"><div class="w"><div class="tx"><h1>Estudo de Zacarias</h1><p>${l.dt===hoje()?'Aula de hoje':'Próxima aula, domingo, '+data(l.dt)}<br><strong style="color:#fff;font-size:21px;line-height:1.3">Lição ${l.n}: ${l.t}</strong></p><a class="btn" href="#licao-${l.n}">Estudar esta lição</a></div>${lamp()}</div></header>
-<div class="w"><section><h2>Seu trimestre</h2><p id="pg"></p><div class="prog">${L.map(l=>`<a href="#licao-${l.n}" data-pg="${l.n}" aria-label="Lição ${l.n}"></a>`).join('')}</div></section>
-<section><blockquote>${z}</blockquote><p class="s">Zacarias 1.3 · o versículo que resume o livro</p></section>
+inicio(){const l=prox(),n=l.n,k=diaHoje(l),e=segue(n),v=vistas(n),ok=get('l'+n,'ok');
+const hj=k>=0?`<div class="hj"><button class="ck" data-tg="l${n}|r${k}" aria-label="Marcar leitura de hoje como lida" aria-pressed="false"><i></i></button><div><h3>${nome(l.d[k][0])}</h3><p class="s">${l.d[k][1]}</p><div class="vs">${solto(T[l.d[k][0]].v)}</div></div></div>`:l.dt===hoje()?`<p>Hoje é dia de aula. Releia ${l.pn} antes de sair de casa.</p>`:hoje()<l.dt?`<p>A leitura diária da lição ${n} começa na segunda, ${data(ini(l)(0))}. Dá para adiantar quando quiser.</p>`:`<p>O trimestre terminou. Seu caderno continua aqui.</p>`;
+return`<header class="hero"><div class="w"><div class="tx"><h1>Estudo de Zacarias</h1><p>${l.dt===hoje()?'Aula de hoje':(hoje()>l.dt?'Última aula, ':'Próxima aula, ')+data(l.dt,{weekday:'long',day:'numeric',month:'long'})}<br><strong style="color:#fff;font-size:21px;line-height:1.3">Lição ${n}: ${l.t}</strong></p><a class="btn" href="#licao-${n}-${ET[e][0]}">${ok?'Rever a lição':v?'Continuar em '+ET[e][1]:'Começar a lição'}</a></div>${lamp()}</div></header>
+<div class="w"><section><h2>Leitura de hoje</h2>${hj}</section>
+<section><h2 style="margin-bottom:6px">Seu trimestre</h2><p class="s" id="pg"></p><div class="prog">${L.map(x=>`<a href="#licao-${x.n}" data-pg="${x.n}" class="${x===l?'now':''}">${x.n}</a>`).join('')}</div></section>
 <section><h2>Quando tudo aconteceu</h2><ol class="tl"><li><b>538 a.C.</b>O rei Ciro libera o povo para voltar da Babilônia.</li><li><b>520 a.C.</b>Ageu e Zacarias começam a pregar. A obra do templo é retomada.</li><li class="now"><b>519 a.C.</b>Zacarias tem oito visões em uma só noite. Lições 2 a 8.</li><li><b>518 a.C.</b>A pergunta sobre o jejum. Lições 10 e 11.</li><li><b>516 a.C.</b>O novo templo fica pronto.</li></ol></section>
-<section class="two"><div><h2 style="margin-bottom:10px">Sobre a revista</h2><p>Lições Bíblicas Adultos, CPAD, 1º trimestre de 2027: “Tornai para mim e Eu tornarei para vós”. Comentarista: Esequias Soares.</p></div><div><h2 style="margin-bottom:10px">Sobre este app</h2><p>O roteiro das lições vem do seu documento de estudo, que resume a revista em palavras próprias. As perguntas de reflexão, o quiz e as ideias para a turma foram escritos para este app. Para o comentário completo, use a edição da CPAD. Passagens na versão Bíblia Livre.</p></div></section></div>`},
+<section class="sobre"><details><summary>Sobre a revista e este app</summary><p>Lições Bíblicas Adultos, CPAD, 1º trimestre de 2027: “Tornai para mim e Eu tornarei para vós”. Comentarista: Esequias Soares.</p><p>O roteiro das lições vem do seu documento de estudo, que resume a revista em palavras próprias. As perguntas de reflexão, o quiz e as ideias para a turma foram escritos para este app. Para o comentário completo, use a edição da CPAD. Passagens na versão Bíblia Livre.</p></details></section></div>`},
 aulas(){return`<div class="top"><div class="w"><h1>As 13 aulas</h1><p>Domingos, de 3 de janeiro a 28 de março de 2027</p></div></div><div class="w"><ol class="list" style="padding-block:10px">${L.map(linha).join('')}</ol></div>`},
-licao(n){const l=L[n-1],d='l'+n;const ix=[['ler','Leitura'],['ent','Estudo'],['sem','Semana'],['rev','Revisão'],['per','Reflexão'],['qui','Quiz'],['not','Anotações'],['tur','Para a turma']];
-return`<div class="top"><div class="w"><a class="back" href="#aulas">Todas as aulas</a><p>Lição ${n} · ${data(l.dt,{weekday:'long',day:'numeric',month:'long'})}</p><h1>${l.t}</h1><p>${l.i}</p></div></div>
-<div class="w"><div class="idx">${ix.map(([i,t])=>`<button data-go="${i}">${t}</button>`).join('')}</div>
-<section id="ler"><h2>${l.pn}</h2>${letra()}<div class="vs">${l.p.map(p=>(l.p.length>1?`<h3>Zacarias ${p[0]}</h3>`:'')+marc(p[0],zc(p))).join('')}</div></section>
-<section><h2>Texto áureo</h2><blockquote>${T[l.au].v.map(x=>x[1]).join(' ')}</blockquote><p class="s">${nome(l.au)}</p><dl><div><dt>Verdade prática</dt><dd>${l.verd}</dd></div><div><dt>Palavra-chave</dt><dd>${l.pal}</dd></div><div><dt>Harpa Cristã</dt><dd>Hinos ${l.hin}</dd></div></dl></section>
-<section id="ent"><h2>Estudo da lição</h2><p style="margin-bottom:24px">${l.intro}</p><div class="box" style="margin-bottom:28px"><h3>Objetivos</h3><ul>${l.ob.map(o=>`<li>${o}</li>`).join('')}</ul></div><div class="pts">${l.tp.map(([h,t])=>`<div><h3>${h}</h3>${t.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}<div><h3>Conclusão</h3><p>${l.con}</p></div></div>
-<div class="box" style="margin-top:28px"><h3>Onde isso aponta para Cristo</h3><p>${l.cr[0]}</p><div class="vs">${solto(T[l.cr[1]].v)}</div><p class="s">${nome(l.cr[1])}</p></div></section>
-<section id="sem"><h2>Leitura diária</h2>${l.d.map(([r,m],i)=>`<div class="dia"><button class="ck" data-tg="${d}|r${i}" aria-label="Marcar ${DS[i]} como lida" aria-pressed="false"><i></i></button><details><summary><b>${DS[i]}</b><u>${nome(r)}</u><span class="s">${m}</span></summary><div class="vs">${solto(T[r].v)}</div></details></div>`).join('')}</section>
-<section id="rev"><h2>Revisando o conteúdo</h2><p class="s" style="margin-bottom:12px">Tente responder antes de abrir.</p>${l.rv.map(([a,b])=>`<details class="rv"><summary>${a}</summary><p>${b}</p></details>`).join('')}</section>
-<section id="per"><h2>Para refletir e escrever</h2><div class="q">${l.q.map((q,i)=>campo(d,'q'+i,q)).join('')}</div><div class="box" style="margin-top:26px"><h3>Para praticar</h3><p>${l.a}</p></div></section>
-<section id="qui"><h2>Quiz rápido</h2>${l.z.map((z,i)=>`<div class="qz" data-qz="${i}"><p class="lb">${z[0]}</p>${z[1].map((o,j)=>`<button data-op="${j}">${o}</button>`).join('')}<p class="s" data-pq style="margin-top:10px" aria-live="polite"></p></div>`).join('')}<button class="btn lin" data-rq="${n}">Refazer o quiz</button></section>
-<section id="not"><h2>Suas anotações</h2><div class="q">${campo(d,'nota','O que Deus falou comigo','Escreva livremente')}</div></section>
-<section id="tur"><h2>Para levar à turma</h2><p>${l.tu}</p></section>
-<section><div class="row"><button class="btn" data-ok="${d}"></button>${n>1?`<a class="btn lin" href="#licao-${n-1}">Lição ${n-1}</a>`:''}${n<13?`<a class="btn lin" href="#licao-${n+1}">Lição ${n+1}</a>`:''}</div></section></div>`},
+licao(n,et){const l=L[n-1],d='l'+n,e=ET.findIndex(x=>x[0]===et),g=ini(l);
+const P=[()=>`<section><p style="margin-bottom:20px;font-size:19px">${l.i}</p><h2>${l.pn}</h2>${letra()}<div class="vs">${l.p.map(p=>(l.p.length>1?`<h3>Zacarias ${p[0]}</h3>`:'')+marc(p[0],zc(p))).join('')}</div></section>
+<section><h2>Texto áureo</h2><blockquote>${T[l.au].v.map(x=>x[1]).join(' ')}</blockquote><p class="s">${nome(l.au)}</p><dl><div><dt>Verdade prática</dt><dd>${l.verd}</dd></div><div><dt>Palavra-chave</dt><dd>${l.pal}</dd></div><div><dt>Harpa Cristã</dt><dd>Hinos ${l.hin}</dd></div></dl></section>`,
+()=>`<section><p style="margin-bottom:24px;font-size:19px">${l.intro}</p><div class="box"><h3>Objetivos</h3><ul>${l.ob.map(o=>`<li>${o}</li>`).join('')}</ul></div></section>
+${l.tp.map(([h,t])=>`<section class="pts"><div><h2 style="margin-bottom:10px">${h}</h2>${t.map(x=>`<p>${x}</p>`).join('')}</div></section>`).join('')}
+<section><h2>Conclusão</h2><p>${l.con}</p><div class="box" style="margin-top:28px"><h3>Onde isso aponta para Cristo</h3><p>${l.cr[0]}</p><div class="vs">${solto(T[l.cr[1]].v)}</div><p class="s">${nome(l.cr[1])}</p></div></section>`,
+()=>`<section><h2 style="margin-bottom:6px">Leitura diária</h2><p class="s" style="margin-bottom:16px">Uma passagem curta por dia, na semana antes da aula. Toque na referência para ler.</p>${l.d.map(([r,m],i)=>`<div class="dia"><button class="ck" data-tg="${d}|r${i}" aria-label="Marcar ${DS[i]} como lida" aria-pressed="false"><i></i></button><details${g(i)===hoje()?' open':''}><summary><b>${DS[i]}</b><u>${nome(r)}</u><span class="s">${g(i)===hoje()?'<span class="agora">Hoje</span> · ':data(g(i),{day:'numeric',month:'short'})+' · '}${m}</span></summary><div class="vs">${solto(T[r].v)}</div></details></div>`).join('')}</section>`,
+()=>`<section><h2>Para refletir e escrever</h2><div class="q">${l.q.map((q,i)=>campo(d,'q'+i,q)).join('')}${campo(d,'nota','O que Deus falou comigo','Escreva livremente')}</div></section><section><div class="box"><h3>Para praticar esta semana</h3><p>${l.a}</p></div></section>`,
+()=>`<section><h2 style="margin-bottom:6px">Revisando o conteúdo</h2><p class="s" style="margin-bottom:12px">Tente responder antes de abrir.</p>${l.rv.map(([a,b])=>`<details class="rv"><summary>${a}</summary><p>${b}</p></details>`).join('')}</section>
+<section><h2>Quiz rápido</h2>${l.z.map((z,i)=>`<div class="qz" data-qz="${i}"><p class="lb">${z[0]}</p>${z[1].map((o,j)=>`<button data-op="${j}">${o}</button>`).join('')}<p class="s" data-pq style="margin-top:10px" aria-live="polite"></p></div>`).join('')}<div class="row"><strong id="pts" role="status"></strong><button class="btn lin" data-rq="${n}" hidden>Refazer o quiz</button></div></section>
+<section><h2>Para levar à turma</h2><p>${l.tu}</p></section>`];
+return`<div class="top li"><div class="w"><a class="back" href="#aulas">Todas as aulas</a><p>Lição ${n} · ${data(l.dt,{weekday:'long',day:'numeric',month:'long'})}</p><h1>${l.t}</h1></div></div>
+<div class="idx"><nav class="w" aria-label="Etapas da lição">${ET.map(([s,t],i)=>`<a href="#licao-${n}-${s}" data-et="${i}"${i===e?' aria-current="step"':''}>${t}</a>`).join('')}</nav></div>
+<div class="w">${P[e]()}<section class="fim">${e<4?`<button class="btn" data-prox="${n}|${e}">Continuar para ${ET[e+1][1]}</button>`:`<button class="btn" data-ok="${d}"></button><div id="dep" hidden>${n<13?`<a class="btn lin" href="#licao-${n+1}">Ir para a lição ${n+1}</a>`:'<a class="btn lin" href="#caderno">Abrir o caderno do trimestre</a>'}</div>`}</section></div>`},
 biblia(c){c=c||1;return`<div class="top"><div class="w"><h1>Zacarias ${c}</h1><p>${L.filter(l=>l.p.some(p=>p[0]===c)).map(l=>`<a href="#licao-${l.n}">Lição ${l.n}</a>`).join(' · ')||'Capítulo sem lição própria, bom para leitura completa do livro.'}</p></div></div><div class="w"><section><div class="caps">${Z.map((_,i)=>`<a href="#biblia-${i+1}"${i+1===c?' aria-current="page"':''}>${i+1}</a>`).join('')}</div></section><section>${letra()}<div class="vs">${marc(c,Z[c-1].map((t,i)=>[i+1,t]))}</div></section><section class="row">${c>1?`<a class="btn lin" href="#biblia-${c-1}">Capítulo ${c-1}</a>`:''}${c<14?`<a class="btn" href="#biblia-${c+1}">Capítulo ${c+1}</a>`:''}</section></div>`},
 caderno(){return`<div class="top"><div class="w"><h1>Caderno</h1><p>Tudo o que você escreveu e destacou, em um lugar só</p></div></div><div class="w"><section class="row"><button class="btn" id="copiar">Copiar tudo</button><span class="s" id="cop" role="status"></span></section><div id="cad"></div></div>`}};
 
 /* ---------- caderno ---------- */
 const notas=()=>L.map(l=>{const d='l'+l.n,x=[];l.q.forEach((q,i)=>{const r=get(d,'q'+i);if(r?.trim())x.push([q,r])});for(const[k,t]of[['nota','Anotações'],['aureo','Texto áureo'],['verd','Verdade prática']]){const r=get(d,k);if(r?.trim())x.push([t,r])}return{l,x}}).filter(o=>o.x.length);
 const dest=()=>Object.entries(S.biblia||{}).filter(([k,x])=>x.v&&/^\d+_\d+$/.test(k)).map(([k])=>k.split('_').map(Number)).filter(([c,v])=>Z[c-1]?.[v-1]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
-const cad=()=>{const n=notas(),h=dest();return(n.length||h.length)?n.map(({l,x})=>`<div class="nt"><h2><a href="#licao-${l.n}">Lição ${l.n}: ${l.t}</a></h2>${x.map(([a,b])=>`<div><p class="lb">${a}</p><p>${esc(b)}</p></div>`).join('')}</div>`).join('')+(h.length?`<div class="nt"><h2>Versículos destacados</h2>${h.map(([c,v])=>`<div class="vs">${Z[c-1][v-1]} <a class="r" href="#biblia-${c}">${c}.${v}</a></div>`).join('')}</div>`:''):`<div class="nt"><h2>Seu caderno começa na primeira resposta</h2><p>Responda a uma pergunta da lição ou destaque um versículo, e ele aparece aqui.</p><a class="btn" style="justify-self:start" href="#licao-${prox().n}">Abrir a lição ${prox().n}</a></div>`};
+const cad=()=>{const n=notas(),h=dest();return(n.length||h.length)?n.map(({l,x})=>`<div class="nt"><h2><a href="#licao-${l.n}-refletir">Lição ${l.n}: ${l.t}</a></h2>${x.map(([a,b])=>`<div><p class="lb">${a}</p><p>${esc(b)}</p></div>`).join('')}</div>`).join('')+(h.length?`<div class="nt"><h2>Versículos destacados</h2>${h.map(([c,v])=>`<div class="vs">${Z[c-1][v-1]} <a class="r" href="#biblia-${c}">${c}.${v}</a></div>`).join('')}</div>`:''):`<div class="nt"><h2>Seu caderno começa na primeira resposta</h2><p>Responda a uma pergunta da lição ou destaque um versículo, e ele aparece aqui.</p><a class="btn" style="justify-self:start" href="#licao-${prox().n}-refletir">Abrir a lição ${prox().n}</a></div>`};
 const texto=()=>[...notas().map(({l,x})=>`LIÇÃO ${l.n}: ${l.t}\n\n`+x.map(([a,b])=>a+'\n'+b).join('\n\n')),dest().length?'VERSÍCULOS DESTACADOS\n\n'+dest().map(([c,v])=>`${Z[c-1][v-1]} (Zacarias ${c}.${v})`).join('\n\n'):''].filter(Boolean).join('\n\n\n');
 
 /* ---------- pinta o que esta salvo sobre a tela aberta ---------- */
@@ -315,31 +334,35 @@ function pinta(){
  $$('[data-k]').forEach(e=>{const v=get(e.dataset.d,e.dataset.k)??'';if(e!==document.activeElement&&e.value!==v)e.value=v});
  $$('[data-hl]').forEach(e=>{const o=!!get('biblia',e.dataset.hl);e.classList.toggle('on',o);e.setAttribute('aria-pressed',o)});
  $$('[data-tg]').forEach(e=>{const[d,k]=e.dataset.tg.split('|'),o=!!get(d,k);e.classList.toggle('on',o);e.setAttribute('aria-pressed',o)});
- $$('[data-ok]').forEach(e=>e.textContent=get(e.dataset.ok,'ok')?'Concluída. Desfazer':'Marcar como concluída');
- $$('[data-st]').forEach(e=>{const d='l'+e.dataset.st,k=DS.filter((_,i)=>get(d,'r'+i)).length,o=get(d,'ok');e.classList.toggle('ok',!!o);e.textContent=o?'Concluída':k?k+' de 6 leituras':''});
+ $$('[data-ok]').forEach(e=>e.textContent=get(e.dataset.ok,'ok')?'Lição concluída. Desfazer':'Concluir a lição');
+ $$('[data-et]').forEach(e=>{const n=location.hash.match(/\d+/)?.[0];e.classList.toggle('ok',!!get('l'+n,'s'+e.dataset.et))});
+ if($('#dep'))$('#dep').hidden=!get('l'+location.hash.match(/\d+/)[0],'ok');
+ $$('[data-st]').forEach(e=>{const d='l'+e.dataset.st,k=vistas(e.dataset.st),o=get(d,'ok');e.classList.toggle('ok',!!o);e.textContent=o?'Concluída':k?k+' de 5 etapas':''});
  $$('[data-pg]').forEach(e=>e.classList.toggle('ok',!!get('l'+e.dataset.pg,'ok')));
- if($('#pg')){const n=L.filter(l=>get('l'+l.n,'ok')).length;$('#pg').textContent=n?`${n} de 13 lições concluídas.`:'Nenhuma lição concluída ainda. Cada bloco abaixo é uma aula.'}
- const m=location.hash.match(/^#licao-(\d+)$/);
+ if($('#pg')){const n=L.filter(l=>get('l'+l.n,'ok')).length;$('#pg').textContent=n?`${n} de 13 lições concluídas`:'13 lições, uma por domingo. A próxima está contornada.'}
+ const m=location.hash.match(/^#licao-(\d+)-revisar$/);
  if(m)$$('[data-qz]').forEach(b=>{const i=+b.dataset.qz,z=L[m[1]-1].z[i],r=get('l'+m[1],'z'+i),f=Number.isInteger(r);b.querySelectorAll('button').forEach((o,j)=>{o.className=f?(j===z[2]?'ok':j===r?'no':''):'';o.disabled=f});b.querySelector('[data-pq]').textContent=f?(r===z[2]?'Certo. ':'A resposta é: '+z[1][z[2]]+'. ')+z[3]:''});
+ if(m){const z=L[m[1]-1].z,a=z.map((_,i)=>get('l'+m[1],'z'+i)),f=a.every(Number.isInteger);$('#pts').textContent=f?`Você acertou ${a.filter((x,i)=>x===z[i][2]).length} de 3.`:'';$('[data-rq]').hidden=!a.some(Number.isInteger)}
  if($('#cad'))$('#cad').innerHTML=cad();
 }
 function rota(){
- const h=location.hash.slice(1)||'inicio',m=h.match(/^(licao|biblia)-(\d+)$/);let v=m?m[1]:h,n=m?+m[2]:0;
+ const h=location.hash.slice(1)||'inicio',m=h.match(/^(licao|biblia)-(\d+)(?:-([a-z]+))?$/);let v=m?m[1]:h,n=m?+m[2]:0,et=m?.[3];
  if(!V[v]||(v==='licao'&&(n<1||n>13))||(v==='biblia'&&n>14)){v='inicio';n=0}
- app.innerHTML=V[v](n);const a={licao:'aulas'}[v]||v;
+ if(v==='licao'&&!ET.some(x=>x[0]===et)){location.replace('#licao-'+n+'-'+ET[segue(n)][0]);return}
+ app.innerHTML=V[v](n,et);const a={licao:'aulas'}[v]||v;
  $$('nav.bar a').forEach(e=>e.getAttribute('href')==='#'+a?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
  pinta();scrollTo(0,0);
 }
 addEventListener('hashchange',rota);
-document.addEventListener('input',e=>{const k=e.target.dataset;if(k?.k)put(k.d,k.k,e.target.value)});
+document.addEventListener('input',e=>{const k=e.target.dataset;if(k?.k){put(k.d,k.k,e.target.value);const s=e.target.parentNode.querySelector('.sal');if(s){s.textContent='';clearTimeout(s._t);s._t=setTimeout(()=>s.textContent='Salvo',900)}}});
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if(x.hl)put('biblia',x.hl,get('biblia',x.hl)?0:1);
  else if(x.tg){const[d,k]=x.tg.split('|');put(d,k,get(d,k)?0:1)}
- else if(x.ok)put(x.ok,'ok',get(x.ok,'ok')?0:1);
+ else if(x.ok){const o=get(x.ok,'ok')?0:1;put(x.ok,'ok',o);put(x.ok,'s4',o)}
+ else if(x.prox){const[n,e]=x.prox.split('|').map(Number);put('l'+n,'s'+e,1);location.hash='licao-'+n+'-'+ET[e+1][0];return}
  else if(x.fz)put('biblia','fz',Math.min(1.6,Math.max(.8,+((get('biblia','fz')||1)+x.fz*.1).toFixed(1))));
  else if(x.op)put('l'+location.hash.match(/\d+/)[0],'z'+b.closest('[data-qz]').dataset.qz,+x.op);
  else if(x.rq)[0,1,2].forEach(i=>put('l'+x.rq,'z'+i,null));
- else if(x.go){document.getElementById(x.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  else if(b.id==='copiar'){const t=texto();if(!t){$('#cop').textContent='Ainda não há anotações para copiar.';return}try{await navigator.clipboard.writeText(t);$('#cop').textContent='Copiado. Agora é só colar onde quiser.'}catch{$('#cop').textContent='Não foi possível copiar. Selecione o texto abaixo.'}return}
  else return;pinta()});
 rota();
