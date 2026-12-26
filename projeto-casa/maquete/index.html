@@ -81,9 +81,9 @@ h2{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 8px}
  </div>
  <aside class="side">
   <div class="tabs" role="tablist">
-   <button id="t-luz" class="on">Luzes</button><button id="t-tom">Tomadas</button><button id="t-vis">Vista</button>
+   <button id="t-luz">Iluminação</button><button id="t-tom">Tomadas</button><button id="t-vis">Vista</button>
   </div>
-  <section id="p-luz">
+  <section id="p-luz" hidden>
    <h2>Cenas prontas</h2>
    <div class="scenes" id="scenes"></div>
    <h2>Cada botão do interruptor</h2>
@@ -1475,7 +1475,7 @@ function setLow(v) {
  render();
 }
 const lastSave = () => { try { localStorage.setItem('maquete-luz', JSON.stringify(state)); } catch (e) {} };
-try { const sv = JSON.parse(localStorage.getItem('maquete-luz') || 'null'); if (sv) Object.assign(state, sv); } catch (e) {}
+// sempre abre com tudo aceso
 
 /* ---------- render ---------- */
 
@@ -1836,7 +1836,7 @@ function goView(i) { showGroup(GROUPS.findIndex(g => g[1].includes(i))); VIEWS.f
 VIEWS.forEach((v, i) => $('vw-' + i).onclick = () => goView(i));
 GROUPS.forEach((g, k) => $('gp-' + k).onclick = () => goView(g[1][0]));
 const tabs = ['luz', 'tom', 'vis'];
-tabs.forEach(n => $('t-' + n).onclick = () => tabs.forEach(m => { $('t-' + m).classList.toggle('on', m === n); $('p-' + m).hidden = m !== n; }));
+tabs.forEach(n => $('t-' + n).onclick = () => { const open = !$('t-' + n).classList.contains('on'); tabs.forEach(m => { $('t-' + m).classList.toggle('on', open && m === n); $('p-' + m).hidden = !(open && m === n); }); });
 const tog = (id, fn) => $(id).onclick = () => { const on = !$(id).classList.contains('on'); $(id).classList.toggle('on', on); fn(on); };
 tog('o-tom', v => { tomG.visible = v; render(); });
 tog('o-sw', v => { swG.visible = v; render(); });
