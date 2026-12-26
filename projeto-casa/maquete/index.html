@@ -20,6 +20,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system
 .top h1{margin:0;font-size:clamp(22px,3.2vw,34px);line-height:1.05;font-weight:800;color:#f6efe2}
 .top p{margin:4px 0 0;color:#cbbfa9;font-size:13px}
 .lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:#f6efe2;background:rgba(20,17,14,.55);padding:2px 8px;border-radius:20px;pointer-events:none;white-space:nowrap}
+.hleg{position:absolute;right:12px;top:64px;background:rgba(28,24,20,.84);color:#f3ebdd;border-radius:14px;padding:9px 12px;font:600 12px Figtree,system-ui,sans-serif;display:flex;flex-direction:column;gap:5px;z-index:3}
+.hleg[hidden]{display:none}.hleg b{font-size:13px}.hleg i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:7px;vertical-align:middle}
 .groups{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px}
 .groups button{flex:1;padding-left:4px;padding-right:4px;background:rgba(28,24,20,.82);color:#f3ebdd;border:1px solid rgba(255,255,255,.16);font-weight:700}
 .groups button.on{background:#f3ebdd;color:#1d1a16}
@@ -78,6 +80,7 @@ h2{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 8px}
   <div class="card" id="card"><button id="cardx" aria-label="Fechar">✕</button><div id="cardc"></div></div>
   <div class="views" id="views"></div>
   <div class="groups" id="groups"></div>
+  <div class="hleg" id="hleg" hidden><b>Hidráulica</b><span><i style="background:#2f7fd0"></i>Água (fria)</span><span><i style="background:#8a6a4a"></i>Esgoto</span><span><i style="background:#a7adb3"></i>Ventilação</span><span><i style="background:#3f9a55"></i>Água da chuva</span><span><i style="background:#d94f3f"></i>Registro</span><span><i style="background:#6f6b66"></i>Caixas no chão</span></div>
  </div>
  <aside class="side">
   <div class="tabs" role="tablist">
@@ -1286,8 +1289,9 @@ const VIEWS = [
  ['Terraço', [1.2, 15.2, 8.2], [0, 5.6, 0.4]],
  ['Base (rua)', [-5.4, 0.6, 8.6], [-1.8, -0.8, 2.3]],
  ['Estrutura', [8.6, 5.4, 10.6], [0.3, 0.8, 0.4]],
+ ['Hidráulica', [10.8, 7.4, 12.6], [0.2, 2.9, 0.6]],
 ];
-const GROUPS = [['1º andar', [0, 1, 2, 3, 4, 5, 6, 11]], ['2º andar', [7, 8, 9]], ['Terraço', [10]], ['Estrutura', [12]]];
+const GROUPS = [['1º andar', [0, 1, 2, 3, 4, 5, 6, 11]], ['2º andar', [7, 8, 9]], ['Terraço', [10]], ['Estrutura', [12]], ['Hidráulica', [13]]];
 const VNAME = {7: 'Vista geral', 9: '1º e 2º juntos', 11: 'Escada da rua'};
 $('views').innerHTML = VIEWS.map((v, i) => `<button id="vw-${i}" class="${i ? '' : 'on'}">${VNAME[i] || v[0]}</button>`).join('');
 $('groups').innerHTML = GROUPS.map((g, k) => `<button id="gp-${k}" class="${k ? '' : 'on'}">${g[0]}</button>`).join('');
@@ -1685,6 +1689,8 @@ const ter = new THREE.Group(); ter.visible = false; up.add(ter);
   tb(650, 8, 714, 72, .14, .98, mats.white); { const [a, b] = P(682, 73); const d = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .02, 28), M(0x3b3a38)); d.rotation.x = Math.PI / 2; d.position.set(a, TZ + .56, b); ter.add(d); }
   tb(724, 8, 810, 62, .14, .86, mats.wood); tb(722, 6, 812, 64, .86, .9, mats.white); tb(724, 8, 810, 40, 1.6, 2.3, mats.wood);
   [70, 90, 110, 130].forEach(y => tb(590, y, 800, y + 2, 2.2, 2.22, M(0x9a9a9a)));
+  { const [a, b] = P(685, 75), cm = M(0x2f6f9f, {shininess: 40}); const cy = new THREE.Mesh(new THREE.CylinderGeometry(.7, .74, .97, 32), cm); cy.position.set(a, TZ + 2.62 + .485, b); ter.add(cy);
+    const tp = new THREE.Mesh(new THREE.CylinderGeometry(.3, .7, .14, 32), cm); tp.position.set(a, TZ + 2.62 + 1.04, b); ter.add(tp); cy.userData.est = tp.userData.est = true; }
 
 }
 // ESCADA DE FORA (lateral direita): sai do patamar do 2o andar e sobe ate o terraco
@@ -1724,9 +1730,58 @@ const est = new THREE.Group(); est.visible = false; S.add(est);
   beam(4, 558, 326, 558, WH - .3, WH, cV); beam(4, 425, 4, 558, WH - .3, WH, cV); beam(326, 425, 326, 558, WH - .3, WH, cV);
   est.traverse(o => o.userData.est = true);
 }
+// HIDRAULICA (proposta): agua fria, esgoto, ventilacao, agua da chuva, caixa d'agua
+const hid = new THREE.Group(); hid.visible = false; S.add(hid);
+{ const ZU = Z0, CT = Z0 + UH + 2.62, TF = Z0 + UH + .14; // 2o andar, topo da cobertura da lavanderia, piso do terraco
+  const cAF = M(0x2f7fd0, {shininess: 60}), cES = M(0x8a6a4a), cVT = M(0xa7adb3), cAP = M(0x3f9a55), cRG = M(0xd94f3f), cCX = M(0x6f6b66);
+  const V = (x, y, h) => { const [a, b] = P(x, y); return new THREE.Vector3(a, h, b); };
+  const pipe = (pts, r, m) => { for (let i = 0; i < pts.length - 1; i++) { const a = V(...pts[i]), b = V(...pts[i + 1]), d = b.clone().sub(a), L = d.length(); if (L < .001) continue;
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, L, 10), m); c.position.copy(a).add(b).multiplyScalar(.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); hid.add(c);
+      const j = new THREE.Mesh(new THREE.SphereGeometry(r * 1.15, 10, 8), m); j.position.copy(b); hid.add(j); } };
+  const pt = (x, y, h, m, r = .07) => { const o = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), m); o.position.copy(V(x, y, h)); hid.add(o); };
+  const reg = (x, y, h) => { const o = new THREE.Mesh(new THREE.BoxGeometry(.1, .1, .1), cRG); o.position.copy(V(x, y, h)); hid.add(o); };
+  const cx = (x, y, top, w = 60) => box(x - w / 2, y - w / 2, x + w / 2, y + w / 2, top - .6, top, cCX, hid);
+  // AGUA: rua -> hidrometro -> sobe no canto do fundo -> caixa d'agua -> desce e distribui
+  box(-75, 545, -45, 575, (-2), (-2) + .55, cCX, hid); reg(-60, 560, (-2) + .65);
+  pipe([[-220, 560, -2.4], [-60, 560, -2.4], [-60, 560, -1.5], [-30, 560, -1.5], [-30, -20, -1.5], [821, -20, -1.5], [821, 0, -1.5], [821, 0, CT + .85], [821, 75, CT + .85], [757, 75, CT + .85]], .03, cAF);
+  pipe([[613, 75, CT + .12], [604, 75, CT + .12], [604, 0, CT + .12], [604, 0, .6], [150, 0, .6]], .03, cAF); reg(604, 30, CT + .12);
+  // terraco: tanque e maquina
+  pipe([[604, 0, TF + 1.1], [682, 0, TF + 1.1], [682, 6, TF + 1.1]], .025, cAF); pt(610, 8, TF + 1.05, cAF); pt(682, 8, TF + 1.1, cAF); reg(604, 0, TF + 1.6);
+  // 2o andar: pelo forro do corredor ate a suite
+  pipe([[604, 0, ZU + 2.55], [604, 372, ZU + 2.55], [318, 372, ZU + 2.55], [318, 440, ZU + 2.55], [50, 440, ZU + 2.55], [50, 440, ZU + 2.1]], .025, cAF); pt(50, 440, ZU + 2.1, cAF);
+  pipe([[318, 440, ZU + 2.55], [318, 552, ZU + 2.55], [318, 552, ZU + .6], [140, 552, ZU + .6]], .025, cAF); pt(140, 552, ZU + .6, cAF);
+  pipe([[289, 552, ZU + .6], [289, 552, ZU + .3]], .025, cAF); pt(289, 552, ZU + .3, cAF); reg(318, 440, ZU + 1.8);
+  // 1o andar: banheiro e cozinha
+  pipe([[604, 0, 2.25], [640, 0, 2.25], [640, 6, 2.2]], .025, cAF); pt(640, 6, 2.2, cAF); reg(604, 0, 1.8);
+  pipe([[604, 0, .3], [690, 0, .3], [690, 137, .3], [672, 137, .3]], .025, cAF); pt(672, 137, .3, cAF);
+  pipe([[458, 0, .6], [458, 172, .6], [470, 172, .6]], .025, cAF); pt(470, 172, .6, cAF);
+  pipe([[150, 0, .6], [150, 0, 1.0], [150, 6, 1.0]], .025, cAF); pt(150, 6, 1.0, cAF); pt(225, 6, .6, cAF); pipe([[225, 0, .6], [225, 6, .6]], .025, cAF);
+  pipe([[415, 0, .6], [415, 0, .3], [415, 6, .3]], .025, cAF); pt(415, 6, .3, cAF); reg(300, 0, .6);
+  // ESGOTO: tudo cai embaixo da casa (dentro da base de 2 m) e sai na caixa de inspecao da frente
+  pipe([[580, 40, 0], [580, 40, -.25], [580, 120, -.3], [560, 120, -.3]], .04, cES); pt(580, 40, .01, cES, .06);
+  pipe([[511, 172, .5], [511, 172, -.3], [560, 172, -.3], [560, 120, -.3], [560, 300, -.42]], .04, cES);
+  pipe([[648, 137, 0], [648, 137, -.35], [648, 300, -.45], [318, 300, -.6], [318, 440, -.7], [318, 440, -2.2], [318, 600, -2.3], [-220, 600, -2.5]], .055, cES); pt(648, 137, .02, cES, .08);
+  cx(318, 600, (-2)); // caixa de inspecao
+  pipe([[150, 30, .5], [150, 30, -.3], [150, -70, -.35]], .04, cES); pipe([[225, 30, .3], [225, 30, -.3], [150, 30, -.3]], .04, cES);
+  box(120, -100, 180, -40, -.6, 0, cCX, hid); pipe([[150, -70, -.45], [150, -10, -.5], [150, 300, -.55], [318, 300, -.6]], .045, cES); // caixa de gordura
+  // suite: tubo de queda ao lado do pilar da frente
+  pipe([[50, 494, ZU], [50, 494, ZU - .2], [50, 530, ZU - .2], [318, 530, ZU - .25]], .04, cES); pt(50, 494, ZU + .01, cES, .06);
+  pipe([[140, 550, ZU + .5], [140, 550, ZU - .2], [140, 530, ZU - .2]], .04, cES);
+  pipe([[289, 527, ZU], [289, 527, ZU - .25], [318, 527, ZU - .25], [318, 540, ZU - .25], [318, 540, -2.2], [318, 600, -2.3]], .055, cES); pt(289, 527, ZU + .02, cES, .08);
+  // lavanderia do terraco: caixa sifonada e tubo de queda no canto
+  pipe([[610, 40, TF + .8], [610, 40, TF - .15], [610, 110, TF - .15], [821, 110, TF - .18]], .04, cES); pipe([[682, 40, TF + .5], [682, 40, TF - .15], [682, 110, TF - .15]], .04, cES); pt(720, 120, TF + .01, cES, .06);
+  pipe([[821, 110, TF - .18], [821, 110, -.4], [821, 300, -.45], [648, 300, -.45]], .055, cES);
+  // VENTILACAO
+  pipe([[560, 120, -.3], [560, 0, -.3], [560, 0, CT + .35]], .03, cVT); pipe([[318, 540, ZU - .25], [318, 540, Z0 + UH + .5]], .03, cVT);
+  // AGUA DA CHUVA: ralos do terraco -> condutores -> caixas de areia
+  pt(40, 200, TF + .01, cAP, .07); pipe([[40, 200, TF - .1], [-12, 200, TF - .1], [-12, 200, (-2) + .1], [-40, 200, (-2) + .1]], .04, cAP); cx(-40, 200, (-2), 50);
+  pt(160, 500, Z0 + UH + .13, cAP, .07); pipe([[160, 500, Z0 + UH], [-12, 500, Z0 + UH], [-12, 500, (-2) + .1], [-40, 500, (-2) + .1]], .04, cAP); cx(-40, 500, (-2), 50);
+  pt(500, 40, TF + .01, cAP, .07); pipe([[700, -12, CT + .05], [500, -12, CT + .05], [500, -12, .1], [500, -50, .1]], .04, cAP); pipe([[500, 40, TF - .1], [500, -12, TF - .1]], .04, cAP); cx(500, -50, 0, 50);
+  hid.traverse(o => o.userData.est = true);
+}
 function estMode(v) {
   S.traverse(o => { if (!o.isMesh || o.userData.est) return; const ms = Array.isArray(o.material) ? o.material : [o.material];
-    ms.forEach(m => { if (!m || m === mats.conc) return;
+    ms.forEach(m => { if (!m || (m === mats.conc && !hid.visible && m.userData.op === undefined)) return;
       if (v) { if (m.userData.op === undefined) { m.userData.op = m.opacity; m.userData.tr = m.transparent; m.userData.dw = m.depthWrite; }
         m.transparent = true; m.opacity = m === mats.outside ? .45 : .1; m.depthWrite = false; }
       else if (m.userData.op !== undefined) { m.opacity = m.userData.op; m.transparent = m.userData.tr; m.depthWrite = m.userData.dw; }
@@ -1832,7 +1887,7 @@ SCENES.forEach((s, i) => $('sc-' + i).onclick = () => {
  clearScene(); $('sc-' + i).classList.add('on'); applyLights(); lastSave();
  const vi = {Filme: 2, Jantar: 4, Cozinhar: 3}[s[0]]; if (vi) goView(vi);
 });
-function goView(i) { showGroup(GROUPS.findIndex(g => g[1].includes(i))); VIEWS.forEach((x, j) => $('vw-' + j).classList.toggle('on', i === j)); const nm = VIEWS[i][0]; setUp(['Segundo andar', 'Quarto', '1º e 2º andar', 'Terraço', 'Estrutura'].includes(nm), nm === '1º e 2º andar'); ter.visible = nm === 'Terraço' || nm === 'Estrutura'; estMode(nm === 'Estrutura'); fly(VIEWS[i][1], VIEWS[i][2]); }
+function goView(i) { showGroup(GROUPS.findIndex(g => g[1].includes(i))); VIEWS.forEach((x, j) => $('vw-' + j).classList.toggle('on', i === j)); const nm = VIEWS[i][0]; setUp(['Segundo andar', 'Quarto', '1º e 2º andar', 'Terraço', 'Estrutura', 'Hidráulica'].includes(nm), nm === '1º e 2º andar'); ter.visible = ['Terraço', 'Estrutura', 'Hidráulica'].includes(nm); hid.visible = nm === 'Hidráulica'; estMode(nm === 'Estrutura' || nm === 'Hidráulica'); est.visible = nm === 'Estrutura'; $('hleg').hidden = nm !== 'Hidráulica'; fly(VIEWS[i][1], VIEWS[i][2]); }
 VIEWS.forEach((v, i) => $('vw-' + i).onclick = () => goView(i));
 GROUPS.forEach((g, k) => $('gp-' + k).onclick = () => goView(g[1][0]));
 const tabs = ['luz', 'tom', 'vis'];
