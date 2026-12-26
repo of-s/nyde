@@ -22,8 +22,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system
 .lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:#f6efe2;background:rgba(20,17,14,.55);padding:2px 8px;border-radius:20px;pointer-events:none;white-space:nowrap}
 .hleg{position:absolute;right:12px;top:64px;background:rgba(28,24,20,.84);color:#f3ebdd;border-radius:14px;padding:9px 12px;font:600 12px Figtree,system-ui,sans-serif;display:flex;flex-direction:column;gap:5px;z-index:3}
 .hleg[hidden]{display:none}.hleg b{font-size:13px}.hleg i{display:inline-block;width:16px;height:6px;border-radius:3px;margin-right:7px;vertical-align:middle}
-.groups{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px}
-.groups button{flex:1;padding-left:4px;padding-right:4px;background:rgba(28,24,20,.82);color:#f3ebdd;border:1px solid rgba(255,255,255,.16);font-weight:700}
+.groups{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.groups::-webkit-scrollbar{display:none}
+.groups button{flex:1 0 auto;white-space:nowrap;padding-left:4px;padding-right:4px;background:rgba(28,24,20,.82);color:#f3ebdd;border:1px solid rgba(255,255,255,.16);font-weight:700}
 .groups button.on{background:#f3ebdd;color:#1d1a16}
 .views{position:absolute;left:12px;right:12px;bottom:58px;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px}
 .views button{flex:none;scroll-snap-align:start;background:rgba(28,24,20,.78);color:#f3ebdd;border:1px solid rgba(255,255,255,.16)}
@@ -1290,8 +1290,9 @@ const VIEWS = [
  ['Base (rua)', [-5.4, 0.6, 8.6], [-1.8, -0.8, 2.3]],
  ['Estrutura', [8.6, 5.4, 10.6], [0.3, 0.8, 0.4]],
  ['Hidráulica', [10.8, 7.4, 12.6], [0.2, 2.9, 0.6]],
+ ['Casa completa', [-8.4, 7.6, 12.8], [0.3, 2.6, 0.9]],
 ];
-const GROUPS = [['1º andar', [0, 1, 2, 3, 4, 5, 6, 11]], ['2º andar', [7, 8, 9]], ['Terraço', [10]], ['Estrutura', [12]], ['Hidráulica', [13]]];
+const GROUPS = [['Completa', [14]], ['1º andar', [0, 1, 2, 3, 4, 5, 6, 11]], ['2º andar', [7, 8, 9]], ['Terraço', [10]], ['Estrutura', [12]], ['Hidráulica', [13]]];
 const VNAME = {7: 'Vista geral', 9: '1º e 2º juntos', 11: 'Escada da rua'};
 $('views').innerHTML = VIEWS.map((v, i) => `<button id="vw-${i}" class="${i ? '' : 'on'}">${VNAME[i] || v[0]}</button>`).join('');
 $('groups').innerHTML = GROUPS.map((g, k) => `<button id="gp-${k}" class="${k ? '' : 'on'}">${g[0]}</button>`).join('');
@@ -1819,6 +1820,7 @@ function estMode(v) {
   { const m = box(655, 55, 715, 115, TZ3 + 2.32, TZ3 + 2.35, emis('l'), ter); m.userData.pick = {type: 'l', k: 'l'}; pickables.push(m); pl('l', 685, 85, TZ3 + 2.1, ter, 3.5); } pl('z', 200, 210, TZ3 + .6, ter, 4);
 }
 realify();
+let hideLbl = false;
 const lblBox = $('labels');
 lblBox.innerHTML = ROOMS.map((r, i) => `<span class="lbl" id="lb-${i}">${r[0]}</span>`).join('');
 function render() {
@@ -1828,7 +1830,7 @@ function render() {
   const el = $('lb-' + i); const [x, z] = P(r[1], r[2]);
   const isUp = r[3] === 2;
   const v = new THREE.Vector3(x, isUp ? Z0 + .05 + up.position.y : (low ? 1.3 : .05), z).project(cam);
-  const vis = showLbl && (isUp ? up.visible : (!up.visible || lifted)) && v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && cam.position.y > 3;
+  const vis = showLbl && !hideLbl && (isUp ? up.visible : (!up.visible || lifted)) && v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && cam.position.y > 3;
   el.style.display = vis ? '' : 'none';
   if (vis) { el.style.left = (v.x + 1) / 2 * w + 'px'; el.style.top = (1 - v.y) / 2 * h + 'px'; }
  });
@@ -1887,9 +1889,10 @@ SCENES.forEach((s, i) => $('sc-' + i).onclick = () => {
  clearScene(); $('sc-' + i).classList.add('on'); applyLights(); lastSave();
  const vi = {Filme: 2, Jantar: 4, Cozinhar: 3}[s[0]]; if (vi) goView(vi);
 });
-function goView(i) { showGroup(GROUPS.findIndex(g => g[1].includes(i))); VIEWS.forEach((x, j) => $('vw-' + j).classList.toggle('on', i === j)); const nm = VIEWS[i][0]; setUp(['Segundo andar', 'Quarto', '1º e 2º andar', 'Terraço', 'Estrutura', 'Hidráulica'].includes(nm), nm === '1º e 2º andar'); ter.visible = ['Terraço', 'Estrutura', 'Hidráulica'].includes(nm); hid.visible = nm === 'Hidráulica'; estMode(nm === 'Estrutura' || nm === 'Hidráulica'); est.visible = nm === 'Estrutura'; $('hleg').hidden = nm !== 'Hidráulica'; fly(VIEWS[i][1], VIEWS[i][2]); }
+function goView(i) { showGroup(GROUPS.findIndex(g => g[1].includes(i))); VIEWS.forEach((x, j) => $('vw-' + j).classList.toggle('on', i === j)); const nm = VIEWS[i][0]; setUp(['Segundo andar', 'Quarto', '1º e 2º andar', 'Terraço', 'Estrutura', 'Hidráulica', 'Casa completa'].includes(nm), nm === '1º e 2º andar'); ter.visible = ['Terraço', 'Estrutura', 'Hidráulica', 'Casa completa'].includes(nm); hideLbl = ['Casa completa', 'Terraço'].includes(nm); hid.visible = nm === 'Hidráulica'; estMode(nm === 'Estrutura' || nm === 'Hidráulica'); est.visible = nm === 'Estrutura'; $('hleg').hidden = nm !== 'Hidráulica'; fly(VIEWS[i][1], VIEWS[i][2]); }
 VIEWS.forEach((v, i) => $('vw-' + i).onclick = () => goView(i));
 GROUPS.forEach((g, k) => $('gp-' + k).onclick = () => goView(g[1][0]));
+goView(14); // abre com a casa completa
 const tabs = ['luz', 'tom', 'vis'];
 tabs.forEach(n => $('t-' + n).onclick = () => { const open = !$('t-' + n).classList.contains('on'); tabs.forEach(m => { $('t-' + m).classList.toggle('on', open && m === n); $('p-' + m).hidden = !(open && m === n); }); });
 const tog = (id, fn) => $(id).onclick = () => { const on = !$(id).classList.contains('on'); $(id).classList.toggle('on', on); fn(on); };
